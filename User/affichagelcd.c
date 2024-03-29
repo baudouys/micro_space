@@ -31,6 +31,12 @@ void dessiner_ligne(unsigned int x, unsigned int y, unsigned int l,unsigned int 
 	}
 }
 
+void dessiner_pixel(unsigned int x, unsigned int y, unsigned short color){
+	lcd_SetCursor(x,y);//on place le curseur à la bonne position
+	rw_data_prepare();
+	write_data(color);
+}
+
 void dessiner_rect(unsigned int x, unsigned int y, unsigned int lng, unsigned int lrg, unsigned int e, unsigned short plein, unsigned short e_color, unsigned short bg_color)
 {
 	//dessiner fond
