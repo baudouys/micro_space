@@ -15,11 +15,15 @@
 #include "affichagelcd.h"
 #include "touch\touch_panel.h"
 
+#include "lpc17xx_uart.h"
+#include "timer.h"
+#include "communicationbluetooth.h"
+
 
 #include "globaldec.h" // fichier contenant toutes les déclarations de variables globales
 #include <stdio.h>
 
-	
+
 
 //===========================================================//
 // Function: Main
@@ -39,6 +43,11 @@ int main(void)
 	  dessiner_rect(120,170,110,110,2,1,Black,Red);
 		
 	  touch_init(); // init pinsel tactile et init tactile 
+	
+		Init_UART();
+		
+		//besoin d'un timer
+		Initialisation_Timer();
 	  
     while(1)  ; 
 	// pour l'instant, le main fait juste quelques inits ...
