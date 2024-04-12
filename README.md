@@ -1,0 +1,89 @@
+
+<p align="center"><img src="https://static.vecteezy.com/ti/vecteur-libre/p3/26136784-pixel-art-illustration-astronaute-casque-pixelise-astronaute-astronaute-casque-espace-icone-pixelise-pour-le-pixel-art-jeu-et-icone-pour-site-internet-et-video-jeu-vieux-ecole-retro-gratuit-vectoriel.jpg" alt="Logo" width="200"></p>
+
+<h1 align = 'center'>µ_Space</h1> 
+
+
+**Micro_Space** est le fruit d'une collaboration entre plusieurs étudiants de **l'ENSSAT**, dans le cadre du module de **Projet Microcontrôleur**. Notre objectif avec ce projet est de créer un jeu hybride, combinant l'excitation effrénée de Subway Surfers avec la précision rythmique de Piano Tiles. Le jeu est conçu pour fonctionner parfaitement sur la carte LPC_17xx (_OPEN 1768_).
+> **Plongez dans notre univers, plongez dans Micro_Space.**
+
+
+## Pour commencer
+
+Pour télécharger le repo : 
+```console
+git clone https://gitlab.enssat.fr/PIRCA/micro-space.git
+```
+
+## Obligatoire
+
+**Veuillez toujours vous assurer d'être dans la bonne branche lorsque vous réalisez un commit ou un push !** 
+Pour cela :
+
+```console 
+git branch 
+```
+
+## Comment commit ? 
+
+Pour ajouter vos changements avant de faire un commit (en supposant que tous vos fichiers modifiées sont dans le dossier User) : 
+
+```console 
+git add User/* 
+```
+
+Lorsque vous voulez réaliser un commit **TOUJOURS METTRE UN COMMENTAIRE UTILE** :
+
+```console 
+git commit -m "Début des capteurs et réalisation d'un timer à part"
+```
+
+Ce qu'il ne faut surtout pas faire :
+
+```console 
+git commit
+```
+Ou pire encore : 
+
+```console 
+git commit -m "test"
+```
+
+## Comment push ?
+
+Avant de push, réaliser la partie **Comment commit ?** en tenant compte de **Obligatoire** puis :
+
+```console 
+git push https://gitlab.enssat.fr/PIRCA/micro-space.git
+```
+
+Il est conséillé de réalier un pull après avoir commit pour s'assurer d'avoir les mêmes fichier que sur Gitlab : 
+
+```console 
+git pull https://gitlab.enssat.fr/PIRCA/micro-space.git [votre nom de branche]
+```
+
+## Comment merge ? 
+
+**Appeler George !**
+
+
+
+
+
+## Fabriqué avec
+
+* [Keil MicroVision](http://materializecss.com) - Compilateur et Simulateur pour Microcontrôleur
+_Bientôt un tutoriel pour installer Keil chez soi_ 
+
+## Auteurs
+
+* **Romain Gueritault** - _Chef de projet, Responsable Timer et Capteur_
+* **George Pirca** - _Responsable affichage et git_
+* **Dania Tonta** - _Responsable Musique_
+* **Benjamin Audouys** - _Responsable Bluetooth_
+* **Antoine Coutay** - _Coordianteur du projet - Microcontrôleur_
+* **Robin Guerzaguet** - _Coordinateur du projet - Git_
+
+
+
