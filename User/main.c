@@ -14,10 +14,13 @@
 #include "touch\lcd_api.h"
 #include "affichagelcd.h"
 #include "touch\touch_panel.h"
+#include "touch\timer_kivabien.h"
+#include "touch\capteurs.h"
 
 #include "constantes.h"
 #include "global.h" // fichier contenant toutes les déclarations de variables globales
 #include <stdio.h>
+
 
 
 
