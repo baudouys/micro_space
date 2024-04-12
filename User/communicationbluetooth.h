@@ -6,19 +6,21 @@
 #include "touch\lcd_api.h"
 #include "affichagelcd.h"
 #include "touch\touch_panel.h"
-#include "globaldec.h"
+//#include "globaldec.h"
 
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
 
-extern int GameMode;
-extern int speed;
-extern void jeu(void);
+//BLUETOOTH
+#define BUFFER_SIZE 64 // taille max du buffer de réception
+#define UART3_BAUD_RATE 38400
 
-void InitUART(void); // Initialise le module HC-05
-void SendString(char *); // Envoie une chaine de caractère via bluetooth : carte --> téléphone
-void UART0_IRQHandler(void); // Interruption qui permet de lire le message reçu via bluetooth : téléphone --> carte 
-void InterrutpionUART(void);
+extern int messagebluetooth;
+
+
+void InitialisationBluetooth(void);
+void UART0_IRQHandler(void); 
+void InterruptionBluetooth(void);
 
 #endif
