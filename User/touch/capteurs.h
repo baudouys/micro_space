@@ -3,5 +3,6 @@
 
 void initialisation_capteurs();
 void acquisition_capteurs();
+void deplacement_joueur();
 
 #endif

@@ -27,12 +27,16 @@
 // Function: Main
 //===========================================================//
 int main(void){
-	
 	initialisation_timer_capteur();
+	initialisation_capteurs();
 	
   while(1){
+		unsigned char test;
+		test = 0x8; 
+		test = test - 1;
     if(Flag_capteur){
 		  acquisition_capteurs();
+		  deplacement_joueur();
 		}
 	}
 }
