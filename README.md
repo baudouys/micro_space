@@ -17,6 +17,15 @@ git clone https://gitlab.enssat.fr/PIRCA/micro-space.git
 
 ## Obligatoire
 
+**Veuillez réaliser les commandes ci-dessous que lorsque vous êtes dans le répertoire du projet :**
+
+Par exemple : 
+```console
+Z:/Projet/micro_space
+```
+
+Pour se diriger utiliser le terminal `Git Bash` et non Cmd avec les commandes classiques : cd, ls, cd ..
+
 **Veuillez toujours vous assurer d'être dans la bonne branche lorsque vous réalisez un commit ou un push !** 
 Pour cela :
 
