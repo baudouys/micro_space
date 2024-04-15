@@ -1,9 +1,9 @@
 #include "communicationbluetooth.h"
+#include "affichageattaques.h"
 
 volatile int data_received = 0;
 char rx_buffer[BUFFER_SIZE];
 int rx_index = 0; 
-char MessageRecu;
 int n;
 
 void InitialisationBluetooth(){
@@ -43,7 +43,7 @@ void InitialisationBluetooth(){
 	UART_IntConfig(LPC_UART0, UART_INTCFG_RBR,ENABLE);
 	
 	n=sprintf(chaine,"bluetooth ok");
-	LCD_write_english_string (28,28,chaine,White,Blue);
+	LCD_write_english_string (32,100,chaine,White,Blue);
 }
 
 
@@ -56,26 +56,29 @@ void UART0_IRQHandler(void) { // fonction d'interruption pour l'UART0
 
 void InterruptionBluetooth(void) {
 	char chaine[50];
+	lcd_clear(Blue);
 
-	MessageRecu = UART_ReceiveByte(LPC_UART0);
+	//MessageRecu = UART_ReceiveByte(LPC_UART0);
 	if (MessageRecu == '2') {
 		//attaque random valant 2
-		n=sprintf(chaine,"attaque 2");
-	  LCD_write_english_string (30,30,chaine,White,Blue);
+		if (mana >= 2) Afficher_Attaque2();
 	}
 	if (MessageRecu == '3') {
 		//attaque random valant 3
-		n=sprintf(chaine,"attaque 3");
-	  LCD_write_english_string (30,30,chaine,White,Blue);
+		if (mana >= 3)	Afficher_Attaque3();
 	}
 	if (MessageRecu == '6') {
 		//attaque random valant 6
-		n=sprintf(chaine,"attaque 6");
-	  LCD_write_english_string (30,30,chaine,White,Blue);
+		if (mana >= 6)	Afficher_Attaque6();
 	}
 	if (MessageRecu == 's') {
 		//attaque random parmis les attaques spéciales
-		n=sprintf(chaine,"attaque s");
-	  LCD_write_english_string (30,30,chaine,White,Blue);
+		if (mana >= 16){	
+			n=sprintf(chaine,"ATTAQUE SPECIALE");
+			LCD_write_english_string (30,200,chaine,White,Blue);
+			Afficher_AttaqueS();	
+		}
 	}
+	DiminutionMana();
+	AffichageMana();
 }
