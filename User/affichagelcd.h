@@ -41,4 +41,5 @@ char SORT_eq(SORT a, SORT b);
 void ajout_Historique(char id, char position);
 void init_Historique(SORT *Historique);
 char est_dans_ecran(int x, int y);
-void dessiner_extra();
+void dessiner_joueur(unsigned char position);
+void effacer_joueur(unsigned char position);

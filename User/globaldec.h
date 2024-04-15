@@ -12,4 +12,5 @@ uint16_t touch_x, touch_y ;
 Bool Flag_capteur; // flag pour l'�chantillonage des capteurs d'humidit� et de contact
 Bool Capteur_contact_a; // Permet de garder en m�moire si pr�c�demment le capteur de contact est appuy�
 Bool Capteur_contact_n; // Permet de garder en m�moire si actuellement le capteur de contact est appuy�
+
 #endif
