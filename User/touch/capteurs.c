@@ -19,17 +19,15 @@ void initialisation_capteurs(){
 	config.Pinmode = PINSEL_PINMODE_PULLDOWN; // On configure un PULLDOWN, ainsi lorsque le capteur sera appuyé on lira un 1 et 0 sinon
 	config.OpenDrain = PINSEL_PINMODE_NORMAL;
 	PINSEL_ConfigPin(&config);
-  GPIO_SetDir(0, 0x1, 0); // Bit 0 pour le capteur de contact 
+  GPIO_SetDir(0, 0x1, 0); // Bit 0 pour le capteur de contact
 	initialisation_CAD(); // Initialisation du convertisseur analogique numerique pour le capteur de moisissure
+	lecture_CAD();
 	Capteur_contact_n = FALSE; // Initialement on considere que les capteurs sont au repos
 	Capteur_moisissure_n = FALSE; // idem
 }
 
 void acquisition_capteurs(){
 	uint32_t lecture_capteur; // Pour le capteur de contact
-	Capteur_moisissure_a = Capteur_moisissure_n; // Comme on va faire une nouvelle acquisition pour le capteu on stocke son etat actuel afin de comparer par la suite
-	lecture_CAD(); // On lit le capteur de moisissure, ce qui affectera la valeur de Capteur_moisissure_n
-	Capteur_contact_a = Capteur_contact_n; // Comme on va faire une nouvelle acquisition pour les capteur on stocke leurs etats actuels afin de comparer par la suite
 	lecture_capteur = GPIO_ReadValue(0); // On lit le capteur de contact
 	if(lecture_capteur & (1<<0)){Capteur_contact_n = TRUE;} // Si c'est un 1, c'est qu'il y a un contact donc capteur = TRUE
 	else{Capteur_contact_n = FALSE;} // Sinon c'est 0

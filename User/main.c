@@ -30,13 +30,21 @@ int main(void){
 	initialisation_timer_capteur();
 	initialisation_capteurs();
 	position_joueur = 2;
+	GPIO_SetDir(0, 0x3C0, 1);
 	
   while(1){
     if(Flag_capteur){
 			Flag_capteur = FALSE;
 		  acquisition_capteurs();
 		  deplacement_joueur();
+			Capteur_contact_a = Capteur_contact_n; // Comme on va faire une nouvelle acquisition pour le capteur on stocke son etats actuel afin de comparer par la suite
+	    Capteur_moisissure_a = Capteur_moisissure_n; // idem
 		}
+		GPIO_ClearValue(0,0x3C0);
+		if(position_joueur == 0){GPIO_SetValue(0,0x40);}
+		else if(position_joueur == 1){GPIO_SetValue(0,0x80);}
+		else if(position_joueur == 2){GPIO_SetValue(0,0x100);}
+		else{GPIO_SetValue(0,0x200);}
 	}
 }
 

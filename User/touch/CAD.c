@@ -4,7 +4,7 @@
 extern Bool Capteur_moisissure_n;
 
 void initialisation_CAD(){
-	ADC_Init(LPC_ADC,1000); // On allume le CAD
+	ADC_Init(LPC_ADC,94); // On allume le CAD
 	ADC_IntConfig(LPC_ADC,ADC_ADINTEN0,1); // On l'autorise a faire des interruptions
 	NVIC_EnableIRQ(ADC_IRQn);
 }
