@@ -39,7 +39,7 @@ int main(void)
 		InitialisationMana(); // Initialisation du mana (jauge pour le joueur téléphone)
 	
 	
-	// Boucle while
+	// Boucle while qui regarde si un message bluetooth est reçu
     while(1){ 
 			
 			if (messagebluetooth == 1){	// Si un message bluetooth est detecte (mis à 1 dans l'interruption)

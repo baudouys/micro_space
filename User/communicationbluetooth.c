@@ -21,8 +21,8 @@ void InitialisationBluetooth(){
 	
 	UART_Init(LPC_UART0, &maConfig);  // Configuration de l'UART 
 	
-	// Configuration de P0.2
-	
+	/*
+	// Configuration de P0.2	
 	mesPIN.Portnum = PINSEL_PORT_0;
 	mesPIN.Pinnum = PINSEL_PIN_2;
 	mesPIN.Funcnum = PINSEL_FUNC_1;
@@ -32,53 +32,53 @@ void InitialisationBluetooth(){
 	PINSEL_ConfigPin(&mesPIN);
 	
 	// configurer P0.3
-	mesPIN.Pinnum = PINSEL_PIN_3;
-	
+	mesPIN.Pinnum = PINSEL_PIN_3;	
 	PINSEL_ConfigPin(&mesPIN);
+	*/
 	
-	// Autorisation de la transmission de messages
-	UART_TxCmd(LPC_UART0,ENABLE);
-	// Autorisation des interruptions
-	NVIC_EnableIRQ(UART0_IRQn);
+	UART_TxCmd(LPC_UART0,ENABLE); //Transmission de messages autorisée
+	
+	NVIC_EnableIRQ(UART0_IRQn);	// Autorisation des interruptions
 	UART_IntConfig(LPC_UART0, UART_INTCFG_RBR,ENABLE);
 	
+	// Fin de l'initialisation avec un message ok sur l'écran
 	n=sprintf(chaine,"bluetooth ok");
 	LCD_write_english_string (32,100,chaine,White,Blue);
 }
 
 
-void UART0_IRQHandler(void) { // fonction d'interruption pour l'UART0
-	messagebluetooth = 1;
-	//UART_IntConfig(LPC_UART0, UART_INTCFG_RBR, DISABLE);
-	MessageRecu = UART_ReceiveByte(LPC_UART0);
-	
+// Fonction d'interruption pour l'UART0
+void UART0_IRQHandler(void) { 
+	messagebluetooth = 1;	// Indicateur qu'un message est reçu
+	MessageRecu = UART_ReceiveByte(LPC_UART0);	// Sauvegarde du message dans une variable
 }
 
+// Fonction dans le cas où un message est reçu
 void InterruptionBluetooth(void) {
 	char chaine[50];
-	lcd_clear(Blue);
+	lcd_clear(Blue);	//Effacement de l'écran pour afficher les attaques
 
-	//MessageRecu = UART_ReceiveByte(LPC_UART0);
+	// Distinction de cas selon la valeur de MessageRecu
 	if (MessageRecu == '2') {
-		//attaque random valant 2
-		if (mana >= 2) Afficher_Attaque2();
+		//Attaque valant 2
+		if (mana >= 2) Afficher_Attaque2();	// Si le mana du joueur téléphone est suffisant pour lancer l'attaque alors on lance l'attaque
 	}
 	if (MessageRecu == '3') {
-		//attaque random valant 3
+		//Attaque valant 3
 		if (mana >= 3)	Afficher_Attaque3();
 	}
 	if (MessageRecu == '6') {
-		//attaque random valant 6
+		//Attaque valant 6
 		if (mana >= 6)	Afficher_Attaque6();
 	}
 	if (MessageRecu == 's') {
-		//attaque random parmis les attaques spéciales
+		//Attaques spéciales
 		if (mana >= 16){	
 			n=sprintf(chaine,"ATTAQUE SPECIALE");
 			LCD_write_english_string (30,200,chaine,White,Blue);
 			Afficher_AttaqueS();	
 		}
 	}
-	DiminutionMana();
-	AffichageMana();
+	DiminutionMana();	// Le mana du joueur téléphone est diminué avec la valeur de MessageRecu
+	AffichageMana();	// Mise à jour de la barre de mana 
 }
