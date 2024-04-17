@@ -56,11 +56,11 @@ int main(void)
 		if (Flag_capteur == 1) {
 			if (Clock == 0) {
 					Clock = 1;
-				dessiner_joueur(i);
+				dessiner_joueur(1,10+2*i,10);
 			} else {
 				Clock = 0;
-				effacer_joueur(i);
-				i = (i + 1)%4;
+				effacer_joueur(1,10+2*i,10);	
+				i = (i + 1)%270+10;
 			}
 			Flag_capteur = 0;
 		}
