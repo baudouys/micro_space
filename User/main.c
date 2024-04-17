@@ -28,8 +28,6 @@
 int main(void)
 
 {
-	int n;
-	Bool Clock = 0; // Représentation de la Clock
 	int i = 0;
 	initialisation_timer_capteur();
 	// Init(); // init variable globales et pinsel son et IR => à faire
@@ -46,7 +44,6 @@ int main(void)
 	dessiner_ligne(2 * (56 + 3), 6, 319 - 12, 0, 'v', Green);
 	dessiner_ligne(3 * (56 + 3), 6, 319 - 12, 0, 'v', Green);
 	dessiner_ligne(4 * (56 + 3), 6, 319 - 12, 0, 'v', Green);
-
 	
 	
 
@@ -54,16 +51,12 @@ int main(void)
 	while(1){ 
 	// pour l'instant, le main fait juste quelques inits ...
 		if (Flag_capteur == 1) {
-			if (Clock == 0) {
-					Clock = 1;
-				dessiner_joueur(1,10+2*i,10);
-			} else {
-				Clock = 0;
-				effacer_joueur(1,10+2*i,10);	
-				i = (i + 1)%270+10;
+			i = (i + 5);
+			if (i > 200){
+				i = 0;
+			}
 			}
 			Flag_capteur = 0;
-		}
 	}
 }
 

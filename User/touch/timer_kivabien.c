@@ -19,7 +19,7 @@ void initialisation_timer_capteur(){
   maconfigmatch.StopOnMatch = DISABLE;
   maconfigmatch.ResetOnMatch = ENABLE;
   maconfigmatch.ExtMatchOutputType = TIM_EXTMATCH_NOTHING;
-  maconfigmatch.MatchValue = 10;
+  maconfigmatch.MatchValue = 70;
   TIM_ConfigMatch(LPC_TIM0, &maconfigmatch);
 
   NVIC_EnableIRQ(TIMER0_IRQn);

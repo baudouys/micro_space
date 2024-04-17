@@ -40,7 +40,7 @@ char est_dans_ecran(int x, int y)
 	return ((x >= 0 && x < 240) && (y >= 0 && y < 320));
 }
 
-void dessiner_joueur(unsigned char position, unsigned char X, unsigned char Y)
+void dessiner_spaceship(unsigned char X, unsigned char Y)
 {
 
 	dessiner_pixel(X + 14, Y + 0 , Spaceship_White);
@@ -630,7 +630,7 @@ void dessiner_joueur(unsigned char position, unsigned char X, unsigned char Y)
 	//--
 }
 
-void effacer_joueur(unsigned char position,unsigned char X, unsigned char Y)
+void effacer_joueur(unsigned char X, unsigned char Y)
 {
 	dessiner_rect(X,Y,32,32,0,1,Black,Black);
 }
