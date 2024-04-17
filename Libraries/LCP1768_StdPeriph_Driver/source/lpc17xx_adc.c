@@ -100,7 +100,7 @@ void ADC_DeInit(LPC_ADC_TypeDef *ADCx)
 
 	// Clear PDN bit
 	ADCx->ADCR &= ~ADC_CR_PDN;
-	// Turn on power and clock
+	// Turn off power and clock
 	CLKPWR_ConfigPPWR (CLKPWR_PCONP_PCAD, DISABLE);
 }
 
