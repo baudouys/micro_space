@@ -1,122 +1,29 @@
+/*===========================================================================================================================*/
+/* INCLUSION DES FICHIERS UTILES */
+/*===========================================================================================================================*/
+
 #include "lpc17xx_gpio.h"
 #include "lpc17xx_timer.h"
 #include "pitches.h"
- 
-// Déclaration des variables
-Bool FlagTimer = FALSE ;							// état du timer
-Bool NoteSuivante = FALSE ;							
-int NoteFaite ;
-int Creneau ;								// nombre de signaux à effectuer
-int CreneauxEffectues ;			// nombre de signaux effectués
-unsigned char Flag = 0;
 
+/*===========================================================================================================================*/
+// Déclaration des variables
+/*===========================================================================================================================*/
+
+Bool FlagTimer = FALSE ;															// état du timer							
+int NoteFaite = 0 ;
+extern int SubwayDuree[] ;
+extern int SubwayTheme[] ;
+//unsigned char Flag = 0;
 
 TIM_MATCHCFG_Type speakermatch ; 											// Déclaration de la variable speakermatch
 TIM_MATCHCFG_Type timer1match ; 											// Déclaration de la variable timer1match
 
-// Définition des fréquences et durées des notes de la musique
-int marioTheme[] = {
-  NOTE_E5, NOTE_E5, REST, NOTE_E5, REST, NOTE_C5, NOTE_E5,
-  NOTE_G5, REST, NOTE_G4, REST, 
-  NOTE_C5, NOTE_G4, REST, NOTE_E4,
-  NOTE_A4, NOTE_B4, NOTE_AS4, NOTE_A4,
-  NOTE_G4, NOTE_E5, NOTE_G5, NOTE_A5, NOTE_F5, NOTE_G5,
-  REST, NOTE_E5,NOTE_C5, NOTE_D5, NOTE_B4,
-  NOTE_C5, NOTE_G4, REST, NOTE_E4,
-  NOTE_A4, NOTE_B4, NOTE_AS4, NOTE_A4,
-  NOTE_G4, NOTE_E5, NOTE_G5, NOTE_A5, NOTE_F5, NOTE_G5,
-  REST, NOTE_E5,NOTE_C5, NOTE_D5, NOTE_B4,
-  
-  REST, NOTE_G5, NOTE_FS5, NOTE_F5, NOTE_DS5, NOTE_E5,
-  REST, NOTE_GS4, NOTE_A4, NOTE_C4, REST, NOTE_A4, NOTE_C5, NOTE_D5,
-  REST, NOTE_DS5, REST, NOTE_D5,
-  NOTE_C5, REST,
-  
-  REST, NOTE_G5, NOTE_FS5, NOTE_F5, NOTE_DS5, NOTE_E5,
-  REST, NOTE_GS4, NOTE_A4, NOTE_C4, REST, NOTE_A4, NOTE_C5, NOTE_D5,
-  REST, NOTE_DS5, REST, NOTE_D5,
-  NOTE_C5, REST,
-  
-  NOTE_C5, NOTE_C5, NOTE_C5, REST, NOTE_C5, NOTE_D5,
-  NOTE_E5, NOTE_C5, NOTE_A4, NOTE_G4,
-  
-  NOTE_C5, NOTE_C5, NOTE_C5, REST, NOTE_C5, NOTE_D5, NOTE_E5,
-  REST, 
-  NOTE_C5, NOTE_C5, NOTE_C5, REST, NOTE_C5, NOTE_D5,
-  NOTE_E5, NOTE_C5, NOTE_A4, NOTE_G4,
-  NOTE_E5, NOTE_E5, REST, NOTE_E5, REST, NOTE_C5, NOTE_E5,
-  NOTE_G5, REST, NOTE_G4, REST, 
-  NOTE_C5, NOTE_G4, REST, NOTE_E4,
-  
-  NOTE_A4, NOTE_B4, NOTE_AS4, NOTE_A4,
-  NOTE_G4, NOTE_E5, NOTE_G5, NOTE_A5, NOTE_F5, NOTE_G5,
-  REST, NOTE_E5, NOTE_C5, NOTE_D5, NOTE_B4,
-  
-  NOTE_C5, NOTE_G4, REST, NOTE_E4,
-  NOTE_A4, NOTE_B4, NOTE_AS4, NOTE_A4,
-  NOTE_G4, NOTE_E5, NOTE_G5, NOTE_A5, NOTE_F5, NOTE_G5,
-  REST, NOTE_E5, NOTE_C5, NOTE_D5, NOTE_B4,
-  
-  NOTE_E5, NOTE_C5, NOTE_G4, REST, NOTE_GS4,
-  NOTE_A4, NOTE_F5, NOTE_F5, NOTE_A4,
-  NOTE_D5, NOTE_A5, NOTE_A5, NOTE_A5, NOTE_G5, NOTE_F5,
-  
-  NOTE_E5, NOTE_C5, NOTE_A4, NOTE_G4,
-  NOTE_E5, NOTE_C5, NOTE_G4, REST, NOTE_GS4,
-  NOTE_A4, NOTE_F5, NOTE_F5, NOTE_A4,
-  NOTE_B4, NOTE_F5, NOTE_F5, NOTE_F5, NOTE_E5, NOTE_D5,
-  NOTE_C5, NOTE_E4, NOTE_E4, NOTE_C4,
-  
-  NOTE_E5, NOTE_C5, NOTE_G4, REST, NOTE_GS4,
-  NOTE_A4, NOTE_F5, NOTE_F5, NOTE_A4,
-  NOTE_D5, NOTE_A5, NOTE_A5, NOTE_A5, NOTE_G5, NOTE_F5,
-  
-  NOTE_E5, NOTE_C5, NOTE_A4, NOTE_G4,
-  NOTE_E5, NOTE_C5, NOTE_G4, REST, NOTE_GS4,
-  NOTE_A4, NOTE_F5, NOTE_F5, NOTE_A4,
-  NOTE_B4, NOTE_F5, NOTE_F5, NOTE_F5, NOTE_E5, NOTE_D5,
-  NOTE_C5, NOTE_E4, NOTE_E4, NOTE_C4,
-  NOTE_C5, NOTE_C5, NOTE_C5, REST, NOTE_C5, NOTE_D5, NOTE_E5,
-  REST,
-  
-  NOTE_C5, NOTE_C5, NOTE_C5, REST, NOTE_C5, NOTE_D5,
-  NOTE_E5, NOTE_C5, NOTE_A4, NOTE_G4,
-  NOTE_E5, NOTE_E5, REST, NOTE_E5, REST, NOTE_C5, NOTE_E5,
-  NOTE_G5, REST, NOTE_G4, REST, 
-  NOTE_E5, NOTE_C5, NOTE_G4, REST, NOTE_GS4,
-  NOTE_A4, NOTE_F5, NOTE_F5, NOTE_A4,
-  NOTE_D5, NOTE_A5, NOTE_A5, NOTE_A5, NOTE_G5, NOTE_F5,
-  
-  NOTE_E5, NOTE_C5, NOTE_A4, NOTE_G4,
-  NOTE_E5, NOTE_C5, NOTE_G4, REST, NOTE_GS4,
-  NOTE_A4, NOTE_F5, NOTE_F5, NOTE_A4,
-  NOTE_B4, NOTE_F5, NOTE_F5, NOTE_F5, NOTE_E5, NOTE_D5,
-  NOTE_C5, NOTE_E4, NOTE_E4, NOTE_C4,
-  
-  // Game over sound
-  //NOTE_C5, NOTE_G4, NOTE_E4,
-  //NOTE_A4, NOTE_B4, NOTE_A4, NOTE_GS4, NOTE_AS4, NOTE_GS4,
-  //NOTE_G4, NOTE_D4, NOTE_E4
-};
 
-int marioDuree[] = {
-  8, 8, 8, 8, 8, 8, 8, 4, 4, 8, 4, 4, 8, 4, 4, 4, 4, 8, 4, 8, 8, 8, 4, 8, 8, 8, 4,8, 8, 4, 4, 8, 4, 4, 4, 4, 8, 4, 8, 8, 8, 4, 8, 8, 
-	8, 4, 8, 8, 4, 4, 8, 8, 8, 4, 8, 8, 8, 8, 8, 8, 8, 8, 8, 4, 4, 8, 4, 2, 2, 4, 8, 8, 8, 4, 8, 8, 8, 8, 8, 8, 8, 8, 8, 4, 4, 8, 4, 2, 
-	2, 8, 4, 8, 8, 8, 4, 8, 4, 8, 2, 8, 4, 8, 8, 8, 8, 8, 1, 8, 4, 8, 8, 8, 4, 8, 4, 8, 2, 8, 8, 8, 8, 8, 8, 4, 4, 4, 4, 4, 4, 8, 4, 4,
-  4, 4, 8, 4, 8, 8, 8, 4, 8, 8, 8, 4, 8, 8, 4, 4, 8, 4, 4, 4, 4, 8, 4, 8, 8, 8, 4, 8, 8, 8, 4, 8, 8, 4, 8, 4, 8, 4, 4, 8, 4, 8, 2, 8, 
-	8, 8, 8, 8, 8, 8, 4, 8, 2, 8, 4, 8, 4, 4, 8, 4, 8, 2, 8, 4, 8, 8, 8, 8, 8, 4, 8, 2, 8, 4, 8, 4, 4, 8, 4, 8, 2, 8, 8, 8, 8, 8, 8, 8, 
-	4, 8, 2, 8, 4, 8, 4, 4, 8, 4, 8, 2, 8, 4, 8, 8, 8, 8, 8, 4, 8, 2, 8, 4, 8, 8, 8, 8, 8, 1, 8, 4, 8, 8, 8, 4, 8, 4, 8, 2, 8, 8, 8, 8,
-	8, 8, 4, 4, 4, 4, 4, 8, 4, 8, 4, 4, 8, 4, 8, 2, 8, 8, 8, 8, 8, 8, 8, 4, 8, 2, 8, 4, 8, 4, 4, 8, 4, 8, 2, 8, 4, 8, 8, 8, 8, 8, 4, 8,
-	2,
-  
-  //game over sound
-  //4, 4, 4,
-  //8, 8, 8, 8, 8, 8,
-  //8, 8, 2
-};
-
-
+/*===========================================================================================================================*/
 /* PROGRAMMATION DU SPEAKER POUR LA MUSIQUE DE FOND (TIMER0) */
+/*===========================================================================================================================*/
+
 void InitSpeaker(){
 	TIM_TIMERCFG_Type speaker ; 													// Déclaration de la variable myconfig
 	
@@ -131,7 +38,7 @@ void InitSpeaker(){
 	speakermatch.ResetOnMatch = ENABLE ;									// Reset sur le match autorisé
 	speakermatch.StopOnMatch = DISABLE ;									// Stop sur le match non autorisé
 	speakermatch.IntOnMatch = ENABLE ;
-	//speakermatch.MatchValue = 10 ;												// valeur du match
+	speakermatch.MatchValue = 10 ;												// valeur du match
 	speakermatch.ExtMatchOutputType = 0 ;
 	
 	TIM_ConfigMatch(LPC_TIM0, &speakermatch) ;						// Configuration du match
@@ -140,15 +47,13 @@ void InitSpeaker(){
 	
 	TIM_Cmd(LPC_TIM0, ENABLE) ; 													// Démarrage du Timer
 	
-	Creneau = 0 ;								// nombre de signaux à effectuer
-	CreneauxEffectues = 0 ;			// nombre de signaux effectués
 	
 }
-
+/*===========================================================================================================================*/
 /* ROUTINE D'INTERRUPTION DU TIMER0 */ 
-void TIMER0_IRQHandler(){																// Nom de fonction à respecter sinon pas d'intérruption possible
+/*===========================================================================================================================*/
 
-	//CreneauxEffectues = CreneauxEffectues + 1 ;							// on incremente le compteur
+void TIMER0_IRQHandler(){																// Nom de fonction à respecter sinon pas d'intérruption possible
 	
 	if(!FlagTimer){
 		GPIO_SetValue(0, 1 << 26) ;
@@ -158,34 +63,30 @@ void TIMER0_IRQHandler(){																// Nom de fonction à respecter sinon pa
 		GPIO_ClearValue(0, 1 << 26) ;
 		FlagTimer = FALSE ;
 	}
-	//if(Creneau <= CreneauxEffectues){
-	//	NoteSuivante = FALSE ;
-	//}
 	
 	TIM_ClearIntPending(LPC_TIM0,TIM_MR0_INT) ; 						// Acquittement (sinon interruption bizarre : non respect des 10ms)
 	
 }
 
+/*===========================================================================================================================*/
+/* PROCEDURE POUR JOUER UNE NOTE EN UTILISANT LE MATCH DU TIMER0 */
+/*===========================================================================================================================*/
 
 void JouerUneNote(float f, int t){
-	//if(!NoteSuivante){
-		
-		
+
 		//speakermatch.MatchValue = 1000000/f;   											 // On joue la note
-   	speakermatch.MatchValue = (int)(1/f*1000000);
+   	speakermatch.MatchValue = (int)((1/f)*1000000);						// mettre le timer dans la bonne unité 
 	
 		TIM_ConfigMatch(LPC_TIM0,&speakermatch);
    	TIM_ResetCounter(LPC_TIM0);   	 											// On reset le timer	 
 		TIM_Cmd(LPC_TIM0, ENABLE);   	 												// On allume le timer 
 		
-   	//Creneau = f * t ;
-		//CreneauxEffectues = 0 ;																// on remet le compteur à 0
-		//NoteSuivante = TRUE ;
-	//}
 }
 
-
+/*===========================================================================================================================*/
 /* INITIALISATION DU TIMER 1 : permet de jouer la musique en intérruption */
+/*===========================================================================================================================*/
+
 void InitTimer1(){
 	TIM_TIMERCFG_Type timer1 ; 													// Déclaration de la variable myconfig
 	
@@ -199,7 +100,7 @@ void InitTimer1(){
 	timer1match.ResetOnMatch = ENABLE ;									// Reset sur le match autorisé
 	timer1match.StopOnMatch = DISABLE ;									// Stop sur le match non autorisé
 	timer1match.IntOnMatch = ENABLE ;
-	//timer1match.MatchValue = marioDuree[0] ;	// valeur du match
+	timer1match.MatchValue = SubwayDuree[0] ;						// valeur du match
 	timer1match.ExtMatchOutputType = 0 ;
 	
 	TIM_ConfigMatch(LPC_TIM1, &timer1match) ;						// Configuration du match
@@ -211,24 +112,32 @@ void InitTimer1(){
 }
 
 
-
+/*===========================================================================================================================*/
 /* ROUTINE D'INTERRUPTION DU TIMER1 */ 
+/*===========================================================================================================================*/
+
 void TIMER1_IRQHandler(){	
 	
-	timer1match.MatchValue = 100000;//marioDuree[NoteFaite] ;
+	timer1match.MatchValue = 10000*SubwayDuree[NoteFaite] ; //100000 ; //marioDuree[NoteFaite] ;
 	TIM_ConfigMatch(LPC_TIM1,&timer1match);
   TIM_ResetCounter(LPC_TIM1);   	 											// On reset le timer	 
 	TIM_Cmd(LPC_TIM1, ENABLE);   	 												// On allume le timer 
 	
-	Flag = !Flag;
-	if(Flag)
-	{
-		JouerUneNote(2*marioTheme[0],0);
+	JouerUneNote(2*SubwayTheme[NoteFaite],0);
+	NoteFaite = NoteFaite + 1 ; 
+	if(NoteFaite > 62){
+		NoteFaite = 0 ;														// on réinitialise le compteur
 	}
-	else
-	{
-		JouerUneNote(2*marioTheme[5],0);
-	}
+	
+	//Flag = !Flag;
+	//if(Flag)
+	//{
+		//JouerUneNote(2*marioTheme[0],0);
+	//}
+	//else
+	//{
+		//JouerUneNote(2*marioTheme[5],0);
+	//}
 	
 	/*JouerUneNote(marioTheme[NoteFaite], marioDuree[NoteFaite]) ;
 	NoteFaite = NoteFaite + 1 ;									// on incremente le compteur de note
@@ -238,6 +147,10 @@ void TIMER1_IRQHandler(){
 	*/
 	TIM_ClearIntPending(LPC_TIM1,TIM_MR1_INT) ; 						// Acquittement 
 }
+
+
+
+
 
 
 
