@@ -12,14 +12,17 @@ extern Bool Flag_capteur;
 extern unsigned char position_joueur;
 
 void initialisation_capteurs(){
-	PINSEL_CFG_Type config; // Configuration de P0.0 pour le capteru de contact
-	config.Portnum = 0;
+	PINSEL_CFG_Type config;
+	config.Portnum = 0; // Configuration de P0.0 pour le capteur de contact
 	config.Pinnum = 0;
 	config.Funcnum = 0;
 	config.Pinmode = PINSEL_PINMODE_PULLDOWN; // On configure un PULLDOWN, ainsi lorsque le capteur sera appuyé on lira un 1 et 0 sinon
 	config.OpenDrain = PINSEL_PINMODE_NORMAL;
 	PINSEL_ConfigPin(&config);
   GPIO_SetDir(0, 0x1, 0); // Bit 0 pour le capteur de contact
+	config.Pinnum = 24; // Configaration de P0.24 pour le CAN
+	config.Funcnum = 1;
+	PINSEL_ConfigPin(&config);
 	initialisation_CAD(); // Initialisation du convertisseur analogique numerique pour le capteur de moisissure
 	lecture_CAD();
 	Capteur_contact_n = FALSE; // Initialement on considere que les capteurs sont au repos
