@@ -44,19 +44,26 @@ int main(void)
 	dessiner_ligne(2 * (56 + 3), 6, 319 - 12, 0, 'v', Green);
 	dessiner_ligne(3 * (56 + 3), 6, 319 - 12, 0, 'v', Green);
 	dessiner_ligne(4 * (56 + 3), 6, 319 - 12, 0, 'v', Green);
+	dessiner_joueur(1);
 	
-	
+	dessiner_joueur(3);
 
 	  
 	while(1){ 
 	// pour l'instant, le main fait juste quelques inits ...
+		
 		if (Flag_capteur == 1) {
-			i = (i + 5);
-			if (i > 200){
+				// effacer 
+				// dessiner
+			i = (i + 10);
+			if (i > 100){
 				i = 0;
+				// effacer
 			}
-			}
-			Flag_capteur = 0;
+		}
+		Flag_capteur = 0;
+		
+		
 	}
 }
 

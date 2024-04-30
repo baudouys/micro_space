@@ -1,9 +1,6 @@
 
-/*
-Fonction permettant de dessiner un rectangle de coordonnées (x,y)
-de longueur lng, de largeur lrg, d'épaisseur de trait de bordure e,
-plein ou vide, de couleur de bordure e_color et de fond bg_color
-*/
+
+#include <stdint.h>
 
 typedef struct
 {
@@ -12,6 +9,12 @@ typedef struct
     unsigned char id;
 } SORT;
 
+typedef struct
+{
+    const char *data;
+    uint16_t width;
+    uint16_t height;
+} tImage;
 
 
 void dessiner_rect(
@@ -41,5 +44,7 @@ char SORT_eq(SORT a, SORT b);
 void ajout_Historique(char id, char position);
 void init_Historique(SORT *Historique);
 char est_dans_ecran(int x, int y);
-void dessiner_joueur(unsigned char X, unsigned char Y);
+void dessiner_joueur(unsigned char pos);
 void effacer_joueur(unsigned char X, unsigned char Y);
+void dessiner_qqc(tImage img, unsigned int X, unsigned int Y);
+void effacer_qqc(tImage img, unsigned int X, unsigned int Y);
