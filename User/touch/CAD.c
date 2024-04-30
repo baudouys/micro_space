@@ -1,7 +1,6 @@
 #include "CAD.h"
 #include "lpc17xx_adc.h"
-
-extern Bool Capteur_moisissure_n;
+#include "globaldec.h" // fichier contenant toutes les déclarations de variables globales
 
 void initialisation_CAD(){
 	ADC_Init(LPC_ADC,94); // On allume le CAD

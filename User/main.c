@@ -17,11 +17,8 @@
 #include "touch\timer_kivabien.h"
 #include "touch\capteurs.h"
 #include "LPC17xx.h"
-
-#include "globaldec.h" // fichier contenant toutes les déclarations de variables globales
 #include <stdio.h>
-
-
+#include "global.h"
 
 //===========================================================//
 // Function: Main
@@ -30,6 +27,7 @@ int main(void){
 	initialisation_timer_capteur();
 	initialisation_capteurs();
 	position_joueur = 2;
+	mana = 0;
 	
   while(1){
     if(Flag_capteur){

@@ -3,5 +3,6 @@
 
 void initialisation_timer_capteur();
 void TIMER0_IRQHandler();
+void TIMER1_IRQHandler();
 
 #endif
