@@ -2,24 +2,39 @@
 #include "lpc_types.h"
 #include "lpc17xx_gpio.h"
 #include "lpc17xx_pinsel.h"
-
-extern Bool Capteur_contact_n;
-extern Bool Flag_capteur;
+#include "touch\CAD.h"
+#include "global.h" // fichier contenant toutes les déclarations de variables globales
 
 void initialisation_capteurs(){
 	PINSEL_CFG_Type config;
-	config.Portnum = 1;
+	config.Portnum = 0; // Configuration de P0.0 pour le capteur de contact
 	config.Pinnum = 0;
 	config.Funcnum = 0;
-	config.Pinmode = PINSEL_PINMODE_PULLDOWN;
+	config.Pinmode = PINSEL_PINMODE_PULLDOWN; // On configure un PULLDOWN, ainsi lorsque le capteur sera appuyé on lira un 1 et 0 sinon
 	config.OpenDrain = PINSEL_PINMODE_NORMAL;
 	PINSEL_ConfigPin(&config);
-	config.Pinnum = 1;
+  GPIO_SetDir(0, 0x1, 0); // Bit 0 pour le capteur de contact
+	config.Pinnum = 24; // Configaration de P0.24 pour le CAN
+	config.Funcnum = 1;
 	PINSEL_ConfigPin(&config);
-  GPIO_SetDir(1, 0x3, 0); // Bit 0 pour le contact et bit 1 pour le moisisure
+	initialisation_CAD(); // Initialisation du convertisseur analogique numerique pour le capteur de moisissure
+	lecture_CAD();
+	Capteur_contact_n = FALSE; // Initialement on considere que les capteurs sont au repos
+	Capteur_moisissure_n = FALSE; // idem
 }
 
 void acquisition_capteurs(){
-	Flag_capteur = FALSE;
-  Capteur_contact_n = TRUE; // Ce qui va bien qui est true ou false
+	uint32_t lecture_capteur; // Pour le capteur de contact
+	lecture_capteur = GPIO_ReadValue(0); // On lit le capteur de contact
+	if(lecture_capteur & (1<<0)){Capteur_contact_n = TRUE;} // Si c'est un 1, c'est qu'il y a un contact donc capteur = TRUE
+	else{Capteur_contact_n = FALSE;} // Sinon c'est 0
+}
+
+void deplacement_joueur(){
+  if(Capteur_contact_n && (Capteur_contact_n != Capteur_contact_a)){
+	  if(position_joueur != 0){position_joueur = position_joueur - 1;}
+	}
+	if(Capteur_moisissure_n && (Capteur_moisissure_n != Capteur_moisissure_a)){
+	  if(position_joueur != 3){position_joueur = position_joueur + 1;}
+	}
 }

@@ -3,13 +3,13 @@
 #include "lpc_types.h"
 #include "LPC17xx.h"
 #include "core_cm3.h"
-
-extern Bool Flag_capteur;
+#include "globaldec.h" // fichier contenant toutes les déclarations de variables globales
 
 void initialisation_timer_capteur(){
   TIM_TIMERCFG_Type maconfig;
   TIM_MATCHCFG_Type maconfigmatch;
 
+	// Gestion du timer 0 pour les capteurs
   maconfig.PrescaleOption = TIM_PRESCALE_USVAL;
   maconfig.PrescaleValue = 1000;
   TIM_Init(LPC_TIM0, TIM_TIMER_MODE, &maconfig);
@@ -19,7 +19,7 @@ void initialisation_timer_capteur(){
   maconfigmatch.StopOnMatch = DISABLE;
   maconfigmatch.ResetOnMatch = ENABLE;
   maconfigmatch.ExtMatchOutputType = TIM_EXTMATCH_NOTHING;
-  maconfigmatch.MatchValue = 1000;
+  maconfigmatch.MatchValue = 50;
   TIM_ConfigMatch(LPC_TIM0, &maconfigmatch);
 
   NVIC_EnableIRQ(TIMER0_IRQn);

@@ -16,11 +16,8 @@
 #include "touch\touch_panel.h"
 #include "touch\timer_kivabien.h"
 #include "touch\capteurs.h"
-#include "constantes.h"
-#include "globaldec.h" // fichier contenant toutes les déclarations de variables globales
-
-
-
+#include "LPC17xx.h"
+#include "global.h"
 
 //===========================================================//
 // 						Function: Main
@@ -28,9 +25,13 @@
 int main(void)
 
 {
-	int i = 0;
-	int j = 0;
 	initialisation_timer_capteur();
+
+	initialisation_capteurs();
+	position_joueur = 2;
+	position_joueur_prec = position_joueur;
+	mana = 0;
+
 	lcd_Initializtion(); // init pinsel ecran et init LCD
 						 
 	lcd_clear(Black);
@@ -47,21 +48,48 @@ int main(void)
 	
 	while(1){ 
 	// pour l'instant, le main fait juste quelques inits ...
-		if (Flag_capteur == 1) {
-			if (i == 0){
+	if (Flag_capteur == TRUE)
+	{
+		position_joueur_prec = position_joueur;
+		Flag_capteur = FALSE;
+		acquisition_capteurs();
+		deplacement_joueur();
+		Capteur_contact_a = Capteur_contact_n;		 // Comme on va faire une nouvelle acquisition pour le capteur on stocke son etats actuel afin de comparer par la suite
+		Capteur_moisissure_a = Capteur_moisissure_n; // idem
+		if (position_joueur != position_joueur_prec){
+		switch(position_joueur){
+			case 0 : 
 				effacer_joueur(0);
 				effacer_joueur(1);
 				effacer_joueur(2);
-				effacer_joueur(3);
-			}
-			if (i == 1){
-				dessiner_joueur(j);
-				j = (j + 1)%4;
-			}
-			i = (i + 1)%2;
-			Flag_capteur = 0;
+				effacer_joueur(3);	
+				dessiner_joueur(0);
+				break;
+			case 1: 
+				effacer_joueur(0);
+				effacer_joueur(1);
+				effacer_joueur(2);
+				effacer_joueur(3);	
+				dessiner_joueur(1);
+				break;
+			case 2 : 
+				effacer_joueur(0);
+				effacer_joueur(1);
+				effacer_joueur(2);
+				effacer_joueur(3);	
+				dessiner_joueur(2);
+				break;
+			case 3 : 
+				effacer_joueur(0);
+				effacer_joueur(1);
+				effacer_joueur(2);
+				effacer_joueur(3);	
+				dessiner_joueur(3);
+				break;
 		}
 	}
+	}
+  }
 }
 
 //---------------------------------------------------------------------------------------------	
