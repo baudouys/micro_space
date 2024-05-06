@@ -1,5 +1,5 @@
 //===========================================================//
-// Projet Micro - INFO1 - ENSSAT - S2 2018							 //
+// Projet Micro - INFO1 - ENSSAT - S2 2018							     //
 //===========================================================//
 // File                : Programme de départ
 // Hardware Environment: Open1768
@@ -18,7 +18,7 @@
 #include "touch\capteurs.h"
 #include "LPC17xx.h"
 #include <stdio.h>
-#include "global.h"
+#include "globaldec.h"
 
 //===========================================================//
 // Function: Main

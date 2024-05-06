@@ -3,7 +3,7 @@
 #include "lpc_types.h"
 #include "LPC17xx.h"
 #include "core_cm3.h"
-#include "globaldec.h" // fichier contenant toutes les déclarations de variables globales
+#include "global.h" // fichier contenant toutes les déclarations de variables globales
 
 void initialisation_timer_capteur(){
   TIM_TIMERCFG_Type maconfig;
@@ -25,12 +25,15 @@ void initialisation_timer_capteur(){
   NVIC_EnableIRQ(TIMER0_IRQn);
   TIM_Cmd(LPC_TIM0, ENABLE);
 	
-	// Gestion du timer 1 pour le mana
-	maconfig.PrescaleValue = 10000;
+	// Gestion du timer 1 pour le mana et la vitesse de défilement
 	TIM_Init(LPC_TIM1, TIM_TIMER_MODE, &maconfig);
 	
-	maconfigmatch.MatchValue = 2;
+	maconfigmatch.MatchChannel = 0;
+	maconfigmatch.MatchValue = 199;
 	TIM_ConfigMatch(LPC_TIM1, &maconfigmatch);
+	
+	maconfigmatch.MatchChannel = 1;
+	maconfigmatch.MatchValue = 1;
 	
 	NVIC_EnableIRQ(TIMER1_IRQn);
   TIM_Cmd(LPC_TIM1, ENABLE);
@@ -42,5 +45,8 @@ void TIMER0_IRQHandler(){
 }
 
 void TIMER1_IRQHandler(){
-  mana = mana +1;
+	if(TIM_GetIntStatus(LPC_TIM1,TIM_MR0_INT) == SET){
+	mana = mana +1;
+	TIM_ClearIntPending(LPC_TIM1, TIM_MR0_INT);
+	}  
 }

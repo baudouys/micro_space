@@ -3,7 +3,7 @@
 #include "lpc17xx_gpio.h"
 #include "lpc17xx_pinsel.h"
 #include "touch\CAD.h"
-#include "globaldec.h" // fichier contenant toutes les déclarations de variables globales
+#include "global.h" // fichier contenant toutes les déclarations de variables globales
 
 void initialisation_capteurs(){
 	PINSEL_CFG_Type config;
