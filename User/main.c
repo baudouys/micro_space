@@ -28,9 +28,11 @@
 int main(void)
 
 {
-	int i = 0;
+	int i = 10;
+	int j = 100;
+	int k = 200;
 	initialisation_timer_capteur();
-	// Init(); // init variable globales et pinsel son et IR => à faire
+	// Init(); // init variable globalwes et pinsel son et IR => à faire
 	lcd_Initializtion(); // init pinsel ecran et init LCD
 						 // affichage sur l'écran d'un exemple de 4 carrés de couleur et d'une chaine de caractère
 	lcd_clear(Black);
@@ -44,20 +46,76 @@ int main(void)
 	dessiner_ligne(2 * (56 + 3), 6, 319 - 12, 0, 'v', Green);
 	dessiner_ligne(3 * (56 + 3), 6, 319 - 12, 0, 'v', Green);
 	dessiner_ligne(4 * (56 + 3), 6, 319 - 12, 0, 'v', Green);
-	dessiner_joueur(1);
+	lcd_clear(Black);
 	
-	dessiner_joueur(3);
-
-	  
 	while(1){ 
 	// pour l'instant, le main fait juste quelques inits ...
-		
-		if (Flag_capteur == 1) {
-				// effacer 
-				// dessiner
+		dessiner_joueur(1);
+		if (1 == 1) {
+			effacer_qqc(asteroid,120,i-10);
+			dessiner_qqc(asteroid,120, i);
+			
+			effacer_qqc(asteroid,65,i-10);
+			dessiner_qqc(asteroid,65, i);
+			
+			effacer_qqc(asteroid,8,i-10);
+			dessiner_qqc(asteroid,8, i);
+			
+			effacer_qqc(asteroid,180,i-10);
+			dessiner_qqc(asteroid,180, i);
+			
+			effacer_qqc(iss_wing_destoyed,120,j-10);
+			dessiner_qqc(iss_wing_destoyed,120, j);
+			
+			effacer_qqc(iss_wing_destoyed,65,j-10);
+			dessiner_qqc(iss_wing_destoyed,65, j);
+			
+			effacer_qqc(iss_wing_destoyed,8,j-10);
+			dessiner_qqc(iss_wing_destoyed,8, j);
+			
+			effacer_qqc(iss_wing_destoyed,180,j-10);
+			dessiner_qqc(iss_wing_destoyed,180, j);
+			
+			effacer_qqc(iss_wing_destoyed_v2,120,k-10);
+			dessiner_qqc(iss_wing_destoyed_v2,120, k);
+			
+			effacer_qqc(iss_wing_destoyed_v2,65,k-10);
+			dessiner_qqc(iss_wing_destoyed_v2,65, k);
+			
+			effacer_qqc(iss_wing_destoyed_v2,8,k-10);
+			dessiner_qqc(iss_wing_destoyed_v2,8, k);
+			
+			effacer_qqc(iss_wing_destoyed_v2,180,k-10);
+			dessiner_qqc(iss_wing_destoyed_v2,180, k);
+			
+				
 			i = (i + 10);
-			if (i > 100){
+			if (i > 280){
+				effacer_qqc(asteroid,120,i-10);
+				effacer_qqc(asteroid,65,i-10);
+				effacer_qqc(asteroid,8,i-10);
+				effacer_qqc(asteroid,180,i-10);
 				i = 0;
+				// effacer
+			}
+			
+			j = (j + 10);
+			if (j > 280){
+				effacer_qqc(asteroid,120,j-10);
+				effacer_qqc(asteroid,65,j-10);
+				effacer_qqc(asteroid,8,j-10);
+				effacer_qqc(asteroid,180,j-10);
+				j = 0;
+				// effacer
+			}
+			
+			k = (k + 10);
+			if (k > 280){
+				effacer_qqc(iss_wing_destoyed_v2,120,k-10);
+				effacer_qqc(iss_wing_destoyed_v2,65,k-10);
+				effacer_qqc(iss_wing_destoyed_v2,8,k-10);
+				effacer_qqc(iss_wing_destoyed_v2,180,k-10);
+				k = 0;
 				// effacer
 			}
 		}

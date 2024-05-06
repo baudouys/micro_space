@@ -1,13 +1,7 @@
-
-
 #include <stdint.h>
 
-typedef struct
-{
-    unsigned char hauteur;
-    unsigned char position;
-    unsigned char id;
-} SORT;
+#ifndef AFFICHAGELCD_H
+#define AFFICHAGELCD_H
 
 typedef struct
 {
@@ -15,6 +9,14 @@ typedef struct
     uint16_t width;
     uint16_t height;
 } tImage;
+
+
+typedef struct
+{
+    unsigned char hauteur;
+    unsigned char position;
+    unsigned char id;
+} SORT;
 
 
 void dessiner_rect(
@@ -48,3 +50,5 @@ void dessiner_joueur(unsigned char pos);
 void effacer_joueur(unsigned char X, unsigned char Y);
 void dessiner_qqc(tImage img, unsigned int X, unsigned int Y);
 void effacer_qqc(tImage img, unsigned int X, unsigned int Y);
+
+#endif

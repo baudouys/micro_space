@@ -8,9 +8,11 @@
 SORT Historique[Longueur_Historique]; // Historique des sorts lancées actuellement à l'écran;
 SORT SORT_NULL = {0, 0, 0};
 
-const tImage Image = {image_data_Image, 10, 10};							   // test
 const tImage spaceship_withcolors = {image_data_spaceship_withcolors, 32, 32}; // spaceship
 const tImage asteroid = {image_data_asteroid, 53, 43};						   // asteroid
+const tImage iss_wing_destoyed_v2 = {image_data_iss_wing_destoyed_v2, 55, 44}; // iss_wing_destoyed_v2
+const tImage iss_wing_destoyed = {image_data_iss_wing_destoyed, 55, 44};	   // iss_wing_destoyed
+const tImage asteroid_v2 = {image_data_asteroid_v2, 30, 23};				   // asteroid_v2
 
 void init_Historique(SORT *Historique)
 {
@@ -59,7 +61,7 @@ void dessiner_ligne(unsigned int x, unsigned int y, unsigned int l, unsigned int
 		for (j = y; j <= y + l; j++)
 		{
 			lcd_SetCursor(x, j); // on place le curseur � la bonne position
-			rw_data_prepare();
+			// rw_data_prepare();
 			for (i = 0; i <= e; i++)
 			{
 				write_data(color); // on trace un point et on passe � la position suivante
@@ -82,12 +84,12 @@ void dessiner_ligne(unsigned int x, unsigned int y, unsigned int l, unsigned int
 
 void dessiner_pixel(unsigned int x, unsigned int y, unsigned short color)
 {
-	lcd_SetCursor(x, y); // on place le curseur � la bonne position
-	if (est_dans_ecran(x,y)){
+	if (est_dans_ecran(x, y))
+	{
+		lcd_SetCursor(x, y); // on place le curseur � la bonne position
 		rw_data_prepare(); 
 		write_data(color);
 	}
-	
 }
 
 void dessiner_rect(unsigned int x, unsigned int y, unsigned int lng, unsigned int lrg, unsigned int e, unsigned short plein, unsigned short e_color, unsigned short bg_color)

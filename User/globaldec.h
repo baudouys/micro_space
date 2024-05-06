@@ -2,6 +2,7 @@
 #include <stdint.h>
 #include "lpc17xx_i2c.h"
 
+
 #ifndef GLOBALDEC_H
 #define GLOBALDEC_H
 // mettez ici toutes les d�clarations de variables globales
