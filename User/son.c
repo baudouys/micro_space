@@ -12,8 +12,8 @@
 
 Bool FlagTimer = FALSE ;															// état du timer							
 int NoteFaite = 0 ;
-extern int SubwayDuree[] ;
-extern int SubwayTheme[] ;
+extern int PacmanDuree[] ;
+extern int PacmanTheme[] ;
 //unsigned char Flag = 0;
 
 TIM_MATCHCFG_Type speakermatch ; 											// Déclaration de la variable speakermatch
@@ -100,7 +100,7 @@ void InitTimer1(){
 	timer1match.ResetOnMatch = ENABLE ;									// Reset sur le match autorisé
 	timer1match.StopOnMatch = DISABLE ;									// Stop sur le match non autorisé
 	timer1match.IntOnMatch = ENABLE ;
-	timer1match.MatchValue = SubwayDuree[0] ;						// valeur du match
+	timer1match.MatchValue = PacmanDuree[0] ;						// valeur du match
 	timer1match.ExtMatchOutputType = 0 ;
 	
 	TIM_ConfigMatch(LPC_TIM1, &timer1match) ;						// Configuration du match
@@ -118,14 +118,14 @@ void InitTimer1(){
 
 void TIMER1_IRQHandler(){	
 	
-	timer1match.MatchValue = 10000*SubwayDuree[NoteFaite] ; //100000 ; //marioDuree[NoteFaite] ;
+	timer1match.MatchValue = 1.1*10000*PacmanDuree[NoteFaite] ; //100000 ; //marioDuree[NoteFaite] ;
 	TIM_ConfigMatch(LPC_TIM1,&timer1match);
   TIM_ResetCounter(LPC_TIM1);   	 											// On reset le timer	 
 	TIM_Cmd(LPC_TIM1, ENABLE);   	 												// On allume le timer 
 	
-	JouerUneNote(2*SubwayTheme[NoteFaite],0);
+	JouerUneNote(2*PacmanTheme[NoteFaite],0);
 	NoteFaite = NoteFaite + 1 ; 
-	if(NoteFaite > 62){
+	if(NoteFaite > 30){
 		NoteFaite = 0 ;														// on réinitialise le compteur
 	}
 	
