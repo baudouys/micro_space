@@ -28,7 +28,7 @@
 // Function: Main
 //===========================================================//
 int main(void)
-{	  
+  {	  
 	// Initialisations 
 	  int n; 
 		lcd_Initializtion(); // Initialisation de l'ecran LCD, validation avec une première écriture

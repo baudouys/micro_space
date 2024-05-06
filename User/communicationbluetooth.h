@@ -1,7 +1,7 @@
-/*
+
 #ifndef _BLUETOOTH_H
 #define _BLUETOOTH_H
-*/
+
 
 #include <stdlib.h>
 #include <stdio.h>
@@ -36,4 +36,4 @@ void InitialisationBluetooth(void);
 void UART0_IRQHandler(void); 
 void InterruptionBluetooth(void);
 
-//#endif
+#endif

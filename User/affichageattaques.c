@@ -26,8 +26,8 @@ void Afficher_Attaque2(){
 }
 
 
-// Fonction d'affichage d'une attaque valant 3
-void Afficher_Attaque3(){
+// Fonction d'affichage d'une attaque valant 4
+void Afficher_Attaque4(){
 	int i = rand()%6 ;
 	
 	switch (i){		
@@ -63,8 +63,8 @@ void Afficher_Attaque3(){
 	}
 }
 
-// Fonction d'affichage d'une attaque valant 6
-void Afficher_Attaque6(){
+// Fonction d'affichage d'une attaque valant 7
+void Afficher_Attaque7(){
 	int i = rand()%4 ;
 	
 	switch (i){		
@@ -96,19 +96,67 @@ void Afficher_Attaque6(){
 
 // Fonction d'affichage d'une attaque spéciale, valant 2
 void Afficher_AttaqueS(){
-	int i = rand()%4 ;
-	
+	char chaine [50] ;
+	int n ;
+	int i = rand()%3 ;
+	int j ;
 	switch (i){		
-		case 0 :	
+		
+		case 0 :	//colonne à une extrémité bloquée temporairement
+			j = rand()%2 ; // random pour choisir la colonne
+			switch (j){
+				case 0 : // blocage de la première colonne
+						dessiner_rect(15,15,50,250,2,1,White,Black);					
+				break;
+				
+				case 1 :	//blocage de la dernière colonne		
+						dessiner_rect(165,15,50,250,2,1,White,Black);
+				break;
+			}
+			
 		break;
 		
-		case 1 :	
+		case 1 :	//Configuration de bloc prédéfinie
+			j = rand()%2 ; // random pour choisir la configuration (droite ou gauche)
+			switch (j){
+				case 0 : // premier trou à gauche (config gauche)	
+					
+					dessiner_rect(65,25,50,50,2,1,White,Black);
+					dessiner_rect(115,25,50,50,2,1,White,Black);
+					dessiner_rect(165,25,50,50,2,1,White,Black);
+				
+					dessiner_rect(15,125,50,50,2,1,White,Black);
+					dessiner_rect(65,125,50,50,2,1,White,Black);
+					dessiner_rect(115,125,50,50,2,1,White,Black);
+				
+					dessiner_rect(65,225,50,50,2,1,White,Black);
+					dessiner_rect(115,225,50,50,2,1,White,Black);
+					dessiner_rect(165,225,50,50,2,1,White,Black);
+				
+				break;
+				
+				case 1 :	// premier trou à droite (config droite)				
+
+					dessiner_rect(15,25,50,50,2,1,White,Black);
+					dessiner_rect(65,25,50,50,2,1,White,Black);
+					dessiner_rect(115,25,50,50,2,1,White,Black);
+				
+					dessiner_rect(65,125,50,50,2,1,White,Black);
+					dessiner_rect(115,125,50,50,2,1,White,Black);
+					dessiner_rect(165,125,50,50,2,1,White,Black);
+				
+					dessiner_rect(15,225,50,50,2,1,White,Black);
+					dessiner_rect(65,225,50,50,2,1,White,Black);
+					dessiner_rect(115,225,50,50,2,1,White,Black);		
+				
+				break;
+			}
 		break;
 		
-		case 2 :	
+		case 2 :	// vitesse de défilement accélérée d'un facteur 2
+			n=sprintf(chaine,"acceleratioooon");
+			LCD_write_english_string (32,100,chaine,White,Blue);
 		break;
-		
-		case 3 :	
-		break;	
+			
 	}
 }
