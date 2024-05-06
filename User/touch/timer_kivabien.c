@@ -5,10 +5,12 @@
 #include "core_cm3.h"
 #include "global.h" // fichier contenant toutes les déclarations de variables globales
 
-void initialisation_timer_capteur(){
+void initialisation_timer(){
   TIM_TIMERCFG_Type maconfig;
   TIM_MATCHCFG_Type maconfigmatch;
 
+	Flag_affichage = FALSE;
+	
 	// Gestion du timer 0 pour les capteurs
   maconfig.PrescaleOption = TIM_PRESCALE_USVAL;
   maconfig.PrescaleValue = 1000;
@@ -33,7 +35,9 @@ void initialisation_timer_capteur(){
 	TIM_ConfigMatch(LPC_TIM1, &maconfigmatch);
 	
 	maconfigmatch.MatchChannel = 1;
-	maconfigmatch.MatchValue = 1;
+	maconfigmatch.ResetOnMatch = DISABLE;
+	maconfigmatch.MatchValue = (9+compteur_tour)*iterateur_deplacement_bloc;
+	TIM_ConfigMatch(LPC_TIM1, &maconfigmatch);
 	
 	NVIC_EnableIRQ(TIMER1_IRQn);
   TIM_Cmd(LPC_TIM1, ENABLE);
@@ -46,7 +50,13 @@ void TIMER0_IRQHandler(){
 
 void TIMER1_IRQHandler(){
 	if(TIM_GetIntStatus(LPC_TIM1,TIM_MR0_INT) == SET){
-	mana = mana +1;
-	TIM_ClearIntPending(LPC_TIM1, TIM_MR0_INT);
-	}  
+	  mana = mana +1;
+		iterateur_deplacement_bloc = 1;
+	  TIM_ClearIntPending(LPC_TIM1, TIM_MR0_INT);
+	}
+	if(TIM_GetIntStatus(LPC_TIM1,TIM_MR1_INT) == SET){
+	  iterateur_deplacement_bloc++;
+		Flag_affichage = TRUE;
+		TIM_ClearIntPending(LPC_TIM1, TIM_MR1_INT);
+	}
 }

@@ -1,7 +1,7 @@
 #ifndef TIMER_KIVABIEN_H
 #define TIMER_KIVABIEN_H
 
-void initialisation_timer_capteur();
+void initialisation_timer();
 void TIMER0_IRQHandler();
 void TIMER1_IRQHandler();
 

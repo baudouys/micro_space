@@ -24,10 +24,12 @@
 // Function: Main
 //===========================================================//
 int main(void){
-	initialisation_timer_capteur();
-	initialisation_capteurs();
 	position_joueur = 2;
 	mana = 0;
+	iterateur_deplacement_bloc = 1;
+	compteur_tour = 10;
+	initialisation_timer();
+	initialisation_capteurs();
 	
   while(1){
     if(Flag_capteur){
@@ -36,6 +38,10 @@ int main(void){
 		  deplacement_joueur();
 			Capteur_contact_a = Capteur_contact_n; // Comme on va faire une nouvelle acquisition pour le capteur on stocke son etats actuel afin de comparer par la suite
 	    Capteur_moisissure_a = Capteur_moisissure_n; // idem
+		}
+		if(Flag_affichage){
+			Flag_affichage = FALSE;
+		  // Voir avec George ...
 		}
   }
 }
