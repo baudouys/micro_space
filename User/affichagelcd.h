@@ -47,7 +47,7 @@ void ajout_Historique(char id, char position);
 void init_Historique(SORT *Historique);
 char est_dans_ecran(int x, int y);
 void dessiner_joueur(unsigned char pos);
-void effacer_joueur(unsigned char X, unsigned char Y);
+void effacer_joueur(unsigned char pos);
 void dessiner_qqc(tImage img, unsigned int X, unsigned int Y);
 void effacer_qqc(tImage img, unsigned int X, unsigned int Y);
 

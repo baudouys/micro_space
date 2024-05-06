@@ -2,7 +2,7 @@
 #include "touch/lcd_api.h"
 #include "touch/touch_panel.h"
 #include "affichagelcd.h"
-#include "globaldec.h"
+#include "global.h"
 #include "images.h"
 
 SORT Historique[Longueur_Historique]; // Historique des sorts lancées actuellement à l'écran;
@@ -48,11 +48,6 @@ char est_dans_ecran(int x, int y)
 }
 
 
-void effacer_joueur(unsigned char X, unsigned char Y)
-{
-	dessiner_rect(X,Y,32,32,0,1,Black,Black);
-}
-
 void dessiner_ligne(unsigned int x, unsigned int y, unsigned int l, unsigned int e, char orientation, unsigned short color)
 {
 	int i, j;
@@ -61,7 +56,7 @@ void dessiner_ligne(unsigned int x, unsigned int y, unsigned int l, unsigned int
 		for (j = y; j <= y + l; j++)
 		{
 			lcd_SetCursor(x, j); // on place le curseur � la bonne position
-			// rw_data_prepare();
+			rw_data_prepare();
 			for (i = 0; i <= e; i++)
 			{
 				write_data(color); // on trace un point et on passe � la position suivante
@@ -241,21 +236,37 @@ void dessiner_joueur(unsigned char pos){
 	{
 	case 0 :
 		dessiner_qqc(spaceship_withcolors,20, 280);
-		effacer_qqc(spaceship_withcolors,20, 280);
 		break;
 	case 1:
-		effacer_qqc(spaceship_withcolors, 1*(56+3)+15 , 280);
 		dessiner_qqc(spaceship_withcolors,1*(56+3)+15 , 280);
 		break;
 	case 2:
-		effacer_qqc(spaceship_withcolors,2 * (56 + 3) + 15 , 280);
 		dessiner_qqc(spaceship_withcolors,2 * (56 + 3) + 15 , 280);
 		break;
 	case 3:
-		effacer_qqc(spaceship_withcolors, 3 * (56 + 3) + 15 , 280);
 		dessiner_qqc(spaceship_withcolors,3 * (56 + 3) + 15 , 280);
 		break;
 	default:
 		break;
 	}
+}
+
+void effacer_joueur(unsigned char pos){
+	switch(pos)
+	{
+	case 0 :
+		effacer_qqc(spaceship_withcolors,20, 280);
+		break;
+	case 1:
+		effacer_qqc(spaceship_withcolors, 1*(56+3)+15 , 280);
+		break;
+	case 2:
+		effacer_qqc(spaceship_withcolors,2 * (56 + 3) + 15 , 280);
+		break;
+	case 3:
+		effacer_qqc(spaceship_withcolors, 3 * (56 + 3) + 15 , 280);
+		break;
+	default:
+		break;
+	}	
 }
