@@ -2,10 +2,21 @@
 #include <stdint.h>
 #include "lpc17xx_i2c.h"
 
-// mettez ici toutes les déclarations de variables globales
+
+#ifndef GLOBALDEC_H
+#define GLOBALDEC_H
+// mettez ici toutes les dï¿½clarations de variables globales
 
 char chaine[30]; // buffer pour l'affichage sur le LCD
 uint16_t touch_x, touch_y ;
 
-
-
+Bool Flag_capteur; // flag pour l'ï¿½chantillonage des capteurs d'humiditï¿½ et de contact
+Bool Capteur_contact_a; // Permet de garder en mï¿½moire si prï¿½cï¿½demment le capteur de contact est appuyï¿½
+Bool Capteur_contact_n; // Permet de garder en mï¿½moire si actuellement le capteur de contact est appuyï¿½
+Bool Capteur_moisissure_a; // Permet de garder en mï¿½moire si prï¿½cï¿½demment le capteur de moisisure est appuyï¿½
+Bool Capteur_moisissure_n; // Permet de garder en mï¿½moire si actuellement le capteur de moisisure est appuyï¿½
+unsigned char position_joueur; // 0 pour l'extreme gauche et 3 pour l'extreme droite
+unsigned char position_joueur_prec; // position crÃ©cednete du joueur
+unsigned char compteur_tour; // Permet de compter combien d'affichages de joueur sï¿½pare deux affichages d'asteroides
+unsigned char mana; // Variable qui donne la valeur de mana actuelle
+#endif

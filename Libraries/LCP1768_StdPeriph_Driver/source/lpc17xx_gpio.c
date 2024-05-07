@@ -196,7 +196,7 @@ void GPIO_SetDir(uint8_t portNum, uint32_t bitValue, uint8_t dir)
  * @param[in]	portNum		Port number value, should be in range from 0 to 4
  * @param[in]	bitValue	Value that contains all bits on GPIO to set,
  * 							in range from 0 to 0xFFFFFFFF.
- * 							example: value 0x5 to set bit 0 and bit 1.
+ * 							example: value 0x5 to set bit 0 and bit 2.
  * @return		None
  *
  * Note:
@@ -219,7 +219,7 @@ void GPIO_SetValue(uint8_t portNum, uint32_t bitValue)
  * @param[in]	portNum		Port number value, should be in range from 0 to 4
  * @param[in]	bitValue	Value that contains all bits on GPIO to clear,
  * 							in range from 0 to 0xFFFFFFFF.
- * 							example: value 0x5 to clear bit 0 and bit 1.
+ * 							example: value 0x5 to clear bit 0 and bit 2.
  * @return		None
  *
  * Note:

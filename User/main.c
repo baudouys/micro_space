@@ -1,9 +1,9 @@
 //===========================================================//
-// Projet Micro - INFO1 - ENSSAT - S2 2018							 //
+// Projet Micro - SNUM1 - ENSSAT - S2 2024   							 //
 //===========================================================//
-// File                : Programme de départ
+// File                : Micro_Space
 // Hardware Environment: Open1768	
-// Build Environment   : Keil µVision
+// Build Environment   : Keil ÂµVision
 //===========================================================//
 
 #include "lpc17xx_gpio.h"
@@ -14,40 +14,83 @@
 #include "touch\lcd_api.h"
 #include "affichagelcd.h"
 #include "touch\touch_panel.h"
-
-
-#include "globaldec.h" // fichier contenant toutes les déclarations de variables globales
-#include <stdio.h>
-
-	
+#include "touch\timer_kivabien.h"
+#include "touch\capteurs.h"
+#include "LPC17xx.h"
+#include "global.h"
 
 //===========================================================//
-// Function: Main
+// 						Function: Main
 //===========================================================//
 int main(void)
-{	  
-	  int n; 
+
+{
+	initialisation_timer_capteur();
+
+	initialisation_capteurs();
+	position_joueur = 2;
+	position_joueur_prec = position_joueur;
+	mana = 0;
+
+	lcd_Initializtion(); // init pinsel ecran et init LCD
+						 
+	lcd_clear(Black);
+	dessiner_ligne(239, 0, 319, 0, 'v', Yellow);
+	dessiner_ligne(0, 319, 239, 0, 'h', Yellow);
+	dessiner_ligne(0, 0, 239, 0, 'h', Yellow);
+	dessiner_ligne(0, 0, 319, 0, 'v', Yellow);
+
+	dessiner_ligne(3, 6, 319 - 12, 0, 'v', Green);
+	dessiner_ligne(1 * (56 + 3), 6, 319 - 12, 0, 'v', Green);
+	dessiner_ligne(2 * (56 + 3), 6, 319 - 12, 0, 'v', Green);
+	dessiner_ligne(3 * (56 + 3), 6, 319 - 12, 0, 'v', Green);
+	dessiner_ligne(4 * (56 + 3), 6, 319 - 12, 0, 'v', Green);
 	
-	  // Init(); // init variable globales et pinsel son et IR => à faire
-	  lcd_Initializtion(); // init pinsel ecran et init LCD
-		// affichage sur l'écran d'un exemple de 4 carrés de couleur et d'une chaine de caractère
-	  n=sprintf(chaine,"Ceci est un exemple      ");
-	  LCD_write_english_string (32,30,chaine,White,Blue);
-	  dessiner_rect(10,60,110,110,2,1,Black,Yellow);
-	  dessiner_rect(120,60,110,110,2,1,Black,Green);
-	  dessiner_rect(10,170,110,110,2,1,Black,Blue);
-	  dessiner_rect(120,170,110,110,2,1,Black,Red);
-		
-	  touch_init(); // init pinsel tactile et init tactile 
-	  
-    while(1)  ; 
+	while(1){ 
 	// pour l'instant, le main fait juste quelques inits ...
-	 
-		
-		
-		
-		
+	if (Flag_capteur == TRUE)
+	{
+		position_joueur_prec = position_joueur;
+		Flag_capteur = FALSE;
+		acquisition_capteurs();
+		deplacement_joueur();
+		Capteur_contact_a = Capteur_contact_n;		 // Comme on va faire une nouvelle acquisition pour le capteur on stocke son etats actuel afin de comparer par la suite
+		Capteur_moisissure_a = Capteur_moisissure_n; // idem
+		if (position_joueur != position_joueur_prec){
+		switch(position_joueur){
+			case 0 : 
+				effacer_joueur(0);
+				effacer_joueur(1);
+				effacer_joueur(2);
+				effacer_joueur(3);	
+				dessiner_joueur(0);
+				break;
+			case 1: 
+				effacer_joueur(0);
+				effacer_joueur(1);
+				effacer_joueur(2);
+				effacer_joueur(3);	
+				dessiner_joueur(1);
+				break;
+			case 2 : 
+				effacer_joueur(0);
+				effacer_joueur(1);
+				effacer_joueur(2);
+				effacer_joueur(3);	
+				dessiner_joueur(2);
+				break;
+			case 3 : 
+				effacer_joueur(0);
+				effacer_joueur(1);
+				effacer_joueur(2);
+				effacer_joueur(3);	
+				dessiner_joueur(3);
+				break;
+		}
 	}
+	}
+  }
+}
 
 //---------------------------------------------------------------------------------------------	
 #ifdef  DEBUG
