@@ -76,3 +76,11 @@
 *.l1p
 *.l2p
 *.iex
+
+# caca
+.vscode/
+Project/JLinkLog.txt
+input/
+input_file.txt
+output_file.txt
+translation.py
