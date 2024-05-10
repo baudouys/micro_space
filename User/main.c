@@ -26,10 +26,12 @@
 int main(void){
 	position_joueur = 2;
 	mana = 0;
-	iterateur_deplacement_bloc = 1;
-	compteur_tour = 10;
 	initialisation_timer();
 	initialisation_capteurs();
+	
+	// Lorsque la vitesse est multipliée par 2 il faut executer la ligne suivante:
+	// vitesse_defilement = 1;
+	// Il faut également penser à interdire d'augmenter de nouveau la vitesse
 	
   while(1){
     if(Flag_capteur){

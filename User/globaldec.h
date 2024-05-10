@@ -16,7 +16,7 @@ Bool Capteur_contact_n; // Permet de garder en mémoire si actuellement le capteu
 Bool Capteur_moisissure_a; // Permet de garder en mémoire si précédemment le capteur de moisisure est appuyé
 Bool Capteur_moisissure_n; // Permet de garder en mémoire si actuellement le capteur de moisisure est appuyé
 unsigned char position_joueur; // 0 pour l'extreme gauche et 3 pour l'extreme droite
-unsigned char compteur_tour; // Permet de compter combien d'affichages de joueur sépare deux affichages d'asteroides
-unsigned char iterateur_deplacement_bloc; // Permet 
 unsigned char mana; // Variable qui donne la valeur de mana actuelle
+unsigned char incrementeur_capteur_mana; // Variable qui va permettre de faire plusieurs acquisitions des capteurs durant le meme tour d'incrémentation du mana
+unsigned char vitesse_defilement; // Permettre de modifier le temps que met le timer pour envoyer un ordre d'affichage et donc faire un affichage a vitesse variable
 #endif

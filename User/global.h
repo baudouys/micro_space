@@ -14,6 +14,6 @@ extern Bool Capteur_contact_n;
 extern Bool Capteur_moisissure_a;
 extern Bool Capteur_moisissure_n;
 extern unsigned char position_joueur;
-extern unsigned char compteur_tour;
 extern unsigned char mana;
-extern unsigned char iterateur_deplacement_bloc;
+extern unsigned char incrementeur_capteur_mana;
+extern unsigned char vitesse_defilement;

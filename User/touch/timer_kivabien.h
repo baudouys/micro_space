@@ -2,7 +2,7 @@
 #define TIMER_KIVABIEN_H
 
 void initialisation_timer();
-void TIMER0_IRQHandler();
-void TIMER1_IRQHandler();
+void TIMER2_IRQHandler();
+void TIMER3_IRQHandler();
 
 #endif

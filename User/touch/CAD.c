@@ -17,6 +17,6 @@ void ADC_IRQHandler(){
 	uint16_t valeur;
 	valeur = ADC_GlobalGetData(LPC_ADC);
 	valeur = ADC_ChannelGetData(LPC_ADC,1); // On recupere la valeur lue
-	if(valeur < 100){Capteur_moisissure_n = FALSE;}
+	if(valeur < 400){Capteur_moisissure_n = FALSE;}
 	else{Capteur_moisissure_n = TRUE;}
 }
