@@ -3,7 +3,7 @@
 #include "lpc_types.h"
 #include "LPC17xx.h"
 #include "core_cm3.h"
-#include "globaldec.h" // fichier contenant toutes les déclarations de variables globales
+#include "global.h" // fichier contenant toutes les déclarations de variables globales
 
 void initialisation_timer_capteur(){
   TIM_TIMERCFG_Type maconfig;
@@ -19,7 +19,7 @@ void initialisation_timer_capteur(){
   maconfigmatch.StopOnMatch = DISABLE;
   maconfigmatch.ResetOnMatch = ENABLE;
   maconfigmatch.ExtMatchOutputType = TIM_EXTMATCH_NOTHING;
-  maconfigmatch.MatchValue = 50;
+  maconfigmatch.MatchValue = 1;
   TIM_ConfigMatch(LPC_TIM0, &maconfigmatch);
 
   NVIC_EnableIRQ(TIMER0_IRQn);

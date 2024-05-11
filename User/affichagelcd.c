@@ -6,16 +6,15 @@
 #include "images.h"
 
 SORT Historique[Longueur_Historique]; // Historique des sorts lancées actuellement à l'écran;
-SORT SORT_NULL = {0, 0, 0};
+SORT SORT_NULL = {0, 0, 0};			  // Sort nul
 
-const tImage spaceship_withcolors = {image_data_spaceship_withcolors, 32, 32}; // spaceship
-const tImage asteroid = {image_data_asteroid, 53, 43};						   // asteroid
-const tImage iss_wing_destoyed_v2 = {image_data_iss_wing_destoyed_v2, 55, 44}; // iss_wing_destoyed_v2
-const tImage iss_wing_destoyed = {image_data_iss_wing_destoyed, 55, 44};	   // iss_wing_destoyed
-const tImage asteroid_v2 = {image_data_asteroid_v2, 30, 23};				   // asteroid_v2
+unsigned short COLORS[4] = {COLOR_1, COLOR_2, COLOR_3, COLOR_4}; // Couleurs de l'écran LCD
 
-void init_Historique(SORT *Historique)
-{
+// Images à afficher sur l'écran LCD (images.h) :
+const tImage Sprite0002 = {image_data_Sprite002, 32, 32};
+const tImage spacecraft = { image_data_spacecraft, 28, 49};
+
+void init_Historique(SORT *Historique){
 	int i;
 	for (i = 0; i < Longueur_Historique; i++)
 	{
@@ -23,13 +22,11 @@ void init_Historique(SORT *Historique)
 	}
 }
 
-char SORT_eq(SORT a, SORT b)
-{
+char SORT_eq(SORT a, SORT b){
 	return (a.id == b.id && a.hauteur == b.hauteur && a.position == b.position);
 }
 
-void ajout_Historique(char id, char position)
-{
+void ajout_Historique(char id, char position){
 	int i;
 	for (i = 0; i < Longueur_Historique; i++)
 	{
@@ -42,14 +39,11 @@ void ajout_Historique(char id, char position)
 	}
 }
 
-char est_dans_ecran(int x, int y)
-{
+char est_dans_ecran(int x, int y){
 	return ((x >= 0 && x < 240) && (y >= 0 && y < 320));
 }
 
-
-void dessiner_ligne(unsigned int x, unsigned int y, unsigned int l, unsigned int e, char orientation, unsigned short color)
-{
+void dessiner_ligne(unsigned int x, unsigned int y, unsigned int l, unsigned int e, char orientation, unsigned short color){
 	int i, j;
 	if (orientation == 'v')
 	{
@@ -77,18 +71,7 @@ void dessiner_ligne(unsigned int x, unsigned int y, unsigned int l, unsigned int
 	}
 }
 
-void dessiner_pixel(unsigned int x, unsigned int y, unsigned short color)
-{
-	if (est_dans_ecran(x, y))
-	{
-		lcd_SetCursor(x, y); // on place le curseur � la bonne position
-		rw_data_prepare(); 
-		write_data(color);
-	}
-}
-
-void dessiner_rect(unsigned int x, unsigned int y, unsigned int lng, unsigned int lrg, unsigned int e, unsigned short plein, unsigned short e_color, unsigned short bg_color)
-{
+void dessiner_rect(unsigned int x, unsigned int y, unsigned int lng, unsigned int lrg, unsigned int e, unsigned short plein, unsigned short e_color, unsigned short bg_color){
 	// dessiner fond
 	if (plein == 1)
 	{
@@ -102,171 +85,83 @@ void dessiner_rect(unsigned int x, unsigned int y, unsigned int lng, unsigned in
 	dessiner_ligne(x, y, lrg, e, 'v', e_color);
 }
 
-void dessiner_qqc(tImage img, unsigned int X, unsigned int Y){
-	int i, j;
-	for (i = 0; i < img.width; i++)
+void clean_buffer(){
+	int i;
+	for (i = 0; i < LCD_WIDTH / 4 * LCD_HEIGHT; i++)
 	{
-		for (j = 0; j < img.height; j++)
-		{
-			unsigned short color;
-			switch (img.data[i + j * img.width])
-			{
-				case 1:
-					color = COLOR_1;
-					break;
-				case 2:
-					color = COLOR_2;
-					break;
-				case 3: 
-					color = COLOR_3;
-					break;
-				case 4:
-					color = COLOR_4;
-					break;
-				case 5:
-					color = COLOR_5;
-					break;
-				case 6:
-					color = COLOR_6;
-					break;
-				case 7:
-					color = COLOR_7;
-					break;
-				case 8:
-					color = COLOR_8;
-					break;
-				case 9:
-					color = COLOR_9;
-					break;
-				case 10:
-					color = COLOR_10;
-					break;
-				case 11:
-					color = COLOR_11;
-					break;
-				case 12:
-					color = COLOR_12;
-					break;
-				case 13:
-					color = COLOR_13;
-					break;
-				case 14:
-					color = COLOR_14;
-					break;
-				case 15:
-					color = COLOR_15;
-					break;
-				case 16:
-					color = COLOR_16;
-					break;
-				case 17:
-					color = COLOR_17;
-					break;
-				case 18:
-					color = COLOR_18;
-					break;
-				case 19:
-					color = COLOR_19;
-					break;
-				case 20:
-					color = COLOR_20;
-					break;
-				case 21:
-					color = COLOR_21;
-					break;
-				case 22:
-					color = COLOR_22;
-					break;
-				case 23:
-					color = COLOR_23;
-					break;
-				case 24:
-					color = COLOR_24;
-					break;
-				case 25:
-					color = COLOR_25;
-					break;
-				case 26:
-					color = COLOR_26;
-					break;
-				case 27:
-					color = COLOR_27;
-					break;
-				case 28:
-					color = COLOR_28;
-					break;
-				case 29:
-					color = COLOR_29;
-					break;
-				case 30:
-					color = COLOR_30;
-					break;
-				case 31:
-					color = COLOR_31;
-					break;
-				case 32:
-					color = COLOR_32;
-					break;
+		Frame_buffer[i] = packValues(backgroundColor,backgroundColor,backgroundColor,backgroundColor);
+	}
+}
 
-				default:
-					color = COLOR_1; // Pitch Black
-					break;
+//Frame_buffer[((Y + h) * (3 * LCD_WIDTH / 4) + w + X) / 4] |= (color << (6 - ((X + w) % 4) * 2));
+
+void dessiner_sprite(tImage image, int X, int Y){
+	int h, w;
+	unsigned char var1, var2, var3, var4;
+	unsigned int frameIndex;
+	unsigned char color;
+	int wrappedY;
+	int wrappedX;
+	for (h = 0; h < image.height; h++){
+		for (w = 0; w < image.width; w++){
+			//if (est_dans_ecran(X + w, Y + h) == TRUE){
+			wrappedX = (X + w) % 240;
+			wrappedY = (Y + h) % 320;
+				unpackValues(image.data[(w + h * image.width) / 4], &var1, &var2, &var3, &var4);
+				frameIndex = (wrappedY * (3 * LCD_WIDTH / 4) + wrappedX) / 4;
+				switch (w % 4){
+					case 0:
+						color = var1;
+						break;
+					case 1:
+						color = var2;
+						break;
+					case 2:
+						color = var3;
+						break;
+					case 3:
+						color = var4;
+						break;
+				}
+				if (color != backgroundColor){
+					Frame_buffer[frameIndex] = (Frame_buffer[frameIndex] & ~(0x03 << (6 - (wrappedX % 4) * 2))) | color << (6 - (wrappedX % 4) * 2);
+				}
 			}
-			if (color != COLOR_1){
-				dessiner_pixel(X + i, Y + j, color);
-			}
+		}
+	//}
+}
+
+
+unsigned char packValues(unsigned char val1, unsigned char val2, unsigned char val3, unsigned char val4){
+	return (val1 << 6) | (val2 << 4) | (val3 << 2) | val4;
+}
+
+void unpackValues(unsigned char packedValue, unsigned char *val1, unsigned char *val2, unsigned char *val3, unsigned char *val4){
+	*val1 = (packedValue >> 6) & 0x03; // 0x03 is 00000011 in binary
+	*val2 = (packedValue >> 4) & 0x03;
+	*val3 = (packedValue >> 2) & 0x03;
+	*val4 = packedValue & 0x03;
+}
+
+void load_GRAM(){
+	int h,w;
+	int i;
+	unsigned char var1;
+	unsigned char var2;
+	unsigned char var3;
+	unsigned char var4;
+	for (h = 0; h < LCD_HEIGHT; h++){
+		for (w = 0; w < LCD_WIDTH/4; w++)
+		{
+			unpackValues(Frame_buffer[w+h*LCD_WIDTH/4],&var1,&var2,&var3,&var4);
+			write_data(COLORS[var1]);
+			write_data(COLORS[var2]);
+			write_data(COLORS[var3]);
+			write_data(COLORS[var4]);
 		}
 	}
 }
 
-void effacer_qqc(tImage img, unsigned int X, unsigned int Y){
-	int i, j;
-	for (i = 0; i < img.width; i++)
-	{
-		for (j = 0; j < img.height; j++)
-		{
-			dessiner_pixel(X + i, Y + j, COLOR_1); // Black
-		}
-	}
-
-}
-
-void dessiner_joueur(unsigned char pos){
-	switch (pos)
-	{
-	case 0 :
-		dessiner_qqc(spaceship_withcolors,20, 280);
-		break;
-	case 1:
-		dessiner_qqc(spaceship_withcolors,1*(56+3)+15 , 280);
-		break;
-	case 2:
-		dessiner_qqc(spaceship_withcolors,2 * (56 + 3) + 15 , 280);
-		break;
-	case 3:
-		dessiner_qqc(spaceship_withcolors,3 * (56 + 3) + 15 , 280);
-		break;
-	default:
-		break;
-	}
-}
-
-void effacer_joueur(unsigned char pos){
-	switch(pos)
-	{
-	case 0 :
-		effacer_qqc(spaceship_withcolors,20, 280);
-		break;
-	case 1:
-		effacer_qqc(spaceship_withcolors, 1*(56+3)+15 , 280);
-		break;
-	case 2:
-		effacer_qqc(spaceship_withcolors,2 * (56 + 3) + 15 , 280);
-		break;
-	case 3:
-		effacer_qqc(spaceship_withcolors, 3 * (56 + 3) + 15 , 280);
-		break;
-	default:
-		break;
-	}	
+void dessiner_test(int X, int Y){
+	dessiner_sprite(spacecraft,X,Y);
 }

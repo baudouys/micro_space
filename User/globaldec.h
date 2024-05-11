@@ -19,4 +19,5 @@ unsigned char position_joueur; // 0 pour l'extreme gauche et 3 pour l'extreme dr
 unsigned char position_joueur_prec; // position crécednete du joueur
 unsigned char compteur_tour; // Permet de compter combien d'affichages de joueur s�pare deux affichages d'asteroides
 unsigned char mana; // Variable qui donne la valeur de mana actuelle
+char Frame_buffer[(240 / 4) * 320]; // buffer pour l'affichage sur le LCD 
 #endif

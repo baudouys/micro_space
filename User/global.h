@@ -15,5 +15,4 @@ extern unsigned char position_joueur;
 extern unsigned char position_joueur_prec;
 extern unsigned char compteur_tour;
 extern unsigned char mana;
-
-
+extern char Frame_buffer[(240 / 4) * 320];

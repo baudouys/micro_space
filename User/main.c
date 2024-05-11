@@ -17,7 +17,24 @@
 #include "touch\timer_kivabien.h"
 #include "touch\capteurs.h"
 #include "LPC17xx.h"
-#include "global.h"
+#include "globaldec.h"
+
+
+void InitialisationGPIO() {
+	GPIO_SetDir(0, (1 << 0), 1);
+}
+
+
+void AllumerLed() {
+	GPIO_ClearValue(0, (1<<0));
+}
+
+
+
+void EteindreLed() {
+	GPIO_SetValue(0, (1<<0)); 
+}
+
 
 //===========================================================//
 // 						Function: Main
@@ -25,71 +42,48 @@
 int main(void)
 
 {
+	int i = 0;
+	int cpt = 0;
+	int EtatLed;
 	initialisation_timer_capteur();
-
-	initialisation_capteurs();
+	//initialisation_capteurs();
+	InitialisationGPIO();
 	position_joueur = 2;
 	position_joueur_prec = position_joueur;
-	mana = 0;
+	mana = 100;
 
 	lcd_Initializtion(); // init pinsel ecran et init LCD
-						 
-	lcd_clear(Black);
-	dessiner_ligne(239, 0, 319, 0, 'v', Yellow);
-	dessiner_ligne(0, 319, 239, 0, 'h', Yellow);
-	dessiner_ligne(0, 0, 239, 0, 'h', Yellow);
-	dessiner_ligne(0, 0, 319, 0, 'v', Yellow);
-
-	dessiner_ligne(3, 6, 319 - 12, 0, 'v', Green);
-	dessiner_ligne(1 * (56 + 3), 6, 319 - 12, 0, 'v', Green);
-	dessiner_ligne(2 * (56 + 3), 6, 319 - 12, 0, 'v', Green);
-	dessiner_ligne(3 * (56 + 3), 6, 319 - 12, 0, 'v', Green);
-	dessiner_ligne(4 * (56 + 3), 6, 319 - 12, 0, 'v', Green);
-	
-	while(1){ 
-	// pour l'instant, le main fait juste quelques inits ...
-	if (Flag_capteur == TRUE)
-	{
-		position_joueur_prec = position_joueur;
-		Flag_capteur = FALSE;
-		acquisition_capteurs();
-		deplacement_joueur();
-		Capteur_contact_a = Capteur_contact_n;		 // Comme on va faire une nouvelle acquisition pour le capteur on stocke son etats actuel afin de comparer par la suite
-		Capteur_moisissure_a = Capteur_moisissure_n; // idem
-		if (position_joueur != position_joueur_prec){
-		switch(position_joueur){
-			case 0 : 
-				effacer_joueur(0);
-				effacer_joueur(1);
-				effacer_joueur(2);
-				effacer_joueur(3);	
-				dessiner_joueur(0);
-				break;
-			case 1: 
-				effacer_joueur(0);
-				effacer_joueur(1);
-				effacer_joueur(2);
-				effacer_joueur(3);	
-				dessiner_joueur(1);
-				break;
-			case 2 : 
-				effacer_joueur(0);
-				effacer_joueur(1);
-				effacer_joueur(2);
-				effacer_joueur(3);	
-				dessiner_joueur(2);
-				break;
-			case 3 : 
-				effacer_joueur(0);
-				effacer_joueur(1);
-				effacer_joueur(2);
-				effacer_joueur(3);	
-				dessiner_joueur(3);
-				break;
+	lcd_SetCursor(0,0);
+	clean_buffer();
+	EteindreLed();
+	rw_data_prepare();
+	while(1)
+	{ 
+		// pour l'instant, le main fait juste quelques inits ...
+		if (Flag_capteur == TRUE)
+		{
+			cpt++;
+			cpt %= 4;
+			if (cpt == 0){
+			i += 7;
+			
+			load_GRAM(); // 33.6 ms latency to write all that 
+			}
+			else if (cpt == 2){
+				clean_buffer();
+				dessiner_test(i,0);
+			}
+			
+			
+			Flag_capteur = FALSE;	
+			position_joueur_prec = position_joueur;
+			
+			acquisition_capteurs();
+			deplacement_joueur();
+			Capteur_contact_a = Capteur_contact_n;		 // Comme on va faire une nouvelle acquisition pour le capteur on stocke son etats actuel afin de comparer par la suite
+			Capteur_moisissure_a = Capteur_moisissure_n; // idem
 		}
 	}
-	}
-  }
 }
 
 //---------------------------------------------------------------------------------------------	
