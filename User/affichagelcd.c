@@ -93,43 +93,51 @@ void clean_buffer(){
 	}
 }
 
+
 //Frame_buffer[((Y + h) * (3 * LCD_WIDTH / 4) + w + X) / 4] |= (color << (6 - ((X + w) % 4) * 2));
 
-void dessiner_sprite(tImage image, int X, int Y){
-	int h, w;
-	unsigned char var1, var2, var3, var4;
-	unsigned int frameIndex;
-	unsigned char color;
-	int wrappedY;
-	int wrappedX;
-	for (h = 0; h < image.height; h++){
-		for (w = 0; w < image.width; w++){
-			//if (est_dans_ecran(X + w, Y + h) == TRUE){
-			wrappedX = (X + w) % 240;
-			wrappedY = (Y + h) % 320;
-				unpackValues(image.data[(w + h * image.width) / 4], &var1, &var2, &var3, &var4);
-				frameIndex = (wrappedY * (3 * LCD_WIDTH / 4) + wrappedX) / 4;
-				switch (w % 4){
-					case 0:
-						color = var1;
-						break;
-					case 1:
-						color = var2;
-						break;
-					case 2:
-						color = var3;
-						break;
-					case 3:
-						color = var4;
-						break;
-				}
-				if (color != backgroundColor){
-					Frame_buffer[frameIndex] = (Frame_buffer[frameIndex] & ~(0x03 << (6 - (wrappedX % 4) * 2))) | color << (6 - (wrappedX % 4) * 2);
-				}
-			}
-		}
-	//}
+void dessiner_sprite(tImage image, int X, int Y, Bool wrap, char sym) {
+    int h, w, wrappedX, wrappedY, W, H; 
+		// h | w : represente la hauteur et largeur de l'image
+		// W | H : represente la position de l'élement après symetrie
+		// wrappedX | wrapped Y : represente la position sur l'ecran si le  `wrap` est actif
+    unsigned char var1, var2, var3, var4, color; // color variable unpacked inside varX 
+    unsigned int frameIndex; // indice dans le buffer pour dessiner le sprite 
+		int remainder; // reste de la division euclid. pour le bon placement des couleurs 
+		int shift; // quantite de translation pour le placement des couleurs
+
+    for (h = 0; h < image.height; h++) {
+        for (w = 0; w < image.width; w++) {
+						// On "symetrise" les données de l'image sur l'ecran 
+            W = (sym == 2) ? image.width - 1 - w : w;
+            H = (sym == 1) ? image.height - 1 - h : h;
+						
+            if (est_dans_ecran(X + W, Y + H) == TRUE || wrap) {
+								// Si `wrap` alors on wrap. les positions sur l'ecran
+                wrappedX = (X + W) % (240 * wrap);
+                wrappedY = (Y + H) % (320 * wrap);
+								// On unpack les valeurs
+                unpackValues(image.data[(w + h * image.width) / 4], &var1, &var2, &var3, &var4); 
+								// On calcule la position du buffer `retour à la ligne = 3 * LCD_WIDTH /4 ??????????? LCD_WIDTH != 240` `
+                frameIndex = (wrappedY * (3 * LCD_WIDTH / 4) + wrappedX) / 4; 
+								// On retire la bonne couleur des donées 
+                remainder = W % 4;
+                color = (sym == 2) ? (remainder == 0 ? var4 : (remainder == 1 ? var3 : (remainder == 2 ? var2 : var1))) 
+                                   : (remainder == 0 ? var1 : (remainder == 1 ? var2 : (remainder == 2 ? var3 : var4)));
+								// On ne remplace pas la couleur du fond d'écran car elle est déja remplacee lorsqu'on efface le buffer 
+								// Meme idee que pour les graphismes de la Gameboy, les sprite sont constitues de 4 couleurs dont 1 qui represente le fond.
+                if (color != backgroundColor) {
+                    shift = 6 - (wrappedX % 4) * 2; // On translate pour modifier le bon pixel de l'element du buffer 
+                    Frame_buffer[frameIndex] = (Frame_buffer[frameIndex] & ~(0x03 << shift)) | (color << shift);
+                }
+            }
+        }
+    }
 }
+
+
+
+
 
 
 unsigned char packValues(unsigned char val1, unsigned char val2, unsigned char val3, unsigned char val4){
@@ -163,5 +171,5 @@ void load_GRAM(){
 }
 
 void dessiner_test(int X, int Y){
-	dessiner_sprite(spacecraft,X,Y);
+	dessiner_sprite(spacecraft,X,Y,1,1);
 }

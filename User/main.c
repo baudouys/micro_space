@@ -20,20 +20,7 @@
 #include "globaldec.h"
 
 
-void InitialisationGPIO() {
-	GPIO_SetDir(0, (1 << 0), 1);
-}
 
-
-void AllumerLed() {
-	GPIO_ClearValue(0, (1<<0));
-}
-
-
-
-void EteindreLed() {
-	GPIO_SetValue(0, (1<<0)); 
-}
 
 
 //===========================================================//
@@ -44,10 +31,8 @@ int main(void)
 {
 	int i = 0;
 	int cpt = 0;
-	int EtatLed;
 	initialisation_timer_capteur();
 	//initialisation_capteurs();
-	InitialisationGPIO();
 	position_joueur = 2;
 	position_joueur_prec = position_joueur;
 	mana = 100;
@@ -55,8 +40,8 @@ int main(void)
 	lcd_Initializtion(); // init pinsel ecran et init LCD
 	lcd_SetCursor(0,0);
 	clean_buffer();
-	EteindreLed();
 	rw_data_prepare();
+	clean_buffer();
 	while(1)
 	{ 
 		// pour l'instant, le main fait juste quelques inits ...
@@ -65,13 +50,21 @@ int main(void)
 			cpt++;
 			cpt %= 4;
 			if (cpt == 0){
-			i += 7;
-			
+			i += 8;
 			load_GRAM(); // 33.6 ms latency to write all that 
 			}
-			else if (cpt == 2){
+			else if (cpt == 1){
 				clean_buffer();
-				dessiner_test(i,0);
+				dessiner_test(1,0);
+				dessiner_test(32,0);
+				dessiner_test(82,0);
+				dessiner_test(32,i);
+			}
+			else if (cpt == 2){
+				dessiner_test(64,i);
+				dessiner_test(96,i);
+				dessiner_test(128,i);
+				dessiner_test(133,0);
 			}
 			
 			
