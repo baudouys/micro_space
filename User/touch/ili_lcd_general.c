@@ -70,7 +70,7 @@ __INLINE void write_cmd (unsigned char c)
     LCD_RS(0)
     LCD_RD(1);
     lcd_send(c);
-    wait_delay(70); 
+    wait_delay(1); 
     LCD_WR(0);
     wait_delay(1);
     LCD_WR(1);

@@ -10,6 +10,16 @@ typedef struct
     uint16_t height;
 } tImage;
 
+typedef struct 
+{
+    unsigned int num; // Number in the tilemap
+    unsigned char x;
+    unsigned char y;
+    unsigned char sym;
+} SPRITE;
+
+
+
 
 typedef struct
 {
@@ -48,9 +58,9 @@ void init_Historique(SORT *Historique);
 char est_dans_ecran(int x, int y);
 void clean_buffer();
 void dessiner_sprite(tImage image, int X, int Y, Bool wrap,char sym);
-void background(char tilenum);
 unsigned char packValues(unsigned char val1, unsigned char val2, unsigned char val3, unsigned char val4);
-void unpackValues(unsigned char packedValue, unsigned char *val1, unsigned char *val2, unsigned char *val3, unsigned char *val4);
+void unpackValues(unsigned char packedValue, unsigned char *val, char pos);
 void load_GRAM();
-void dessiner_test(int X, int Y);
+void dessiner_test(int X, int Y, char sym);
+void dessiner_tile(char X, char Y);
 #endif

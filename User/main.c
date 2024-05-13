@@ -18,6 +18,7 @@
 #include "touch\capteurs.h"
 #include "LPC17xx.h"
 #include "globaldec.h"
+#include "joystick.h"
 
 
 
@@ -26,46 +27,79 @@
 //===========================================================//
 // 						Function: Main
 //===========================================================//
-int main(void)
-
-{
+int main(void){
 	int i = 0;
 	int cpt = 0;
+	int x,y;
+	char sym;
+	Bool allume;
+	PINSEL_CFG_Type config;
+	allume = TRUE;
+	config.Portnum = 0; // Configuration de P0.0 pour le capteur de contact
+	config.Pinnum = 1;
+	config.Funcnum = 0;
+	config.Pinmode = PINSEL_PINMODE_PULLDOWN; // On configure un PULLDOWN, ainsi lorsque le capteur sera appuyé on lira un 1 et 0 sinon
+	config.OpenDrain = PINSEL_PINMODE_NORMAL;
+	PINSEL_ConfigPin(&config);
+  GPIO_SetDir(0, 0x2, 1);
+	
+	
 	initialisation_timer_capteur();
-	//initialisation_capteurs();
+	initialisation_capteurs();
 	position_joueur = 2;
 	position_joueur_prec = position_joueur;
 	mana = 100;
-
 	lcd_Initializtion(); // init pinsel ecran et init LCD
 	lcd_SetCursor(0,0);
 	clean_buffer();
 	rw_data_prepare();
 	clean_buffer();
-	while(1)
-	{ 
-		// pour l'instant, le main fait juste quelques inits ...
+	x = 0;
+	y = 0;
+	while(1){
+		if(Flag_LED){
+		  Flag_LED = FALSE;
+			if(allume){
+  			GPIO_SetValue(0,0x2);
+				allume = FALSE;
+		  }
+			else{
+			  GPIO_ClearValue(0,0x2);
+				allume = TRUE;
+		  }
+		}
 		if (Flag_capteur == TRUE)
 		{
-			cpt++;
-			cpt %= 4;
-			if (cpt == 0){
-			i += 8;
-			load_GRAM(); // 33.6 ms latency to write all that 
+			i += 4;
+			switch (Etat_joystick){
+				case A : 
+					x += 4%LCD_WIDTH;
+					break;
+				case B :
+					sym = 1;
+					y += 4%LCD_HEIGHT;
+					break;
+				case C :
+					sym = 0;
+					y -= 4%LCD_HEIGHT;
+					break;
+				case D :
+					x -= 4%LCD_WIDTH;
+					break;
+				case CTR :
+					x = 100%LCD_WIDTH;
+					y = 100%LCD_HEIGHT;
+					break;
+				case RAS : 
+					break;
 			}
-			else if (cpt == 1){
-				clean_buffer();
-				dessiner_test(1,0);
-				dessiner_test(32,0);
-				dessiner_test(82,0);
-				dessiner_test(32,i);
-			}
-			else if (cpt == 2){
-				dessiner_test(64,i);
-				dessiner_test(96,i);
-				dessiner_test(128,i);
-				dessiner_test(133,0);
-			}
+			
+			clean_buffer();
+			dessiner_tile(29,39);
+			dessiner_test(x,y,sym);
+			load_GRAM(); // 33.6 ms latency to write all that
+			Update_Joystick();
+			
 			
 			
 			Flag_capteur = FALSE;	
