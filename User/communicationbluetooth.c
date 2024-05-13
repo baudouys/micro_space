@@ -1,15 +1,11 @@
 #include "communicationbluetooth.h"
 #include "affichageattaques.h"
 
-volatile int data_received = 0;
-char rx_buffer[BUFFER_SIZE];
-int rx_index = 0; 
-int n;
-
 void InitialisationBluetooth(){
+	
+	int n;
 	char chaine[50];
 
-	
 	UART_CFG_Type maConfig; // variable qui accueille notre configuration
 	PINSEL_CFG_Type mesPIN;
 	
@@ -36,7 +32,7 @@ void InitialisationBluetooth(){
 	
 	PINSEL_ConfigPin(&mesPIN);
 	
-	
+	// Autorisations transmission et interruptions
 	UART_TxCmd(LPC_UART0,ENABLE); //Transmission de messages autorisée
 	
 	NVIC_EnableIRQ(UART0_IRQn);	// Autorisation des interruptions
@@ -73,7 +69,7 @@ void InterruptionBluetooth(void) {
 		if (mana >= 7)	Afficher_Attaque7();
 	}
 	if (MessageRecu == 's') {
-		//Attaques spéciales
+		//Attaque spéciale
 		if (mana >= 16){	
 			Afficher_AttaqueS();	
 		}

@@ -6,8 +6,7 @@
 void InitialisationMana(){
 	char chaine[20];
 	int n;
-	int i;
-	mana = 10;	// Valeur initiale du mana
+	mana = 12;	// Valeur initiale du mana
 	
 	// Initialisation de la barre de mana sur telephone valant 10
 	n = sprintf(MessageEnvoye,"*G%d*",mana);

@@ -1,7 +1,5 @@
 #include "affichageattaques.h"
 
-int i ;	// Variable pour choisir une attaque random
-
 // Fonction d'affichage d'une attaque valant 2
 void Afficher_Attaque2(){
 	int i = rand()%4 ;	// Génération d'un entier entre 0 et 3

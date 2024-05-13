@@ -1,7 +1,7 @@
 //===========================================================//
 // Projet Micro - INFO1 - ENSSAT - S2 2018							 //
 //===========================================================//
-// File                : Programme de départ
+// File                : MicroSpace Bluetooth
 // Hardware Environment: Open1768	
 // Build Environment   : Keil µVision
 //===========================================================//
@@ -17,12 +17,8 @@
 
 //Inclusion des fichiers nécessaires au main
 #include "globaldec.h" // fichier contenant toutes les déclarations de variables globales
-#include "communicationbluetooth.h"
-#include "GestionMana.h"
-
-//Reste: - Attaques spéciales (Défilement accéléré, Bloc qui bouge de droite à gauche, ) 
-//				- Augmentation de mana
-//				- Code propre (Lignes inutiles, Commentaires, Indentation)
+#include "communicationbluetooth.h" // Pour établir et gérer la connexion bluetooth 
+#include "GestionMana.h"	// Pour la gestion du mana du joueur téléphone
 
 //===========================================================//
 // Function: Main
