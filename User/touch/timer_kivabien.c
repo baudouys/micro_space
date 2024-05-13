@@ -43,7 +43,7 @@ void initialisation_timer(){
 	
 	maconfigmatch.MatchChannel = 0;
   maconfigmatch.ResetOnMatch = ENABLE;
-  maconfigmatch.MatchValue = 26;
+  maconfigmatch.MatchValue = 19*vitesse_defilement;
 	TIM_ConfigMatch(LPC_TIM3, &maconfigmatch);
 	
 	NVIC_EnableIRQ(TIMER3_IRQn);
@@ -67,6 +67,6 @@ void TIMER2_IRQHandler(){
 
 void TIMER3_IRQHandler(){
 	Flag_affichage = TRUE;
-	MATCH30 = 13*vitesse_defilement;
+	MATCH30 = 19*vitesse_defilement;
   TIM_ClearIntPending(LPC_TIM3, TIM_MR0_INT);
 }
