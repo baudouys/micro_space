@@ -1,22 +1,27 @@
-#include "constantes.h" // fichier contenant toutes les constantes du projet
 #include <stdint.h>
 #include "lpc17xx_i2c.h"
 
 #ifndef GLOBALDEC_H
 #define GLOBALDEC_H
-// mettez ici toutes les déclarations de variables globales
+// mettez ici toutes les dï¿½clarations de variables globales
 
-char chaine[30]; // buffer pour l'affichage sur le LCD
+char chaine[30]; // Pour l'affichage sur le LCD
 uint16_t touch_x, touch_y ;
 
-Bool Flag_capteur; // Flag pour l'échantillonage des capteurs d'humidité et de contact
+Bool Flag_capteur; // Flag pour l'ï¿½chantillonage des capteurs d'humiditï¿½ et de contact
 Bool Flag_affichage; // Flag pour donner une nouvelle composition d'image
-Bool Capteur_contact_a; // Permet de garder en mémoire si précédemment le capteur de contact est appuyé
-Bool Capteur_contact_n; // Permet de garder en mémoire si actuellement le capteur de contact est appuyé
-Bool Capteur_moisissure_a; // Permet de garder en mémoire si précédemment le capteur de moisisure est appuyé
-Bool Capteur_moisissure_n; // Permet de garder en mémoire si actuellement le capteur de moisisure est appuyé
+Bool Flag_mana;
+Bool Flag_message;
+Bool Capteur_contact_a; // Permet de garder en mï¿½moire si prï¿½cï¿½demment le capteur de contact est appuyï¿½
+Bool Capteur_contact_n; // Permet de garder en mï¿½moire si actuellement le capteur de contact est appuyï¿½
+Bool Capteur_moisissure_a; // Permet de garder en mï¿½moire si prï¿½cï¿½demment le capteur de moisisure est appuyï¿½
+Bool Capteur_moisissure_n; // Permet de garder en mï¿½moire si actuellement le capteur de moisisure est appuyï¿½
 unsigned char position_joueur; // 0 pour l'extreme gauche et 3 pour l'extreme droite
-unsigned char mana; // Variable qui donne la valeur de mana actuelle
-unsigned char incrementeur_capteur_mana; // Variable qui va permettre de faire plusieurs acquisitions des capteurs durant le meme tour d'incrémentation du mana
+unsigned char incrementeur_capteur_mana; // Variable qui va permettre de faire plusieurs acquisitions des capteurs durant le meme tour d'incrï¿½mentation du mana
 unsigned char vitesse_defilement; // Permettre de modifier le temps que met le timer pour envoyer un ordre d'affichage et donc faire un affichage a vitesse variable
+int messagebluetooth;	// Variable pour detecter si un message est reï¿½u
+char MessageRecu;	// Variable pour stocker le message reï¿½u
+char MessageEnvoye[10];
+int mana;	// Gestion du mana du joueur tï¿½lï¿½phone
+
 #endif

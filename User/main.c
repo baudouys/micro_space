@@ -1,15 +1,15 @@
 //===========================================================//
 // Projet Micro - INFO1 - ENSSAT - S2 2018							     //
 //===========================================================//
-// File                : Programme de départ
+// File                : Programme de dï¿½part
 // Hardware Environment: Open1768
-// Build Environment   : Keil µVision
+// Build Environment   : Keil ï¿½Vision
 //===========================================================//
 
+//Inclusion des fichiers donnï¿½s initialement
 #include "lpc17xx_gpio.h"
 #include "lpc17xx_pinsel.h"
 #include "lpc17xx_libcfg_default.h"
-#include "lpc17xx_timer.h"
 #include "touch\ili_lcd_general.h"
 #include "touch\lcd_api.h"
 #include "affichagelcd.h"
@@ -19,19 +19,23 @@
 #include "LPC17xx.h"
 #include <stdio.h>
 #include "globaldec.h"
+#include "communicationbluetooth.h"
+#include "GestionMana.h"
 
 //===========================================================//
 // Function: Main
 //===========================================================//
 int main(void){
 	position_joueur = 2;
-	mana = 0;
+	mana = 5;
 	initialisation_timer();
 	initialisation_capteurs();
+	InitialisationBluetooth(); // Initialisation du bluetooth
+  AffichageMana();
 	
-	// Lorsque la vitesse est multipliée par 2 il faut executer la ligne suivante:
+	// Lorsque la vitesse est multipliï¿½e par 2 il faut executer la ligne suivante:
 	// vitesse_defilement = 1;
-	// Il faut également penser à interdire d'augmenter de nouveau la vitesse
+	// Il faut ï¿½galement penser ï¿½ interdire d'augmenter de nouveau la vitesse
 	
   while(1){
     if(Flag_capteur){
@@ -41,9 +45,17 @@ int main(void){
 			Capteur_contact_a = Capteur_contact_n; // Comme on va faire une nouvelle acquisition pour le capteur on stocke son etats actuel afin de comparer par la suite
 	    Capteur_moisissure_a = Capteur_moisissure_n; // idem
 		}
-		if(Flag_affichage){
-			Flag_affichage = FALSE;
+	  if(Flag_affichage){
+		  Flag_affichage = FALSE;
 		  // Voir avec George ...
+	  }
+		if(Flag_mana){
+		  Flag_mana = FALSE;
+			AffichageMana();
+		}
+    if(Flag_message){	// Si un message bluetooth est detecte (mis ï¿½ 1 dans l'interruption)
+			DiminutionMana();
+			Flag_message = FALSE;	// on repasse le messagebluetooth ï¿½ 0
 		}
   }
 }

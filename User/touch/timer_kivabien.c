@@ -14,6 +14,7 @@ void initialisation_timer(){
 
 	Flag_capteur = FALSE;
 	Flag_affichage = FALSE;
+	Flag_mana = FALSE;
 	incrementeur_capteur_mana = 1;
 	vitesse_defilement = 2;
 	
@@ -58,7 +59,10 @@ void TIMER2_IRQHandler(){
 		TIM_ClearIntPending(LPC_TIM2, TIM_MR1_INT);
 	}
 	if(TIM_GetIntStatus(LPC_TIM2,TIM_MR0_INT) == SET){
-	  mana++;
+	  if(mana <25){
+		  mana++;
+		}
+		Flag_mana = TRUE;
 		incrementeur_capteur_mana = 1;
 		MATCH21 = 10*incrementeur_capteur_mana;
 		TIM_ClearIntPending(LPC_TIM2, TIM_MR0_INT);
