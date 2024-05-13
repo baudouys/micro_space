@@ -19,7 +19,7 @@ void initialisation_capteurs(){
 	PINSEL_ConfigPin(&config);
 	initialisation_CAD(); // Initialisation du convertisseur analogique numerique pour le capteur de moisissure
 	lecture_CAD();
-	Capteur_contact_n = FALSE; // Initialement on considere que les capteurs sont au repos
+	Capteur_contact_n = FALSE; // Initialement on considère que les capteurs sont au repos
 	Capteur_moisissure_n = FALSE; // idem
 }
 

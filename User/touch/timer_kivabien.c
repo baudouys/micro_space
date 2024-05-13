@@ -3,30 +3,72 @@
 #include "lpc_types.h"
 #include "LPC17xx.h"
 #include "core_cm3.h"
-#include "globaldec.h" // fichier contenant toutes les déclarations de variables globales
+#include "global.h" // fichier contenant toutes les dï¿½clarations de variables globales
 
-void initialisation_timer_capteur(){
+#define MATCH21 *(uint32_t *)0x4009001C // Pointeur vers le registre qui contient la valeur de match du timer 2 match channel 1
+#define MATCH30 *(uint32_t *)0x40004024 // Pointeur vers le registre qui contient la valeur de match du timer 3 match channel 0
+
+void initialisation_timer(){
   TIM_TIMERCFG_Type maconfig;
   TIM_MATCHCFG_Type maconfigmatch;
 
-	// Gestion du timer 0 pour les capteurs
-  maconfig.PrescaleOption = TIM_PRESCALE_USVAL;
-  maconfig.PrescaleValue = 1000;
-  TIM_Init(LPC_TIM0, TIM_TIMER_MODE, &maconfig);
+	Flag_capteur = FALSE;
+	Flag_affichage = FALSE;
+	Flag_mana = FALSE;
+	incrementeur_capteur_mana = 1;
+	vitesse_defilement = 2;
+	
+	// Gestion du timer 2 pour les capteurs et le mana
+  maconfig.PrescaleOption = TIM_PRESCALE_USVAL; // Dï¿½compte du temps en microsecondes
+  maconfig.PrescaleValue = 1000; // Valeur de 1000 pour un dï¿½compte du temps en millisecondes
+  TIM_Init(LPC_TIM2, TIM_TIMER_MODE, &maconfig);
 
   maconfigmatch.MatchChannel = 0;
   maconfigmatch.IntOnMatch = ENABLE;
   maconfigmatch.StopOnMatch = DISABLE;
   maconfigmatch.ResetOnMatch = ENABLE;
   maconfigmatch.ExtMatchOutputType = TIM_EXTMATCH_NOTHING;
-  maconfigmatch.MatchValue = 50;
-  TIM_ConfigMatch(LPC_TIM0, &maconfigmatch);
+  maconfigmatch.MatchValue = 300;
+  TIM_ConfigMatch(LPC_TIM2, &maconfigmatch);
+	
+	maconfigmatch.MatchChannel = 1;
+	maconfigmatch.ResetOnMatch = DISABLE;
+	maconfigmatch.MatchValue = 30;
+	TIM_ConfigMatch(LPC_TIM2, &maconfigmatch);
 
-  NVIC_EnableIRQ(TIMER0_IRQn);
-  TIM_Cmd(LPC_TIM0, ENABLE);
+  NVIC_EnableIRQ(TIMER2_IRQn);
+  TIM_Cmd(LPC_TIM2, ENABLE);
+	
+	// Gestion du timer 3 pour la vitesse de dï¿½filement
+	TIM_Init(LPC_TIM3, TIM_TIMER_MODE, &maconfig);
+	
+	maconfigmatch.MatchChannel = 0;
+  maconfigmatch.ResetOnMatch = ENABLE;
+  maconfigmatch.MatchValue = 15*vitesse_defilement;
+	TIM_ConfigMatch(LPC_TIM3, &maconfigmatch);
+	
+	NVIC_EnableIRQ(TIMER3_IRQn);
+  TIM_Cmd(LPC_TIM3, ENABLE);
 }
 
-void TIMER0_IRQHandler(){
-  Flag_capteur = TRUE;
-	TIM_ClearIntPending(LPC_TIM0, TIM_MR0_INT);
+void TIMER2_IRQHandler(){
+	if(TIM_GetIntStatus(LPC_TIM2,TIM_MR1_INT) == SET){
+	  Flag_capteur = TRUE;
+		incrementeur_capteur_mana ++;
+		MATCH21 = 30*incrementeur_capteur_mana;
+		TIM_ClearIntPending(LPC_TIM2, TIM_MR1_INT);
+	}
+	if(TIM_GetIntStatus(LPC_TIM2,TIM_MR0_INT) == SET){
+	  if(mana <25){mana++;}
+		Flag_mana = TRUE;
+		incrementeur_capteur_mana = 1;
+		MATCH21 = 30*incrementeur_capteur_mana;
+		TIM_ClearIntPending(LPC_TIM2, TIM_MR0_INT);
+	}
+}
+
+void TIMER3_IRQHandler(){
+	Flag_affichage = TRUE;
+	MATCH30 = 15*vitesse_defilement;
+  TIM_ClearIntPending(LPC_TIM3, TIM_MR0_INT);
 }
