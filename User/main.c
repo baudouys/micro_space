@@ -70,35 +70,37 @@ int main(void){
 		}
 		if (Flag_capteur == TRUE)
 		{
-			i += 4;
-			switch (Etat_joystick){
-				case A : 
-					x += 4%LCD_WIDTH;
-					break;
-				case B :
-					sym = 1;
-					y += 4%LCD_HEIGHT;
-					break;
-				case C :
-					sym = 0;
-					y -= 4%LCD_HEIGHT;
-					break;
-				case D :
-					x -= 4%LCD_WIDTH;
-					break;
-				case CTR :
-					x = 100%LCD_WIDTH;
-					y = 100%LCD_HEIGHT;
-					break;
-				case RAS : 
-					break;
-			}
+		// 	i += 4;
+		// 	switch (Etat_joystick){
+		// 		case A : 
+		// 			x += 4%LCD_WIDTH;
+		// 			break;
+		// 		case B :
+		// 			sym = 1;
+		// 			y += 4%LCD_HEIGHT;
+		// 			break;
+		// 		case C :
+		// 			sym = 0;
+		// 			y -= 4%LCD_HEIGHT;
+		// 			break;
+		// 		case D :
+		// 			x -= 4%LCD_WIDTH;
+		// 			break;
+		// 		case CTR :
+		// 			x = 100%LCD_WIDTH;
+		// 			y = 100%LCD_HEIGHT;
+		// 			break;
+		// 		case RAS : 
+		// 			break;
+		// 	}
 			
-			clean_buffer();
-			dessiner_tile(29,39);
-			dessiner_test(x,y,sym);
+			for (y = 0; y < 320/8;y++){
+				for(x = 0; x < 240/8;x++){
+					
+				}
+			} 
 			load_GRAM(); // 33.6 ms latency to write all that
-			Update_Joystick();
+			//Update_Joystick();
 			
 			
 			
