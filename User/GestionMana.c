@@ -1,34 +1,34 @@
 #include "GestionMana.h"
 #include <stdio.h>
 
-//Gestion du mana (barre "d'énergie" du joueur téléphone)
+//Gestion du mana (barre "d'ï¿½nergie" du joueur tï¿½lï¿½phone)
 
-// Diminution du mana selon l'attaque sélectionnée
+// Diminution du mana selon l'attaque sï¿½lectionnï¿½e
 void DiminutionMana(){
-	if (Flag_message){	// Si un message bluetooth est reçu
+	if (Flag_message){	// Si un message bluetooth est reï¿½u
 			switch (MessageRecu){	// Diminuer la valeur du mana selon la valeur de MessageRecu
 				case '2':
-					if(mana >= 2){
+					if (mana >= 2){
 						mana = mana - 2;
 						sort = 2;
-				  }
+					}
 				break;
 				case '4':
-						if(mana >= 4){
-							mana = mana - 4;
+						if (mana >= 4){
 							sort = 4;
+							mana = mana - 4;
 						}
 				break;
 				case '7':
-						if(mana >= 7){
-							mana = mana - 7;
+						if (mana >= 7){
 							sort = 7;
-						}
+							mana = mana - 7;
+					  }
 				break;
 				case 's':
-						if(mana >= 16){
-							mana = mana - 16;
+						if (mana >= 16){
 							sort = 16;
+							mana = mana - 16;
 						}
 				break;
 			}

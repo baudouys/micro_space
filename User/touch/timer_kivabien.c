@@ -3,10 +3,9 @@
 #include "lpc_types.h"
 #include "LPC17xx.h"
 #include "core_cm3.h"
-#include "global.h" // fichier contenant toutes les déclarations de variables globales
+#include "global.h" // fichier contenant toutes les dï¿½clarations de variables globales
 
 #define MATCH21 *(uint32_t *)0x4009001C // Pointeur vers le registre qui contient la valeur de match du timer 2 match channel 1
-#define MATCH30 *(uint32_t *)0x40004024 // Pointeur vers le registre qui contient la valeur de match du timer 3 match channel 0
 
 void initialisation_timer(){
   TIM_TIMERCFG_Type maconfig;
@@ -16,11 +15,10 @@ void initialisation_timer(){
 	Flag_affichage = FALSE;
 	Flag_mana = FALSE;
 	incrementeur_capteur_mana = 1;
-	vitesse_augmenter = FALSE;
 	
 	// Gestion du timer 2 pour les capteurs et le mana
-  maconfig.PrescaleOption = TIM_PRESCALE_USVAL; // Décompte du temps en microsecondes
-  maconfig.PrescaleValue = 1000; // Valeur de 1000 pour un décompte du temps en millisecondes
+  maconfig.PrescaleOption = TIM_PRESCALE_USVAL; // Dï¿½compte du temps en microsecondes
+  maconfig.PrescaleValue = 1000; // Valeur de 1000 pour un dï¿½compte du temps en millisecondes
   TIM_Init(LPC_TIM2, TIM_TIMER_MODE, &maconfig);
 
   maconfigmatch.MatchChannel = 0;
