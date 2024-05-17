@@ -23,5 +23,7 @@ int messagebluetooth;	// Variable pour detecter si un message est re�u
 char MessageRecu;	// Variable pour stocker le message re�u
 char MessageEnvoye[10];
 int mana;	// Gestion du mana du joueur t�l�phone
+unsigned char sort;
+Bool vitesse_augmenter;
 
 #endif

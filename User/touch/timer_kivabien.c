@@ -17,6 +17,7 @@ void initialisation_timer(){
 	Flag_mana = FALSE;
 	incrementeur_capteur_mana = 1;
 	vitesse_defilement = 2;
+	vitesse_augmenter = FALSE;
 	
 	// Gestion du timer 2 pour les capteurs et le mana
   maconfig.PrescaleOption = TIM_PRESCALE_USVAL; // Décompte du temps en microsecondes
@@ -33,7 +34,7 @@ void initialisation_timer(){
 	
 	maconfigmatch.MatchChannel = 1;
 	maconfigmatch.ResetOnMatch = DISABLE;
-	maconfigmatch.MatchValue = 10;
+	maconfigmatch.MatchValue = 30;
 	TIM_ConfigMatch(LPC_TIM2, &maconfigmatch);
 
   NVIC_EnableIRQ(TIMER2_IRQn);
@@ -44,7 +45,7 @@ void initialisation_timer(){
 	
 	maconfigmatch.MatchChannel = 0;
   maconfigmatch.ResetOnMatch = ENABLE;
-  maconfigmatch.MatchValue = 19*vitesse_defilement;
+  maconfigmatch.MatchValue = 15*vitesse_defilement;
 	TIM_ConfigMatch(LPC_TIM3, &maconfigmatch);
 	
 	NVIC_EnableIRQ(TIMER3_IRQn);
@@ -55,7 +56,7 @@ void TIMER2_IRQHandler(){
 	if(TIM_GetIntStatus(LPC_TIM2,TIM_MR1_INT) == SET){
 	  Flag_capteur = TRUE;
 		incrementeur_capteur_mana ++;
-		MATCH21 = 10*incrementeur_capteur_mana;
+		MATCH21 = 30*incrementeur_capteur_mana;
 		TIM_ClearIntPending(LPC_TIM2, TIM_MR1_INT);
 	}
 	if(TIM_GetIntStatus(LPC_TIM2,TIM_MR0_INT) == SET){
@@ -64,13 +65,13 @@ void TIMER2_IRQHandler(){
 		}
 		Flag_mana = TRUE;
 		incrementeur_capteur_mana = 1;
-		MATCH21 = 10*incrementeur_capteur_mana;
+		MATCH21 = 30*incrementeur_capteur_mana;
 		TIM_ClearIntPending(LPC_TIM2, TIM_MR0_INT);
 	}
 }
 
 void TIMER3_IRQHandler(){
 	Flag_affichage = TRUE;
-	MATCH30 = 19*vitesse_defilement;
+	MATCH30 = 15*vitesse_defilement;
   TIM_ClearIntPending(LPC_TIM3, TIM_MR0_INT);
 }

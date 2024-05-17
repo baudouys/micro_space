@@ -21,6 +21,7 @@
 #include "globaldec.h"
 #include "communicationbluetooth.h"
 #include "GestionMana.h"
+#include "touch\sorts.h"
 
 //===========================================================//
 // Function: Main
@@ -32,10 +33,6 @@ int main(void){
 	initialisation_capteurs();
 	InitialisationBluetooth(); // Initialisation du bluetooth
   AffichageMana();
-	
-	// Lorsque la vitesse est multipli�e par 2 il faut executer la ligne suivante:
-	// vitesse_defilement = 1;
-	// Il faut �galement penser � interdire d'augmenter de nouveau la vitesse
 	
   while(1){
     if(Flag_capteur){
@@ -54,8 +51,8 @@ int main(void){
 			AffichageMana();
 		}
     if(Flag_message){	// Si un message bluetooth est detecte (mis � 1 dans l'interruption)
-			DiminutionMana();
 			Flag_message = FALSE;	// on repasse le messagebluetooth � 0
+			DiminutionMana();
 		}
   }
 }
