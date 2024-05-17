@@ -66,8 +66,8 @@ int main(void){
 			AffichageMana();
 		}
     if(Flag_message){	// Si un message bluetooth est detecte (mis � 1 dans l'interruption)
-			Flag_message = FALSE;	// on repasse le messagebluetooth � 0
 			DiminutionMana();
+			Flag_message = FALSE;	// on repasse le messagebluetooth � 0
 		}
   }
 }
