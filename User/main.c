@@ -21,6 +21,7 @@
 #include "globaldec.h"
 #include "communicationbluetooth.h"
 #include "GestionMana.h"
+#include "son.h"
 
 //===========================================================//
 // 						Function: Main
@@ -29,6 +30,8 @@ int main(void){
 	position_joueur = 2;
 	position_joueur_prec = position_joueur;
 	mana = 5;
+	InitSpeaker();
+	InitTimer1();
 	initialisation_timer();
 	initialisation_capteurs();
 	InitialisationBluetooth(); // Initialisation du bluetooth

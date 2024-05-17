@@ -59,7 +59,9 @@ void TIMER2_IRQHandler(){
 		TIM_ClearIntPending(LPC_TIM2, TIM_MR1_INT);
 	}
 	if(TIM_GetIntStatus(LPC_TIM2,TIM_MR0_INT) == SET){
-	  if(mana <25){mana++;}
+	  if(mana <25){
+			mana++;
+		}
 		Flag_mana = TRUE;
 		incrementeur_capteur_mana = 1;
 		MATCH21 = 30*incrementeur_capteur_mana;
@@ -70,5 +72,5 @@ void TIMER2_IRQHandler(){
 void TIMER3_IRQHandler(){
 	Flag_affichage = TRUE;
 	MATCH30 = 15*vitesse_defilement;
-  TIM_ClearIntPending(LPC_TIM3, TIM_MR0_INT);
+	TIM_ClearIntPending(LPC_TIM3, TIM_MR0_INT);
 }
