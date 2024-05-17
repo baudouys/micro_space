@@ -10,12 +10,11 @@ SORT SORT_NULL = {0, 0, 0};			  // Sort nul
 
 unsigned short COLORS[4] = {COLOR_1, COLOR_2, COLOR_3, COLOR_4}; // Couleurs de l'écran LCD
 char final[16];
-// Images à afficher sur l'écran LCD (images.h) :
-const tImage Sprite0002 = {image_data_Sprite002, 32, 32};
-const tImage spacecraft = { image_data_spacecraft, 28, 49};
-const tImage tile_test = {image_data_tile_test,8,8};
 
-void init_Historique(SORT *Historique){
+
+		
+void init_Historique(SORT *Historique)
+{
 	int i;
 	for (i = 0; i < Longueur_Historique; i++)
 	{
@@ -23,11 +22,13 @@ void init_Historique(SORT *Historique){
 	}
 }
 
-char SORT_eq(SORT a, SORT b){
+char SORT_eq(SORT a, SORT b)
+{
 	return (a.id == b.id && a.hauteur == b.hauteur && a.position == b.position);
 }
 
-void ajout_Historique(char id, char position){
+void ajout_Historique(char id, char position)
+{
 	int i;
 	for (i = 0; i < Longueur_Historique; i++)
 	{
@@ -40,137 +41,117 @@ void ajout_Historique(char id, char position){
 	}
 }
 
-unsigned char packValues(unsigned char val1, unsigned char val2, unsigned char val3, unsigned char val4){
+unsigned char packValues(unsigned char val1, unsigned char val2, unsigned char val3, unsigned char val4)
+{
 	return (val1 << 6) | (val2 << 4) | (val3 << 2) | val4;
 }
 
-void unpackValues(unsigned char packedValue, unsigned char *val, char pos){
-	switch (pos){
-		case 1 : 
-			*val = (packedValue >> 6) & 0x03;
-			break;
-		case 2 :
-			*val = (packedValue >> 4) & 0x03;
-			break;
-		case 3 :
-			*val = (packedValue >> 2) & 0x03;
-			break;
-		case 4 :
-			*val = packedValue & 0x03;
-			break;
-	}
+void unpackValues(unsigned char packedValue, unsigned char *val, char pos) {
+    *val = (packedValue >> (8 - pos * 2)) & 0x03;
 }
-char est_dans_ecran(int x, int y){
+
+char inverser_bits(char entree)
+{
+	return ((entree & (3 << 4)) >> 2) | ((entree & (3 << 2)) << 2) | (entree >> 6) | (entree << 6);
+}
+
+char est_dans_ecran(int x, int y)
+{
 	return ((x >= 0 && x < 240) && (y >= 0 && y < 320));
 }
 
-
-void clean_buffer(){
+void effacer_buffer()
+{
 	int i;
+	char color = packValues(backgroundColor, backgroundColor, backgroundColor, backgroundColor);
 	for (i = 0; i < (240 / 4) * 320; i++)
 	{
-		Frame_buffer[i] = packValues(backgroundColor,backgroundColor,backgroundColor,backgroundColor);
+		Frame_buffer[i] = color;
 	}
 }
 
-// dessiner_sprite : Dessine un sprite sur l'écran avec possibilité de symétrie et de wrapping.
-void dessiner_sprite(tImage image, int X, int Y, Bool wrap, char sym) {
-    int h, w, wrappedX, wrappedY, W, H;
-    char pos;
-		unsigned char color;
-    unsigned int frameIndex, remainder, shift;
-    for (h = 0; h < image.height; h++) {
-        for (w = 0; w < image.width; w++) {
-            W = (sym == 2) ? image.width - 1 - w : w;
-            H = (sym == 1) ? image.height - 1 - h : h;
-
-            wrappedX = (X + W) % screenWidth;
-            wrappedY = (Y + H) % screenHeight;
-            wrappedX = (wrappedX < 0) ? screenWidth + wrappedX : wrappedX;
-            wrappedY = (wrappedY < 0) ? screenHeight + wrappedY : wrappedY;
-
-            if (wrap || (wrappedX >= 0 && wrappedX < screenWidth && wrappedY >= 0 && wrappedY < screenHeight)) {
-                int pixelIndex = (w + h * image.width) / 4;
-            
-                frameIndex = (wrappedY * screenWidth + wrappedX) / 4;
-                remainder = W % 4;
-                pos = (sym == 2) ? (remainder == 0 ? 4 : (remainder == 1 ? 3 : (remainder == 2 ? 2 : 1))) 
-                                   : (remainder == 0 ? 1 : (remainder == 1 ? 2 : (remainder == 2 ? 3 : 4)));
-								unpackValues(image.data[pixelIndex],&color,pos);
-                if (color != backgroundColor) {
-                    shift = 6 - (wrappedX % 4) * 2;
-                    Frame_buffer[frameIndex] = (Frame_buffer[frameIndex] & ~(0x03 << shift)) | (color << shift);
-                }
-            }
-        }
-    }
-}
-
-void recuperer_romain(int N, SYM S){
-	int M;
+void recuperer_tile(int N, SYM S)
+{
+	int M = (N / 30) * 480 + 2 * (N % 30);
 	char k;
-	M = (N / 30)*480 + 2*(N % 30);
-	if (S == 0){
-		for (k = 0; k < 16; k++){
-			final[k] = image_data_Tile_map_lois[M + 60 * (k / 2) + (k % 2)];
-		}
-	} else if (S == 2){
-		for (k = 15; k <= 0; k--){
-			final[k] = image_data_Tile_map_lois[M + 60 * (k / 2) + (k % 2)];
-		}
-	} else if (S == 1){
-		for (k = 0; k < 8; k++){
-			final[k] = image_data_Tile_map_lois[M + 60 * (k / 2) + ((k+1) % 2)];
-			final[k+1] = image_data_Tile_map_lois[M + 60 * (k / 2) + (k % 2)];
-		}
-	}
-}
-
-void inverser_bits(char * entree){
-	*entree = ((*entree & 3)<<4)>>2 |((*entree & 3) << 2)<<2 |(*entree >> 6) | (*entree << 6);
-}
-
-void dessiner_romain(int X, int Y){
-	int D = (60*Y) + (X/4);
-	char k;
-	switch (X%4)
+	int E;
+	int K;
+	
+	for (k = 0; k < 16; k++)
 	{
-	case 0:
-		for(k = 0; k < 8; k++){
-			Frame_buffer[D+60*k] = final[2*k];
-			Frame_buffer[D+60*k+1] = final[2*k+1];
+		if (S == 1)
+		{
+			final[k] = inverser_bits(image_data_Tile_map_lois[M + 60 * (k / 2) + ((k+1) % 2)]);
+			final[k + 1] = inverser_bits(image_data_Tile_map_lois[M + 60 * (k / 2) + (k % 2)]);
 		}
-		break;
-	case 1:
-		for (k = 0; k<8;k++){
-			Frame_buffer[D+k*60] = (Frame_buffer[D+k*60] & ~(63))|(final[k*2]>>2);
-			Frame_buffer[D+k*60+1] = (final[k*2]<<6)|(final[k*2+1]>>2);
-			Frame_buffer[D+k*60+2] = (Frame_buffer[D+k*60+2] &~(192))|(final[k*2+1]<<6);
+		else if (S == 2)
+		{
+			K = (15-k);
+			E =  K - (K%2) + (K+1)%2;
+			final[k] = image_data_Tile_map_lois[M + 60 * (E / 2) + (E % 2)];
 		}
-		break;
-	case 2:
-		for (k = 0; k<8;k++){
-			Frame_buffer[D+k*60] = (Frame_buffer[D+k*60] & ~(15))|(final[k*2]>>4);
-			Frame_buffer[D+k*60+1] = (final[k*2]<<4)|(final[k*2+1]>>4);
-			Frame_buffer[D+k*60+2] = (Frame_buffer[D+k*60+2] &~(240))|(final[k*2+1]<<4);
+		else
+		{
+			final[k] = image_data_Tile_map_lois[M + 60 * (k / 2) + (k % 2)];
 		}
-		break;
-	case 3:
-		for (k = 0; k<8;k++){
-			Frame_buffer[D+k*60] = (Frame_buffer[D+k*60] & ~(3))|(final[k*2]>>6);
-			Frame_buffer[D+k*60+1] = (final[k*2]<<2)|(final[k*2+1]>>6);
-			Frame_buffer[D+k*60+2] = (Frame_buffer[D+k*60+2] &~(252))|(final[k*2+1]<<2);
-		}
-		break;
-	default:
-		break;
 	}
 }
 
+void dessiner_sprite_george(SPRITE S, int X, int Y, Bool wrap)
+{
+	int h, w, wrappedX, wrappedY, W, H;
+	char pos, remainder, shift;
+	unsigned char color;
+	unsigned int frameIndex;
 
-void dessiner_lois(int X, int Y, int N, SYM S){
-	recuperer_romain(N,S);
-	dessiner_romain(X,Y);
+	int i, j;
+	int index_spacecraft_tile;
+	char number_tile;
+	char sym;
+
+	for (j = 0; j < S.tile_hauteur; j++)
+	{
+		for (i = 0; i < S.tile_largeur; i++)
+		{
+			index_spacecraft_tile = i + j * S.tile_largeur;
+			number_tile = S.sprite_tiles[index_spacecraft_tile];
+			sym = S.sym_tiles[index_spacecraft_tile];
+			recuperer_tile(number_tile, sym);
+			
+			for (h = 0; h < 8; h++)
+			{
+				
+				for (w = 0; w < 8; w++)
+				{
+					W = w;
+					H = h;
+
+					wrappedX = (wrap == TRUE) ? ((X + W+(i*8)) % screenWidth < 0) ? screenWidth + (X + W+(i*8)) % screenWidth : (X + W+(i*8)) % screenWidth : X + W +(i*8);
+					wrappedY = (wrap == TRUE) ? ((Y + H+(j*8)) % screenHeight < 0) ? screenHeight + (Y + H+(j*8)) % screenHeight : (Y + H+(j*8)) % screenHeight : Y + H +(j*8);
+
+					if (wrap || est_dans_ecran(wrappedX, wrappedY))
+					{
+						int pixelIndex = (w + h * 8) / 4;
+
+						frameIndex = (wrappedY * screenWidth + wrappedX) / 4;
+						remainder = W % 4;
+						// pos = (sym == 2) ? (remainder == 0 ? 4 : (remainder == 1 ? 3 : (remainder == 2 ? 2 : 1)))
+						// 				 : (remainder == 0 ? 1 : (remainder == 1 ? 2 : (remainder == 2 ? 3 : 4)));
+						pos = (remainder == 0 ? 1 : (remainder == 1 ? 2 : (remainder == 2 ? 3 : 4)));
+
+						unpackValues(final[pixelIndex], &color, pos);
+						if (color != 3)
+						{
+							shift = 6 - (wrappedX % 4) * 2;
+							Frame_buffer[frameIndex] = (Frame_buffer[frameIndex] & ~(0x03 << shift)) | (color << shift);
+						}
+					}
+				}
+			}
+		}
+	}
+
+	
 }
 
 
@@ -179,20 +160,88 @@ void dessiner_lois(int X, int Y, int N, SYM S){
 
 
 
-void load_GRAM(){
-	int h,w;
+void dessiner_tile_in_memory(int X, int Y)
+{
+	int D = (60 * Y) + (X / 4);
+	char k;
+	unsigned char shift;
+	unsigned char mask;
+	unsigned char value;
+
+	switch (X % 4)
+	{
+		case 0:
+			for (k = 0; k < 8; k++)
+			{
+				Frame_buffer[D + 60 * k] = final[2 * k];
+				Frame_buffer[D + 60 * k + 1] = final[2 * k + 1];
+			}
+			break;
+		case 1:
+			for (k = 0; k < 8; k++)
+			{
+				shift = (k % 2 == 0) ? 6 : 0;
+				mask = (k % 2 == 0) ? 0x03 : 0xC0;
+				value = (final[k * 2] >> shift) | (final[k * 2 + 1] << (8 - shift));
+				Frame_buffer[D + k * 60] = (Frame_buffer[D + k * 60] & ~mask) | value;
+			}
+			break;
+		case 2:
+			for (k = 0; k < 8; k++)
+			{
+				shift = (k % 2 == 0) ? 4 : 2;
+				mask = (k % 2 == 0) ? 0x0F : 0xF0;
+				value = (final[k * 2] >> shift) | (final[k * 2 + 1] << (8 - shift));
+				Frame_buffer[D + k * 60] = (Frame_buffer[D + k * 60] & ~mask) | value;
+			}
+			break;
+		case 3:
+			for (k = 0; k < 8; k++)
+			{
+				shift = (k % 2 == 0) ? 2 : 4;
+				mask = (k % 2 == 0) ? 0x3F : 0xC0;
+				value = (final[k * 2] >> shift) | (final[k * 2 + 1] << (8 - shift));
+				Frame_buffer[D + k * 60] = (Frame_buffer[D + k * 60] & ~mask) | value;
+			}
+			break;
+		default:
+			break;
+	}
+}
+void dessiner_tile(int X, int Y, int N, SYM S)
+{
+	recuperer_tile(N, S);
+	dessiner_tile_in_memory(X, Y);
+}
+
+
+
+
+// void dessiner_background(){
+//	int h,w;
+//	for (h = 0; h < 320/8;h++){
+//		for (w = 0; w < 240/8;w++){
+//			dessiner_tile(w*8,h*8,background[w+h*240/8],background_sym[w+h*240/8]);
+//		}
+//	}
+// }
+
+void charger_GRAM()
+{
+	int h, w;
 	int i;
 	unsigned char var1;
 	unsigned char var2;
 	unsigned char var3;
 	unsigned char var4;
-	for (h = 0; h < 320; h++){
-		for (w = 0; w < 240/4; w++)
+	for (h = 0; h < 320; h++)
+	{
+		for (w = 0; w < 240 / 4; w++)
 		{
-			unpackValues(Frame_buffer[w+h*240/4],&var1,1);
-			unpackValues(Frame_buffer[w+h*240/4],&var2,2);
-			unpackValues(Frame_buffer[w+h*240/4],&var3,3);
-			unpackValues(Frame_buffer[w+h*240/4],&var4,4);
+			unpackValues(Frame_buffer[w + h * 240 / 4], &var1, 1);
+			unpackValues(Frame_buffer[w + h * 240 / 4], &var2, 2);
+			unpackValues(Frame_buffer[w + h * 240 / 4], &var3, 3);
+			unpackValues(Frame_buffer[w + h * 240 / 4], &var4, 4);
 			write_data(COLORS[var1]);
 			write_data(COLORS[var2]);
 			write_data(COLORS[var3]);
@@ -201,6 +250,38 @@ void load_GRAM(){
 	}
 }
 
-void dessiner_test(int X, int Y,char sym){
-	dessiner_sprite(spacecraft,X,Y,1,sym);
+void afficher_tilemap()
+{
+	int h, w;
+	int N;
+	for (h = 0; h < 320 / 8; h++)
+	{
+		for (w = 0; w < 240 / 8; w++)
+		{
+			N = w + h * 30;
+			dessiner_tile(w * 8, h * 8, N, 0);
+		}
+	}
+}
+	
+void dessiner_george(int X, int Y,int i){
+	if (i <= 2) {
+		dessiner_sprite_george(spacecraft_frame_1,X,Y,TRUE);
+	}
+	else if (i <= 5 && i > 2) {
+		dessiner_sprite_george(spacecraft_frame_2,X,Y+1,TRUE);
+	}
+	else if (i <= 8 && i > 5) {
+		dessiner_sprite_george(spacecraft_frame_3,X,Y+1,TRUE);
+	}
+	else if (i <= 11 && i > 8) {
+		dessiner_sprite_george(spacecraft_frame_4,X,Y-1,TRUE);
+	}
+	else if (i <= 14 && i > 11) {
+		dessiner_sprite_george(spacecraft_frame_5,X,Y-1,TRUE);
+	}
+}
+
+void dessiner_vaisseau(int X,int Y){
+	dessiner_sprite_george(alien_ship,X,Y,TRUE);
 }

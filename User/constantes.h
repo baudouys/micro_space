@@ -50,7 +50,7 @@
 #define COLOR_4 0xdfb9  // Light Green Slime
 
 #define Longueur_Historique 6 // Limite du journal (peut changer dans le futur)
-#define backgroundColor 0
+#define backgroundColor 3
     // Structure qui régit tous les sorts du jeu
 typedef enum {
 		A, B, C, D, CTR, RAS} Type_etat_joystick;

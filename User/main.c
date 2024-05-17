@@ -41,7 +41,7 @@ int main(void){
 	config.Pinmode = PINSEL_PINMODE_PULLDOWN; // On configure un PULLDOWN, ainsi lorsque le capteur sera appuyé on lira un 1 et 0 sinon
 	config.OpenDrain = PINSEL_PINMODE_NORMAL;
 	PINSEL_ConfigPin(&config);
-  GPIO_SetDir(0, 0x2, 1);
+  	GPIO_SetDir(0, 0x2, 1);
 	
 	
 	initialisation_timer_capteur();
@@ -51,9 +51,8 @@ int main(void){
 	mana = 100;
 	lcd_Initializtion(); // init pinsel ecran et init LCD
 	lcd_SetCursor(0,0);
-	clean_buffer();
 	rw_data_prepare();
-	clean_buffer();
+	effacer_buffer();
 	x = 0;
 	y = 0;
 	while(1){
@@ -70,43 +69,40 @@ int main(void){
 		}
 		if (Flag_capteur == TRUE)
 		{
-		// 	i += 4;
-		// 	switch (Etat_joystick){
-		// 		case A : 
-		// 			x += 4%LCD_WIDTH;
-		// 			break;
-		// 		case B :
-		// 			sym = 1;
-		// 			y += 4%LCD_HEIGHT;
-		// 			break;
-		// 		case C :
-		// 			sym = 0;
-		// 			y -= 4%LCD_HEIGHT;
-		// 			break;
-		// 		case D :
-		// 			x -= 4%LCD_WIDTH;
-		// 			break;
-		// 		case CTR :
-		// 			x = 100%LCD_WIDTH;
-		// 			y = 100%LCD_HEIGHT;
-		// 			break;
-		// 		case RAS : 
-		// 			break;
-		// 	}
-			
-			for (y = 0; y < 320/8;y++){
-				for(x = 0; x < 240/8;x++){
-					
-				}
-			} 
-			load_GRAM(); // 33.6 ms latency to write all that
-			//Update_Joystick();
-			
-			
-			
+			i += 1;
+			i %= 15;
+			switch (Etat_joystick){
+				case A : 
+					x += 8;
+					break;
+				case B :
+					sym = 1;
+					y += 8;
+					break;
+				case C :
+					sym = 0;
+					y -= 8;
+					break;
+				case D :
+					x -= 8;
+					break;
+				case CTR :
+					x = 100%LCD_WIDTH;
+					y = 100%LCD_HEIGHT;
+					break;
+				case RAS : 
+					break;
+			}
+			//effacer_buffer();
+			effacer_buffer();
+			dessiner_george(x,y,i);
+			charger_GRAM(); // 33.6 ms latency to write all that
+			Update_Joystick();
 			Flag_capteur = FALSE;	
-			position_joueur_prec = position_joueur;
 			
+			
+				
+			position_joueur_prec = position_joueur;
 			acquisition_capteurs();
 			deplacement_joueur();
 			Capteur_contact_a = Capteur_contact_n;		 // Comme on va faire une nouvelle acquisition pour le capteur on stocke son etats actuel afin de comparer par la suite
