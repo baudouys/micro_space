@@ -21,21 +21,28 @@
 #include "globaldec.h"
 #include "communicationbluetooth.h"
 #include "GestionMana.h"
+#include "touch\sort.h"
 
 //===========================================================//
 // Function: Main
 //===========================================================//
 int main(void){
+	PINSEL_CFG_Type config;
+	config.Portnum = 0;
+	config.Pinnum = 2;
+	config.Funcnum = 0;
+	config.Pinmode = PINSEL_PINMODE_PULLDOWN;
+	config.OpenDrain = PINSEL_PINMODE_NORMAL;
+	PINSEL_ConfigPin(&config);
+  GPIO_SetDir(0, 0x2, 1);
+	GPIO_ClearValue(0, 0x2);
 	position_joueur = 2;
 	mana = 5;
+	//lcd_Initializtion();
 	initialisation_timer();
 	initialisation_capteurs();
 	InitialisationBluetooth(); // Initialisation du bluetooth
   AffichageMana();
-	
-	// Lorsque la vitesse est multipli�e par 2 il faut executer la ligne suivante:
-	// vitesse_defilement = 1;
-	// Il faut �galement penser � interdire d'augmenter de nouveau la vitesse
 	
   while(1){
     if(Flag_capteur){
@@ -47,7 +54,12 @@ int main(void){
 		}
 	  if(Flag_affichage){
 		  Flag_affichage = FALSE;
-		  // Voir avec George ...
+		  version_sort();
+			if(vitesse_augmenter){
+			  GPIO_SetValue(0, 0x2);
+			}
+			//Affichage
+			sort = 0;
 	  }
 		if(Flag_mana){
 		  Flag_mana = FALSE;

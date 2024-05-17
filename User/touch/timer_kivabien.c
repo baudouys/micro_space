@@ -6,7 +6,6 @@
 #include "global.h" // fichier contenant toutes les déclarations de variables globales
 
 #define MATCH21 *(uint32_t *)0x4009001C // Pointeur vers le registre qui contient la valeur de match du timer 2 match channel 1
-#define MATCH30 *(uint32_t *)0x40004024 // Pointeur vers le registre qui contient la valeur de match du timer 3 match channel 0
 
 void initialisation_timer(){
   TIM_TIMERCFG_Type maconfig;
@@ -16,7 +15,6 @@ void initialisation_timer(){
 	Flag_affichage = FALSE;
 	Flag_mana = FALSE;
 	incrementeur_capteur_mana = 1;
-	vitesse_defilement = 2;
 	
 	// Gestion du timer 2 pour les capteurs et le mana
   maconfig.PrescaleOption = TIM_PRESCALE_USVAL; // Décompte du temps en microsecondes
@@ -44,7 +42,7 @@ void initialisation_timer(){
 	
 	maconfigmatch.MatchChannel = 0;
   maconfigmatch.ResetOnMatch = ENABLE;
-  maconfigmatch.MatchValue = 19*vitesse_defilement;
+  maconfigmatch.MatchValue = 1;
 	TIM_ConfigMatch(LPC_TIM3, &maconfigmatch);
 	
 	NVIC_EnableIRQ(TIMER3_IRQn);
@@ -71,6 +69,5 @@ void TIMER2_IRQHandler(){
 
 void TIMER3_IRQHandler(){
 	Flag_affichage = TRUE;
-	MATCH30 = 19*vitesse_defilement;
   TIM_ClearIntPending(LPC_TIM3, TIM_MR0_INT);
 }

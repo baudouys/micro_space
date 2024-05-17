@@ -18,6 +18,7 @@ extern Bool Capteur_moisissure_n;
 extern unsigned char position_joueur;
 extern int mana;
 extern unsigned char incrementeur_capteur_mana;
-extern unsigned char vitesse_defilement;
 extern char MessageRecu;
 extern char MessageEnvoye[10];
+extern unsigned char sort;
+extern Bool vitesse_augmenter;
