@@ -27,12 +27,22 @@
 // Function: Main
 //===========================================================//
 int main(void){
+	PINSEL_CFG_Type config;
+	
 	position_joueur = 2;
 	mana = 5;
 	initialisation_timer();
 	initialisation_capteurs();
 	InitialisationBluetooth(); // Initialisation du bluetooth
   AffichageMana();
+	
+	config.Portnum = 0;
+	config.Pinnum = 2;
+	config.Funcnum = 0;
+	config.Pinmode = PINSEL_PINMODE_PULLDOWN;
+	config.OpenDrain = PINSEL_PINMODE_NORMAL;
+	PINSEL_ConfigPin(&config);
+  GPIO_SetDir(0, 0x2, 1);
 	
   while(1){
     if(Flag_capteur){
@@ -44,7 +54,11 @@ int main(void){
 		}
 	  if(Flag_affichage){
 		  Flag_affichage = FALSE;
-		  // Voir avec George ...
+			version_sort();
+			if(vitesse_augmenter){
+			  GPIO_SetValue(0, 0x2);
+			}
+		  sort = 0;
 	  }
 		if(Flag_mana){
 		  Flag_mana = FALSE;

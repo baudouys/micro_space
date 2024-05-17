@@ -21,7 +21,6 @@ void version_sort(){
 			else{
 			  sort = 16*10 + 1;
 				vitesse_augmenter = TRUE;
-				vitesse_defilement = 1;
 			}
 		}
   break;

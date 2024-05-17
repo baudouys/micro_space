@@ -16,7 +16,6 @@ void initialisation_timer(){
 	Flag_affichage = FALSE;
 	Flag_mana = FALSE;
 	incrementeur_capteur_mana = 1;
-	vitesse_defilement = 2;
 	vitesse_augmenter = FALSE;
 	
 	// Gestion du timer 2 pour les capteurs et le mana
@@ -40,12 +39,12 @@ void initialisation_timer(){
   NVIC_EnableIRQ(TIMER2_IRQn);
   TIM_Cmd(LPC_TIM2, ENABLE);
 	
-	// Gestion du timer 3 pour la vitesse de défilement
+	// Gestion du timer 3 pour l'affichage
 	TIM_Init(LPC_TIM3, TIM_TIMER_MODE, &maconfig);
 	
 	maconfigmatch.MatchChannel = 0;
   maconfigmatch.ResetOnMatch = ENABLE;
-  maconfigmatch.MatchValue = 15*vitesse_defilement;
+  maconfigmatch.MatchValue = 1;
 	TIM_ConfigMatch(LPC_TIM3, &maconfigmatch);
 	
 	NVIC_EnableIRQ(TIMER3_IRQn);
@@ -72,6 +71,5 @@ void TIMER2_IRQHandler(){
 
 void TIMER3_IRQHandler(){
 	Flag_affichage = TRUE;
-	MATCH30 = 15*vitesse_defilement;
   TIM_ClearIntPending(LPC_TIM3, TIM_MR0_INT);
 }

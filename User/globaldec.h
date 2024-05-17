@@ -18,7 +18,6 @@ Bool Capteur_moisissure_a; // Permet de garder en m�moire si pr�c�demment 
 Bool Capteur_moisissure_n; // Permet de garder en m�moire si actuellement le capteur de moisisure est appuy�
 unsigned char position_joueur; // 0 pour l'extreme gauche et 3 pour l'extreme droite
 unsigned char incrementeur_capteur_mana; // Variable qui va permettre de faire plusieurs acquisitions des capteurs durant le meme tour d'incr�mentation du mana
-unsigned char vitesse_defilement; // Permettre de modifier le temps que met le timer pour envoyer un ordre d'affichage et donc faire un affichage a vitesse variable
 int messagebluetooth;	// Variable pour detecter si un message est re�u
 char MessageRecu;	// Variable pour stocker le message re�u
 char MessageEnvoye[10];
