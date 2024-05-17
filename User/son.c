@@ -14,7 +14,7 @@ Bool FlagTimer = FALSE ;															// état du timer
 int NoteFaite = 0 ;
 extern int PacmanDuree[] ;
 extern int PacmanTheme[] ;
-//unsigned char Flag = 0;
+
 
 TIM_MATCHCFG_Type speakermatch ; 											// Déclaration de la variable speakermatch
 TIM_MATCHCFG_Type timer1match ; 											// Déclaration de la variable timer1match
@@ -129,22 +129,6 @@ void TIMER1_IRQHandler(){
 		NoteFaite = 0 ;														// on réinitialise le compteur
 	}
 	
-	//Flag = !Flag;
-	//if(Flag)
-	//{
-		//JouerUneNote(2*marioTheme[0],0);
-	//}
-	//else
-	//{
-		//JouerUneNote(2*marioTheme[5],0);
-	//}
-	
-	/*JouerUneNote(marioTheme[NoteFaite], marioDuree[NoteFaite]) ;
-	NoteFaite = NoteFaite + 1 ;									// on incremente le compteur de note
-	if(NoteFaite > 309){
-		NoteFaite = 0 ;														// on réinitialise le compteur
-	}
-	*/
 	TIM_ClearIntPending(LPC_TIM1,TIM_MR1_INT) ; 						// Acquittement 
 }
 
