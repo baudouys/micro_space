@@ -1,7 +1,7 @@
-#include <stdint.h>
-
 #ifndef AFFICHAGELCD_H
 #define AFFICHAGELCD_H
+
+#include <stdint.h>
 
 typedef struct
 {

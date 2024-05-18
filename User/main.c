@@ -22,21 +22,24 @@
 #include "communicationbluetooth.h"
 #include "GestionMana.h"
 #include "son.h"
+#include "historique.h"
 
 //===========================================================//
 // 						Function: Main
 //===========================================================//
 int main(void){
 	position_joueur = 2;
+	crash = FALSE;
 	position_joueur_prec = position_joueur;
 	mana = 5;
+	lcd_Initializtion(); // init pinsel ecran et init LCD
 	InitSpeaker();
 	InitTimer1();
+	init_histo();
 	initialisation_timer();
 	initialisation_capteurs();
 	InitialisationBluetooth(); // Initialisation du bluetooth
   AffichageMana();
-	lcd_Initializtion(); // init pinsel ecran et init LCD
 	
 	// Lorsque la vitesse est multipli�e par 2 il faut executer la ligne suivante:
 	// vitesse_defilement = 1;

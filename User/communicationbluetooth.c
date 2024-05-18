@@ -3,8 +3,6 @@
 #include "lpc17xx_pinsel.h"
 
 void InitialisationBluetooth(){
-	char chaine[50];
-	
 	UART_CFG_Type maConfig; // variable qui accueille notre configuration
 	PINSEL_CFG_Type mesPIN;
 	

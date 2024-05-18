@@ -5,6 +5,7 @@
 #include "lpc17xx_gpio.h"
 #include "lpc17xx_timer.h"
 #include "pitches.h"
+#include "son.h"
 
 /*===========================================================================================================================*/
 // Déclaration des variables
@@ -46,9 +47,8 @@ void InitSpeaker(){
 	NVIC_EnableIRQ(TIMER0_IRQn) ; 												// Autorisation des interruptions pour le timer0
 	
 	TIM_Cmd(LPC_TIM0, ENABLE) ; 													// Démarrage du Timer
-	
-	
 }
+
 /*===========================================================================================================================*/
 /* ROUTINE D'INTERRUPTION DU TIMER0 */ 
 /*===========================================================================================================================*/
@@ -65,7 +65,6 @@ void TIMER0_IRQHandler(){																// Nom de fonction à respecter sinon pa
 	}
 	
 	TIM_ClearIntPending(LPC_TIM0,TIM_MR0_INT) ; 						// Acquittement (sinon interruption bizarre : non respect des 10ms)
-	
 }
 
 /*===========================================================================================================================*/
@@ -79,8 +78,7 @@ void JouerUneNote(float f, int t){
 	
 		TIM_ConfigMatch(LPC_TIM0,&speakermatch);
    	TIM_ResetCounter(LPC_TIM0);   	 											// On reset le timer	 
-		TIM_Cmd(LPC_TIM0, ENABLE);   	 												// On allume le timer 
-		
+		TIM_Cmd(LPC_TIM0, ENABLE);   	 												// On allume le timer 	
 }
 
 /*===========================================================================================================================*/
@@ -131,11 +129,6 @@ void TIMER1_IRQHandler(){
 	
 	TIM_ClearIntPending(LPC_TIM1,TIM_MR1_INT) ; 						// Acquittement 
 }
-
-
-
-
-
 
 
 

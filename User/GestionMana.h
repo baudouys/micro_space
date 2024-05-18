@@ -1,3 +1,6 @@
+#ifndef GESTIONMANA_H
+#define GESTIONMANA_H
+
 #include "touch\ili_lcd_general.h"
 #include "touch\lcd_api.h"
 #include "affichagelcd.h"
@@ -8,3 +11,5 @@
 void AugmentationMana(void);
 void DiminutionMana(void);
 void AffichageMana(void);
+
+#endif

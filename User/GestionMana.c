@@ -30,5 +30,4 @@ void AffichageMana(){
 	int n;	
 	n = sprintf(MessageEnvoye,"*G%d*",mana);
 	UART_Send(LPC_UART0, MessageEnvoye, 64, NONE_BLOCKING) ;
-	
 }
