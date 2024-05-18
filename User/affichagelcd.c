@@ -283,5 +283,6 @@ void dessiner_george(int X, int Y,int i){
 }
 
 void dessiner_vaisseau(int X,int Y){
-	dessiner_sprite_george(alien_ship,X,Y,TRUE);
+	dessiner_sprite_george(Champ_meteorites,X,Y,TRUE);
+	dessiner_sprite_george(Sombronces,X+100,Y,TRUE);
 }
