@@ -333,31 +333,30 @@ char image_data_Tile_map_lois[19200] =
      255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255,
      255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255};
 
-//unsigned short spacecraft_frame_1_tiles[7 * 3] = {5, 6, 5, 35, 36, 35, 65, 66, 65, 95, 96, 95, 125, 126, 125, 3, 156, 3, 3, 3, 3};
-  unsigned short spacecraft_frame_1_tiles[7 * 3] = {4, 5, 4, 34, 35, 34, 64, 65, 64, 94, 95, 94, 124, 125, 124, 3, 155, 3, 3, 3, 3};
+
+unsigned short spacecraft_frame_1_tiles[7 * 3] = {4, 5, 4, 34, 35, 34, 64, 65, 64, 94, 95, 94, 124, 125, 124, 3, 155, 3, 3, 3, 3};
 unsigned char spacecraft_frame_1_sym[7 * 3] = {0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0};
 SPRITE spacecraft_frame_1 = {7, 3, 0, spacecraft_frame_1_tiles, spacecraft_frame_1_sym};
 
-//unsigned short spacecraft_frame_2_tiles[7 * 3] = {5, 6, 5, 35, 36, 35, 65, 66, 65, 7, 8, 7, 37, 38, 37, 67, 68, 67, 3, 98, 3};
-  unsigned short spacecraft_frame_2_tiles[7 * 3] = {4, 5, 4, 34, 35, 34, 64, 65, 64, 6, 7, 6, 36, 37, 36, 66, 67, 66, 3, 97, 3};
+
+unsigned short spacecraft_frame_2_tiles[7 * 3] = {4, 5, 4, 34, 35, 34, 64, 65, 64, 6, 7, 6, 36, 37, 36, 66, 67, 66, 3, 97, 3};
 unsigned char spacecraft_frame_2_sym[7 * 3] = {0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0};
 
 SPRITE spacecraft_frame_2 = {7, 3, 0, spacecraft_frame_2_tiles, spacecraft_frame_2_sym};
 
-//unsigned short spacecraft_frame_3_tiles[7 * 3] = {5, 6, 5, 35, 36, 35, 65, 66, 65, 97, 8, 97, 127, 128, 127, 157, 158, 157, 3, 3, 3};
-  unsigned short spacecraft_frame_3_tiles[7 * 3] = {4, 5, 4, 34, 35, 34, 64, 65, 64, 96, 7, 96, 126, 127, 126, 156, 157, 156, 3, 3, 3};
+
+unsigned short spacecraft_frame_3_tiles[7 * 3] = {4, 5, 4, 34, 35, 34, 64, 65, 64, 96, 7, 96, 126, 127, 126, 156, 157, 156, 3, 3, 3};
 unsigned char spacecraft_frame_3_sym[7 * 3] = {0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0};
 
 SPRITE spacecraft_frame_3 = {7, 3, 0, spacecraft_frame_3_tiles, spacecraft_frame_3_sym};
 
-//unsigned short spacecraft_frame_4_tiles[7 * 3] = {5, 6, 5, 35, 36, 35, 65, 66, 65, 9, 96, 9, 39, 10, 39, 69, 40, 69, 3, 98, 3};
-  unsigned short spacecraft_frame_4_tiles[7 * 3] = {5, 6, 5, 35, 36, 35, 65, 66, 65, 9, 96, 9, 39, 10, 39, 69, 40, 69, 3, 98, 3};
+
+unsigned short spacecraft_frame_4_tiles[7 * 3] = {4, 5, 4, 34, 35, 34, 64, 65, 64, 8, 95, 8, 38, 9, 38, 68, 39, 68, 3, 97, 3};
 unsigned char spacecraft_frame_4_sym[7 * 3] = {0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0};
 
 SPRITE spacecraft_frame_4 = {7, 3, 0, spacecraft_frame_4_tiles, spacecraft_frame_4_sym};
 
-//unsigned short spacecraft_frame_5_tiles[7 * 3] = {5, 6, 5, 35, 36, 35, 65, 66, 65, 99, 8, 99, 129, 70, 129, 3, 100, 3, 3, 3, 3};
-  unsigned short spacecraft_frame_5_tiles[7 * 3] = {4, 5, 4, 34, 35, 34, 64, 65, 64, 98, 7, 98, 128, 69, 128, 3, 99, 3, 3, 3, 3};
+unsigned short spacecraft_frame_5_tiles[7 * 3] = {4, 5, 4, 34, 35, 34, 64, 65, 64, 98, 7, 98, 128, 69, 128, 3, 99, 3, 3, 3, 3};
 unsigned char spacecraft_frame_5_sym[7 * 3] = {0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0};
 	
 SPRITE spacecraft_frame_5 = {7, 3, 0, spacecraft_frame_5_tiles, spacecraft_frame_5_sym};

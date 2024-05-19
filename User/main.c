@@ -95,7 +95,7 @@ int main(void){
 			}
 			//effacer_buffer();
 			effacer_buffer();
-			dessiner_vaisseau(x,y);
+			dessiner_george(x,y,i);
 			charger_GRAM(); // 33.6 ms latency to write all that
 			Update_Joystick();
 			Flag_capteur = FALSE;	
