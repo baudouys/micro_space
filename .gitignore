@@ -77,10 +77,9 @@
 *.l2p
 *.iex
 
-# caca
+# Fichiers George à ne pas ajouter
 .vscode/
 Project/JLinkLog.txt
-input/
-input_file.txt
-output_file.txt
-translation.py
+*.ase
+*.asperite
+Project/Project.uvprojx

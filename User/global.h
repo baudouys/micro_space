@@ -3,6 +3,7 @@
 #include "lpc_types.h"
 #include "historique.h"
 
+
 // mettez ici toutes les "extern" correspondant aux d�clarations contenues dans globadec.h
 
 extern char chaine[30]; // Pour l'affichage sur le LCD
@@ -17,10 +18,11 @@ extern Bool Capteur_moisissure_a;
 extern Bool Capteur_moisissure_n;
 extern Bool crash;
 extern unsigned char position_joueur;
-extern unsigned char position_joueur_prec;
-extern int mana;
 extern unsigned char incrementeur_capteur_mana;
 extern unsigned char vitesse_defilement;
 extern char MessageRecu;
 extern char MessageEnvoye[10];
 extern el_histo historique[10];
+extern unsigned char mana;
+extern char Frame_buffer[(240 / 4) * 320];
+

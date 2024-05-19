@@ -70,9 +70,9 @@ __INLINE void write_cmd (unsigned char c)
     LCD_RS(0)
     LCD_RD(1);
     lcd_send(c);
-    //wait_delay(1); 
+    wait_delay(1); 
     LCD_WR(0);
-    //wait_delay(1);
+    wait_delay(1);
     LCD_WR(1);
     LCD_CS(1);
 }
@@ -91,7 +91,7 @@ __INLINE unsigned short read_data(void)
     LCD_RS(1);
     LCD_WR(1);
     LCD_RD(0);
-    //wait_delay(1);
+    wait_delay(1);
     val = lcd_read();
     LCD_RD(1);
     LCD_CS(1);
@@ -431,13 +431,15 @@ void lcd_Initializtion(void)
         write_reg(0x0001,0x0000);                    // Driver Output Contral.
 #endif
         write_reg(0x02,0x0700);	//LCD Driver Waveform Contral.
-//		write_reg(0x03,0x1030);	//Entry Mode Set.
+				//write_reg(0x03,0x1030);	//Entry Mode Set.
         write_reg(0x03,0x1018);	//Entry Mode Set.
 
         write_reg(0x04,0x0000);	//Scalling Contral.
         write_reg(0x08,0x0202);	//Display Contral 2.(0x0207)
         write_reg(0x09,0x0000);	//Display Contral 3.(0x0000)
-        write_reg(0x0a,0x0000);	//Frame Cycle Contal.(0x0000)
+        write_reg(0x0a,0x0000);	//Frame Cycle Contal.(0x0000) 1 Clock cycle
+				//write_reg(0x0a,0x9308);	//Frame Cycle Contal.(0x0000) 2 Clock cycle
+				//write_reg(0x0a,0xD308);	//Frame Cycle Contal.(0x0000) 3 Clock cycle
         write_reg(0x0c,(1<<0));	//Extern Display Interface Contral 1.(0x0000)
         write_reg(0x0d,0x0000);	//Frame Maker Position.
         write_reg(0x0f,0x0000);	//Extern Display Interface Contral 2.
@@ -615,8 +617,15 @@ void lcd_Initializtion(void)
         // Entry mode setting (R11h)
         // R11H Entry mode
         // vsmode DFM1 DFM0 TRANS OEDef WMode DMode1 DMode0 TY1 TY0 ID1 ID0 AM LG2 LG2 LG0
-        //   0     1    1     0     0     0     0      0     0   1   1   1  *   0   0   0
+        //   0     1    1     0     0     0     0      1     0   1   1   1  *   0   0   0
+			
         write_reg(0x0011,0x6070);
+				
+				
+				// vsmode DFM1 DFM0 TRANS OEDef WMode DMode1 DMode0 TY1 TY0 ID1 ID0 AM LG2 LG2 LG0
+        //   1     1    1     0     0     0     1      0     0   1   1   1  *   0   0   0
+				//write_reg(0x0011,0xE270);
+				
         // LCD driver AC setting (R02h)
         write_reg(0x0002,0x0600);
         // power control 1
@@ -625,6 +634,7 @@ void lcd_Initializtion(void)
         // DCT[3:0] fosc/4 BT[2:0]  DC{3:0] fosc/4
         write_reg(0x0003,0x0804);//0xA8A4
         write_reg(0x000C,0x0000);//
+				
         write_reg(0x000D,0x080C);//
         // power control 4
         // 0 0 VCOMG VDV4 VDV3 VDV2 VDV1 VDV0 0 0 0 0 0 0 0 0
@@ -637,7 +647,7 @@ void lcd_Initializtion(void)
         write_reg(0x0006,0x0000);
         write_reg(0x0016,0xEF1C);
         write_reg(0x0017,0x0003);
-        write_reg(0x0007,0x0233);//0x0233
+        write_reg(0x0007,0x0233);//0x0233 
         write_reg(0x000B,0x0000|(3<<6));
         write_reg(0x000F,0x0000);//ɨ�迪ʼ��ַ
         write_reg(0x0041,0x0000);

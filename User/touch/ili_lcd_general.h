@@ -80,4 +80,5 @@ extern void lcd_clear(unsigned short Color);
 extern void rw_data_prepare(void);
 extern void write_data(unsigned short data );
 
+
 #endif // ILI_LCD_GENERAL_H_INCLUDED

@@ -1,5 +1,4 @@
 #include "communicationbluetooth.h"
-#include "affichageattaques.h"
 #include "lpc17xx_pinsel.h"
 
 void InitialisationBluetooth(){
