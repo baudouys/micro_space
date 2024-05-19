@@ -31,7 +31,7 @@ void initialisation_timer(){
 	
 	maconfigmatch.MatchChannel = 1;
 	maconfigmatch.ResetOnMatch = DISABLE;
-	maconfigmatch.MatchValue = 30;
+	maconfigmatch.MatchValue = 10;
 	TIM_ConfigMatch(LPC_TIM2, &maconfigmatch);
 
   NVIC_EnableIRQ(TIMER2_IRQn);
@@ -53,7 +53,7 @@ void TIMER2_IRQHandler(){
 	if(TIM_GetIntStatus(LPC_TIM2,TIM_MR1_INT) == SET){
 	  Flag_capteur = TRUE;
 		incrementeur_capteur_mana ++;
-		MATCH21 = 30*incrementeur_capteur_mana;
+		MATCH21 = 10*incrementeur_capteur_mana;
 		TIM_ClearIntPending(LPC_TIM2, TIM_MR1_INT);
 	}
 	if(TIM_GetIntStatus(LPC_TIM2,TIM_MR0_INT) == SET){
@@ -62,7 +62,7 @@ void TIMER2_IRQHandler(){
 		}
 		Flag_mana = TRUE;
 		incrementeur_capteur_mana = 1;
-		MATCH21 = 30*incrementeur_capteur_mana;
+		MATCH21 = 10*incrementeur_capteur_mana;
 		TIM_ClearIntPending(LPC_TIM2, TIM_MR0_INT);
 	}
 }
