@@ -5,61 +5,67 @@
 #include "global.h"
 #include "images.h"
 
-SORT Historique[Longueur_Historique]; // Historique des sorts lancées actuellement à l'écran;
-SORT SORT_NULL = {0, 0, 0};			  // Sort nul
 
 unsigned short COLORS[4] = {COLOR_1, COLOR_2, COLOR_3, COLOR_4}; // Couleurs de l'écran LCD
 char final[16];
 
-
-		
-void init_Historique(SORT *Historique)
-{
-	int i;
-	for (i = 0; i < Longueur_Historique; i++)
-	{
-		Historique[i] = SORT_NULL;
-	}
-}
-
-char SORT_eq(SORT a, SORT b)
-{
-	return (a.id == b.id && a.hauteur == b.hauteur && a.position == b.position);
-}
-
-void ajout_Historique(char id, char position)
-{
-	int i;
-	for (i = 0; i < Longueur_Historique; i++)
-	{
-		if (SORT_eq(Historique[i], SORT_NULL))
-		{
-			Historique[i].id = id;
-			Historique[i].hauteur = 0;
-			Historique[i].position = position;
-		}
-	}
-}
-
+/**
+ * Cette fonction prend en entrée 4 char dont seul les 2 premiers bits
+ * sont remplis et rend un char contenant les 8 bits des entrées décalées
+ *
+ * @param val1
+ * @param val2
+ * @param val3
+ * @param val4
+ * @return (val1 << 6) | (val2 << 4) | (val3 << 2) | val4;  
+ * 		   Décalage de bits qui donne val1.val2.val3.val4 
+ */
 unsigned char packValues(unsigned char val1, unsigned char val2, unsigned char val3, unsigned char val4)
 {
 	return (val1 << 6) | (val2 << 4) | (val3 << 2) | val4;
 }
 
+/**
+ * Décompresse une valeur empaquetée en fonction de la position spécifiée.
+ *
+ * @param packedValue La valeur empaquetée à décompresser.
+ * @param val Pointeur vers une variable où la valeur décompressée sera stockée.
+ * @param pos La position dans la valeur empaquetée à décompresser. Doit être entre 1 et 4.
+ *            1 signifie les deux bits les plus significatifs, 4 signifie les deux bits les moins significatifs.
+ */
 void unpackValues(unsigned char packedValue, unsigned char *val, char pos) {
     *val = (packedValue >> (8 - pos * 2)) & 0x03;
 }
 
+/**
+ * Inverse l'ordre des bits dans un caractère.
+ *
+ * @param entree Le caractère dont les bits doivent être inversés.
+ * @return Le caractère d'entrée avec l'ordre des bits inversé.
+ */
 char inverser_bits(char entree)
 {
 	return ((entree & (3 << 4)) >> 2) | ((entree & (3 << 2)) << 2) | (entree >> 6) | (entree << 6);
 }
 
+/**
+ * Vérifie si un point est dans les limites de l'écran.
+ *
+ * @param x La coordonnée x du point.
+ * @param y La coordonnée y du point.
+ * @return 1 si le point est dans les limites de l'écran, 0 sinon.
+ */
 char est_dans_ecran(int x, int y)
 {
 	return ((x >= 0 && x < 240) && (y >= 0 && y < 320));
 }
 
+/**
+ * Efface le buffer d'affichage en le remplissant avec la couleur d'arrière-plan.
+ *
+ * Utilise la fonction packValues pour empaqueter la couleur d'arrière-plan en un seul caractère.
+ * Parcourt ensuite le buffer d'affichage et remplace chaque pixel par la couleur d'arrière-plan.
+ */
 void effacer_buffer()
 {
 	int i;
@@ -70,6 +76,18 @@ void effacer_buffer()
 	}
 }
 
+/**
+ * Récupère une tuile spécifique à partir d'une carte de tuiles et la stocke dans le tableau final.
+ *
+ * @param N L'index de la tuile à récupérer.
+ * @param S La symetrie de la tuile pour le récuperer dans le bon sens.
+ *
+ * La fonction parcourt la carte de tuiles et récupère la tuile spécifiée.
+ * En fonction du symbole S, la tuile est récupérée de différentes manières :
+ * - Si S est 1, les bits de la tuile sont inversés.
+ * - Si S est 2, l'ordre des lignes de la tuile est inversé.
+ * - Sinon, la tuile est récupérée telle quelle.
+ */
 void recuperer_tile(int N, SYM S)
 {
 	int M = (N / 30) * 480 + 2 * (N % 30);
@@ -97,6 +115,19 @@ void recuperer_tile(int N, SYM S)
 	}
 }
 
+/**
+ * Dessine un sprite à une position spécifiée sur l'écran.
+ *
+ * @param S Le sprite à dessiner.
+ * @param X La coordonnée x où le sprite doit être dessiné.
+ * @param Y La coordonnée y où le sprite doit être dessiné.
+ * @param wrap Si TRUE, le sprite sera enveloppé autour de l'écran si il dépasse les limites.
+ *
+ * La fonction parcourt chaque tuile du sprite, récupère la tuile correspondante de la carte de tuiles,
+ * puis dessine chaque pixel de la tuile à la position appropriée sur l'écran.
+ * Si le paramètre wrap est TRUE, les coordonnées x et y sont modulées par la largeur et la hauteur de l'écran,
+ * ce qui permet au sprite de se "envelopper" autour de l'écran si il dépasse les limites.
+ */
 void dessiner_sprite_george(SPRITE S, int X, int Y, Bool wrap)
 {
 	int h, w, wrappedX, wrappedY, W, H;
@@ -135,8 +166,6 @@ void dessiner_sprite_george(SPRITE S, int X, int Y, Bool wrap)
 
 						frameIndex = (wrappedY * screenWidth + wrappedX) / 4;
 						remainder = W % 4;
-						// pos = (sym == 2) ? (remainder == 0 ? 4 : (remainder == 1 ? 3 : (remainder == 2 ? 2 : 1)))
-						// 				 : (remainder == 0 ? 1 : (remainder == 1 ? 2 : (remainder == 2 ? 3 : 4)));
 						pos = (remainder == 0 ? 1 : (remainder == 1 ? 2 : (remainder == 2 ? 3 : 4)));
 
 						unpackValues(final[pixelIndex], &color, pos);
@@ -149,9 +178,7 @@ void dessiner_sprite_george(SPRITE S, int X, int Y, Bool wrap)
 				}
 			}
 		}
-	}
-
-	
+	}	
 }
 
 
@@ -208,24 +235,23 @@ void dessiner_tile_in_memory(int X, int Y)
 			break;
 	}
 }
+
+
 void dessiner_tile(int X, int Y, int N, SYM S)
 {
 	recuperer_tile(N, S);
 	dessiner_tile_in_memory(X, Y);
 }
 
-
-
-
-// void dessiner_background(){
-//	int h,w;
-//	for (h = 0; h < 320/8;h++){
-//		for (w = 0; w < 240/8;w++){
-//			dessiner_tile(w*8,h*8,background[w+h*240/8],background_sym[w+h*240/8]);
-//		}
-//	}
-// }
-
+/**
+ * Charge le buffer d'affichage dans la mémoire d'accès aléatoire graphique (GRAM).
+ *
+ * Parcourt chaque pixel du buffer d'affichage, décompresse les valeurs de couleur,
+ * puis écrit ces valeurs dans la GRAM.
+ *
+ * Utilise la fonction unpackValues pour décompresser les valeurs de couleur,
+ * et la fonction write_data pour écrire les valeurs dans la GRAM.
+ */
 void charger_GRAM()
 {
 	int h, w;
@@ -250,6 +276,13 @@ void charger_GRAM()
 	}
 }
 
+/**
+ * Affiche la carte de tuiles sur l'écran.
+ *
+ * Parcourt chaque tuile de la carte de tuiles, puis dessine cette tuile à la position appropriée sur l'écran.
+ *
+ * Utilise la fonction dessiner_tile pour dessiner chaque tuile.
+ */
 void afficher_tilemap()
 {
 	int h, w;
