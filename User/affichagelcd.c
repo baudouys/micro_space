@@ -1,10 +1,7 @@
-#include "touch/ili_lcd_general.h"
-#include "touch/lcd_api.h"
-#include "touch/touch_panel.h"
 #include "affichagelcd.h"
+#include "touch\ili_lcd_general.h"			// write_data
 #include "global.h"
 #include "images.h"
-#include "touch/sort.h"
 
 
 unsigned short COLORS[4] = {COLOR_1, COLOR_2, COLOR_3, COLOR_4}; // Couleurs de l'écran LCD
@@ -181,10 +178,6 @@ void dessiner_sprite_george(SPRITE S, int X, int Y, Bool wrap)
 		}
 	}	
 }
-
-
-
-
 
 
 

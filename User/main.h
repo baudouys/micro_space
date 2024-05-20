@@ -6,6 +6,7 @@
 
 #include "lpc17xx_libcfg_default.h"						// check_failed
 #include "touch\ili_lcd_general.h"						// Driver affichage
+
 #include "affichagelcd.h"											// Affichage ecran
 #include "touch\timer_kivabien.h"							// Timer 2 et 3
 #include "communicationbluetooth.h"						// Module bluetooth
