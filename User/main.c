@@ -74,6 +74,9 @@ int main(void){
 			charger_GRAM(); // 33.6 ms latency to write all that
 			collision();
 			maj();
+			if (vitesse_augmenter){
+				maj();
+			}
 			Flag_affichage = FALSE;
 		}
 		if (Flag_mana){

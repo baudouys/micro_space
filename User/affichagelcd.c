@@ -4,6 +4,7 @@
 #include "affichagelcd.h"
 #include "global.h"
 #include "images.h"
+#include "touch/sort.h"
 
 
 unsigned short COLORS[4] = {COLOR_1, COLOR_2, COLOR_3, COLOR_4}; // Couleurs de l'écran LCD
@@ -299,19 +300,19 @@ void afficher_tilemap()
 void dessiner_george(unsigned char X ,int i){
 	int Y = 256; // hauteur du vaisseau
 	if (i <= 2) {
-		dessiner_sprite_george(spacecraft_frame_1,X,Y,FALSE);
+		dessiner_sprite_george(spacecraft_frame_1,X,Y,TRUE);
 	}
 	else if (i <= 5 && i > 2) {
-		dessiner_sprite_george(spacecraft_frame_2,X,Y+1,FALSE);
+		dessiner_sprite_george(spacecraft_frame_2,X,Y+1,TRUE);
 	}
 	else if (i <= 8 && i > 5) {
-		dessiner_sprite_george(spacecraft_frame_3,X,Y+1,FALSE);
+		dessiner_sprite_george(spacecraft_frame_3,X,Y+1,TRUE);
 	}
 	else if (i <= 11 && i > 8) {
-		dessiner_sprite_george(spacecraft_frame_4,X,Y-1,FALSE);
+		dessiner_sprite_george(spacecraft_frame_4,X,Y-1,TRUE);
 	}
 	else if (i <= 14 && i > 11) {
-		dessiner_sprite_george(spacecraft_frame_5,X,Y-1,FALSE);
+		dessiner_sprite_george(spacecraft_frame_5,X,Y-1,TRUE);
 	}
 }
 
@@ -323,7 +324,12 @@ void afficher_historique(void){
 	for (i = 0; i < 10; i++){
 		hauteur = historique[i].hauteur;
 		id_sort = historique[i].id_sort;
-		switch (id_sort){
+		if (historique[i].var_affichage == 1){
+			sprite = Sombronces;
+		} else {
+			sprite = Champ_meteorites;
+		}
+			switch (id_sort){
 			case 21 :
 				dessiner_sprite_george(sprite,COL4,hauteur,FALSE);
 				break;

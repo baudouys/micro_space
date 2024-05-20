@@ -134,7 +134,7 @@
             <RunIndependent>0</RunIndependent>
             <UpdateFlashBeforeDebugging>1</UpdateFlashBeforeDebugging>
             <Capability>1</Capability>
-            <DriverSelection>4100</DriverSelection>
+            <DriverSelection>4096</DriverSelection>
           </Flash1>
           <bUseTDR>1</bUseTDR>
           <Flash2>BIN\UL2CM3.DLL</Flash2>
@@ -314,10 +314,10 @@
           </ArmAdsMisc>
           <Cads>
             <interw>1</interw>
-            <Optim>1</Optim>
-            <oTime>0</oTime>
+            <Optim>4</Optim>
+            <oTime>1</oTime>
             <SplitLS>0</SplitLS>
-            <OneElfS>0</OneElfS>
+            <OneElfS>1</OneElfS>
             <Strict>0</Strict>
             <EnumInt>1</EnumInt>
             <PlainCh>0</PlainCh>
@@ -508,6 +508,36 @@
               <FileName>timer_kivabien.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\User\touch\timer_kivabien.c</FilePath>
+            </File>
+            <File>
+              <FileName>sort.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\User\touch\sort.c</FilePath>
+            </File>
+            <File>
+              <FileName>communicationbluetooth.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\User\communicationbluetooth.c</FilePath>
+            </File>
+            <File>
+              <FileName>GestionMana.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\User\GestionMana.c</FilePath>
+            </File>
+            <File>
+              <FileName>historique.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\User\historique.c</FilePath>
+            </File>
+            <File>
+              <FileName>note.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\User\note.c</FilePath>
+            </File>
+            <File>
+              <FileName>son.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\User\son.c</FilePath>
             </File>
           </Files>
         </Group>

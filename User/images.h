@@ -224,11 +224,11 @@ SPRITE Sombronces = {5,7,0,Sombronces_tiles,Sombronces_sym};
 
 unsigned short Champ_meteorites_tiles[5 * 7] = 
     {
-        13,14,15,3,16,17,18,
+        3,14,15,3,16,17,3,
         3,45,46,47,48,49,50,
         76,77,78,79,80,81,82,
         107,3,108,109,110,111,112,
-        137,138,139,140,141,142,142,
+        3,138,139,140,141,142,3,
     };
 
 unsigned char Champ_meteorites_sym[5 * 7] =
