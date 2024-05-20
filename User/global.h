@@ -1,8 +1,12 @@
+#ifndef GLOBAL_H
+#define GLOBAL_H
+
 #include "constantes.h" // fichier contenant toutes les constantes du projet, vide ici
 #include <stdint.h>
 #include "lpc_types.h"
 #include "historique.h"
 
+#define NOMBRE_SORT 20
 
 // Mise � disposition des variables de globadec.h
 
@@ -23,7 +27,9 @@ extern unsigned char incrementeur_capteur_mana;
 extern Bool vitesse_augmenter;
 extern char MessageRecu;
 extern char MessageEnvoye[10];
-extern el_histo historique[10];
+extern el_histo historique[NOMBRE_SORT];
 extern unsigned char mana;
 extern char Frame_buffer[(240 / 4) * 320];
+extern float vitesse_musique;
 
+#endif
