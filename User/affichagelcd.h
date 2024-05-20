@@ -1,6 +1,11 @@
 #ifndef AFFICHAGELCD_H
 #define AFFICHAGELCD_H
 
+#define COL1 8
+#define COL2 64
+#define COL3 120
+#define COL4 176
+
 typedef enum {
 	NO_SYM, V_SYM, H_SYM} SYM;
 
@@ -11,5 +16,5 @@ void dessiner_tile(int X, int Y, int N, SYM S);
 void dessiner_tile(int X, int Y, int N, SYM S);
 void afficher_tilemap(void);
 void dessiner_george(unsigned char pos ,int i);
-void dessiner_vaisseau(int X,int Y);
+void afficher_historique(void);
 #endif

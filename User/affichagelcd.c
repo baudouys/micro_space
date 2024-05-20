@@ -315,7 +315,29 @@ void dessiner_george(unsigned char X ,int i){
 	}
 }
 
-void dessiner_vaisseau(int X,int Y){
-	dessiner_sprite_george(Champ_meteorites,X,Y,TRUE);
-	dessiner_sprite_george(Sombronces,X+100,Y,TRUE);
+void afficher_historique(void){
+	int i;
+	unsigned char id_sort;
+	short hauteur;
+	SPRITE sprite = Champ_meteorites;
+	for (i = 0; i < 10; i++){
+		hauteur = historique[i].hauteur;
+		id_sort = historique[i].id_sort;
+		switch (id_sort){
+			case 21 :
+				dessiner_sprite_george(sprite,COL4,hauteur,FALSE);
+				break;
+			case 22 :
+				dessiner_sprite_george(sprite, COL3, hauteur, FALSE);
+				break;
+			case 23:
+				dessiner_sprite_george(sprite, COL2, hauteur, FALSE);
+				break;
+			case 24:
+				dessiner_sprite_george(sprite, COL1, hauteur, FALSE);
+				break;
+			default :
+				break;
+		}
+	}
 }
