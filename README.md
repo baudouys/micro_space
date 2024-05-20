@@ -66,16 +66,21 @@ Avant de push, réaliser la partie **Comment commit ?** en tenant compte de **Ob
 git push https://gitlab.enssat.fr/PIRCA/micro-space.git
 ```
 
-Il est conséillé de réalier un pull après avoir commit pour s'assurer d'avoir les mêmes fichier que sur Gitlab : 
+Il est conséillé de réalier un pull pour s'assurer d'avoir les mêmes fichier que sur Gitlab en local : 
 
 ```console 
-git pull https://gitlab.enssat.fr/PIRCA/micro-space.git [votre nom de branche]
+git pull https://gitlab.enssat.fr/PIRCA/micro-space.git
 ```
 
 ## Comment merge ? 
+Allez dans la branche dans laquelle vous voulez merge et tapez:
 
-**Appeler George !**
+```console 
+git merge [origin/nom_branche] 
+```
 
+Cela merge la copie du depôt distant qui est situé en local avec votre branche locale. Donc faites un git pull avant pour merge avec la bonne version.
+Sinon appelez Sami 1A.
 
 
 
@@ -83,7 +88,6 @@ git pull https://gitlab.enssat.fr/PIRCA/micro-space.git [votre nom de branche]
 ## Fabriqué avec
 
 * [Keil MicroVision](https://www.keil.com/download/) - Compilateur et Simulateur pour Microcontrôleur
-_Bientôt un tutoriel pour installer Keil chez soi_ 
 
 ## Auteurs
 
