@@ -73,11 +73,11 @@ int marioTheme[] = {
   NOTE_A4, NOTE_F5, NOTE_F5, NOTE_A4,
   NOTE_D5, NOTE_A5, NOTE_A5, NOTE_A5, NOTE_G5, NOTE_F5,
   
-  NOTE_E5, NOTE_C5, NOTE_A4, NOTE_G4,
+  /*NOTE_E5, NOTE_C5, NOTE_A4, NOTE_G4,
   NOTE_E5, NOTE_C5, NOTE_G4, REST, NOTE_GS4,
   NOTE_A4, NOTE_F5, NOTE_F5, NOTE_A4,
   NOTE_B4, NOTE_F5, NOTE_F5, NOTE_F5, NOTE_E5, NOTE_D5,
-  NOTE_C5, NOTE_E4, NOTE_E4, NOTE_C4,
+  NOTE_C5, NOTE_E4, NOTE_E4, NOTE_C4,*/
 };
 
 int marioDuree[] = {
@@ -87,8 +87,8 @@ int marioDuree[] = {
   4, 4, 8, 4, 8, 8, 8, 4, 8, 8, 8, 4, 8, 8, 4, 4, 8, 4, 4, 4, 4, 8, 4, 8, 8, 8, 4, 8, 8, 8, 4, 8, 8, 4, 8, 4, 8, 4, 4, 8, 4, 8, 2, 8, 
 	8, 8, 8, 8, 8, 8, 4, 8, 2, 8, 4, 8, 4, 4, 8, 4, 8, 2, 8, 4, 8, 8, 8, 8, 8, 4, 8, 2, 8, 4, 8, 4, 4, 8, 4, 8, 2, 8, 8, 8, 8, 8, 8, 8, 
 	4, 8, 2, 8, 4, 8, 4, 4, 8, 4, 8, 2, 8, 4, 8, 8, 8, 8, 8, 4, 8, 2, 8, 4, 8, 8, 8, 8, 8, 1, 8, 4, 8, 8, 8, 4, 8, 4, 8, 2, 8, 8, 8, 8,
-	8, 8, 4, 4, 4, 4, 4, 8, 4, 8, 4, 4, 8, 4, 8, 2, 8, 8, 8, 8, 8, 8, 8, 4, 8, 2, 8, 4, 8, 4, 4, 8, 4, 8, 2, 8, 4, 8, 8, 8, 8, 8, 4, 8,
-	2,
+	8, 8, 4, 4, 4, 4, 4, 8, 4, 8, 4, 4, 8, 4, 8, 2, 8, 8, 8, 8, 8, 8/*, 8, 4, 8, 2, 8, 4, 8, 4, 4, 8, 4, 8, 2, 8, 4, 8, 8, 8, 8, 8, 4, 8,
+	2,*/
 };
 
 
@@ -119,7 +119,7 @@ int SubwayTheme[] = {
   NOTE_C4, REST, NOTE_G4, REST, NOTE_AS4, NOTE_C5, NOTE_AS4, REST, NOTE_F4, NOTE_DS4, REST,
   NOTE_C4, REST, NOTE_G4, REST, NOTE_AS4, NOTE_C5, NOTE_AS4, REST, NOTE_F4, NOTE_DS4, REST,*/
 
-  NOTE_C5, REST, NOTE_E4, REST, NOTE_G4, NOTE_A4, NOTE_AS4,
+  /*NOTE_C5, REST,*/ NOTE_E4, REST, NOTE_G4, NOTE_A4, NOTE_AS4,
   NOTE_C5, REST, NOTE_C5, REST, NOTE_AS4, REST, NOTE_A4, REST,
   NOTE_AS4, REST, NOTE_AS4, NOTE_C5, REST, NOTE_AS4, NOTE_A4, REST,
   REST, REST,
@@ -138,7 +138,7 @@ int SubwayDuree[] = {
   4, 8, 4, 8, 4, 8, 8, 16, 8, 8, 16,
   4, 8, 4, 8, 4, 8, 8, 16, 8, 8, 16,*/
 
-  4, 8, 4, 8, 4, 4, 4,
+  /*4, 8,*/ 4, 8, 4, 4, 4,
   8, 16, 8, 16, 8, 16, 8, 16,
   8, 16, 8, 8, 16, 8, 8, 16,
   16, 16,

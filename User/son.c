@@ -28,9 +28,12 @@ TIM_MATCHCFG_Type timer1match ; 											// Déclaration de la variable timer1m
 
 // Variables pour pouvoir changer la musique
 Bool finPacman = FALSE ;
-Bool finMario = FALSE ;
-Bool finSubway = FALSE ;
-Bool fin = FALSE ;
+Bool finMario = TRUE ;
+Bool finSubway = TRUE ;
+Bool fin = TRUE ;
+
+int i = 0 ;
+float vitesse_musique = 1 ;
 
 
 /*===========================================================================================================================*/
@@ -125,50 +128,33 @@ void InitTimer1(){
 
 
 /*===========================================================================================================================*/
-/* FONCTION POUR LE CHOIX DE LA MUSIQUE */ 
-/*===========================================================================================================================*/
-
-Musique ChoixMusique(){
-	Musique choix = Pacman ;
-	if(finSubway){
-		choix = Pacman ;
-	}
-	if(finPacman){
-		choix = Mario ;
-	}
-	else if(finMario){
-		choix = Subway ;
-	}
-	else if(fin){
-		choix = Over ;
-	}
-	return choix ;
-}
-
-
-/*===========================================================================================================================*/
 /* ROUTINE D'INTERRUPTION DU TIMER1 */ 
 /*===========================================================================================================================*/
 
-void TIMER1_IRQHandler(){	
-	Musique musique = ChoixMusique() ;
-	switch(musique){
-		
-		case Pacman :
-			timer1match.MatchValue = 1.1*10000*PacmanDuree[NoteFaite] ; 
-			TIM_ConfigMatch(LPC_TIM1,&timer1match);
-			TIM_ResetCounter(LPC_TIM1);   	 											// On reset le timer	 
-			TIM_Cmd(LPC_TIM1, ENABLE);   	 												// On allume le timer 
+void TIMER1_IRQHandler(){
+	if(!finPacman){
+		timer1match.MatchValue = vitesse_musique*1.1*10000*PacmanDuree[NoteFaite] ; 
+		TIM_ConfigMatch(LPC_TIM1,&timer1match);
+		TIM_ResetCounter(LPC_TIM1);   	 											// On reset le timer	 
+		TIM_Cmd(LPC_TIM1, ENABLE);   	 												// On allume le timer 
 	
-			JouerUneNote(2*PacmanTheme[NoteFaite]);
+		JouerUneNote(2*PacmanTheme[NoteFaite]);
 			
-			NoteFaite = NoteFaite + 1 ; 
-			if(NoteFaite > 30){
+		NoteFaite = NoteFaite + 1 ; 
+		if(NoteFaite > 30){
+			NoteFaite = 0 ;					// on réinitialise le compteur
+			i++ ;
+			if(i%3 == 0){
 				finPacman = TRUE ;
-				NoteFaite = 0 ;																			// on réinitialise le compteur
+				finMario = TRUE ;
+				finSubway = FALSE ;
+				fin = TRUE ;
 			}
+		}
+	}
+
 	
-		case Mario :
+		/*else if(!finMario){
 			timer1match.MatchValue = 0.4*100000*marioDuree[NoteFaite] ; 
 			TIM_ConfigMatch(LPC_TIM1,&timer1match);
 			TIM_ResetCounter(LPC_TIM1);   	 											// On reset le timer	 
@@ -177,13 +163,18 @@ void TIMER1_IRQHandler(){
 			JouerUneNote(2*marioTheme[NoteFaite]);
 		
 			NoteFaite = NoteFaite + 1 ; 
-			if(NoteFaite > 309){
-				finMario = TRUE ; 
+			if(NoteFaite > 285){
+				finPacman = TRUE ;
+				finMario = TRUE ;
+				finSubway = FALSE ;
+				fin = TRUE ;
 				NoteFaite = 0 ;																			// on réinitialise le compteur
 			}
+		}*/
 			
-		case Subway :
-			timer1match.MatchValue = 10000*SubwayDuree[NoteFaite] ;
+
+		if(!finSubway){
+			timer1match.MatchValue = vitesse_musique*10000*SubwayDuree[NoteFaite] ;
 			TIM_ConfigMatch(LPC_TIM1,&timer1match);
 			TIM_ResetCounter(LPC_TIM1);   	 											// On reset le timer	 
 			TIM_Cmd(LPC_TIM1, ENABLE);   	 												// On allume le timer 
@@ -191,12 +182,19 @@ void TIMER1_IRQHandler(){
 			JouerUneNote(2*SubwayTheme[NoteFaite]);
 	
 			NoteFaite = NoteFaite + 1 ; 
-			if(NoteFaite > 62){
-				finSubway = TRUE ;
+			if(NoteFaite > 60){
 				NoteFaite = 0 ;																			// on réinitialise le compteur
+				i++ ;
+				if(i%3 == 0){
+					finPacman = FALSE ;
+					finMario = TRUE ;
+					finSubway = TRUE ;
+					fin = TRUE ;
+				}
 			}
+		}
 
-		case Over :
+		/*else if(!fin){
 			timer1match.MatchValue = 0.4*100000*OverDuree[NoteFaite] ; 
 			TIM_ConfigMatch(LPC_TIM1,&timer1match);
 			TIM_ResetCounter(LPC_TIM1);   	 											// On reset le timer	 
@@ -208,18 +206,8 @@ void TIMER1_IRQHandler(){
 			if(NoteFaite > 11){
 				NoteFaite = 0 ;																			// on réinitialise le compteur
 			}
-		}
+		}*/
+
 	TIM_ClearIntPending(LPC_TIM1,TIM_MR1_INT) ; 							// Acquittement 
 }
 
-
-
-
-
-
-
-
-// TO DO 
-// faire tourner la musique en boucle
-// changer la musique en fonction des actions : faire un bruit quand le joueur se déplace et mettre un son special pour les défaites
-// si appuie alors on rajoute un son sur la musique du fond
