@@ -1,4 +1,5 @@
 #include "historique.h"
+#include "touch\sort.h"
 #include "global.h" // fichier contenant toutes les d?clarations de variables globales
 
 void init_histo(){
@@ -29,21 +30,6 @@ void maj(){
 	}
 }
 
-//void collision(){
-//  char i;
-//	for(i = 0; i < 10; i++){
-//		char id;
-//		id = historique[i].id_sort;
-//		if((position_joueur == 0 && (id == 24 || id == 44 || id == 45 || id == 46 || id == 72 || id == 73 || id == 74))
-//	     || (position_joueur == 1 && (id == 23 || id == 42 || id == 43 || id == 46 || id == 71 || id == 73 || id == 74))
-//	     || (position_joueur == 2 && (id == 22 || id == 41 || id == 43 || id == 45 || id == 71 || id == 72 || id == 74))
-//	     || (position_joueur == 3 && (id == 21 || id == 41 || id == 42 || id == 44 || id == 71 || id == 72 || id == 73))){
-//      int haut = historique[i].hauteur;
-//      if(haut > 216 && haut < 312){crash = TRUE;}
-//    }
-//	}
-//}
-
 void collision(){
   char i;
 	for(i = 0; i < NOMBRE_SORT; i++){
@@ -58,4 +44,29 @@ void collision(){
          ((position_joueur > 209) && (id == 21 || id == 41 || id == 42 || id == 44 || id == 71 || id == 72 || id == 73))){crash = TRUE;}
 		}
   }
+}
+
+void ajout_nouveau_sort(){
+	if(sort != 0){
+	  el_histo metaSort;
+		version_sort();
+	  if(sort < 100){
+		  metaSort.id_sort = sort;
+	    metaSort.hauteur = -24;
+		  metaSort.var_affichage = TC2 % 2;
+		  ajouter_histo(metaSort);
+	  }
+		if(sort == 162){
+		  metaSort.id_sort = 71;
+			metaSort.hauteur = -24;
+		  metaSort.var_affichage = TC2 % 2;
+			metaSort.id_sort = 74;
+			metaSort.hauteur = -104;
+	    metaSort.var_affichage = TC2 % 2;
+			metaSort.id_sort = 71;
+			metaSort.hauteur = -184;
+			metaSort.var_affichage = TC2 % 2;
+		  }
+		sort = 0;
+	}
 }
