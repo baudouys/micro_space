@@ -17,33 +17,48 @@
 #include "touch\timer_kivabien.h"
 #include "touch\capteurs.h"
 #include "LPC17xx.h"
-#include <stdio.h>
 #include "globaldec.h"
 #include "communicationbluetooth.h"
 #include "GestionMana.h"
 #include "touch\sort.h"
+#include "touch\CAD.h"
+
 
 //===========================================================//
 // Function: Main
 //===========================================================//
 int main(void){
+	PINSEL_CFG_Type config;
+	config.Portnum = 0;
+	config.Pinnum = 1;
+	config.Funcnum = 0;
+	config.Pinmode = PINSEL_PINMODE_PULLUP;
+	config.OpenDrain = PINSEL_PINMODE_NORMAL;
+	PINSEL_ConfigPin(&config);
+	GPIO_SetDir(0,(1<<1),1);
+	
 	position_joueur = 2;
 	mana = 5;
-	//lcd_Initializtion();
-	initialisation_timer();
+	lcd_Initializtion();
 	initialisation_capteurs();
+	init_ADC();
+	initialisation_timer();
 	InitialisationBluetooth(); // Initialisation du bluetooth
   AffichageMana();
 	
-  while(1){
-    if(Flag_capteur){
+	//Boucle d'execution continue du code
+	while(1){
+		if(Flag_capteur){
+			lecture_ADC();
 			Flag_capteur = FALSE;
-		  acquisition_capteurs();
+		  acquisition_capteur();
 		  deplacement_joueur();
 			Capteur_contact_a = Capteur_contact_n; // Comme on va faire une nouvelle acquisition pour le capteur on stocke son etats actuel afin de comparer par la suite
-	    Capteur_moisissure_a = Capteur_moisissure_n; // idem
+	    capteur_moisissure_a = capteur_moisissure_n; // idem
 		}
-	  if(Flag_affichage){
+		if(capteur_moisissure_n){GPIO_ClearValue(0,(1<<1));}
+		else{GPIO_SetValue(0,(1<<1));}
+		if(Flag_affichage){
 		  Flag_affichage = FALSE;
       // Voir avec George ...
 	  }
@@ -57,6 +72,7 @@ int main(void){
 		}
   }
 }
+
 
 //---------------------------------------------------------------------------------------------	
 #ifdef  DEBUG

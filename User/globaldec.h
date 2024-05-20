@@ -14,8 +14,8 @@ Bool Flag_mana;
 Bool Flag_message;
 Bool Capteur_contact_a; // Permet de garder en m�moire si pr�c�demment le capteur de contact est appuy�
 Bool Capteur_contact_n; // Permet de garder en m�moire si actuellement le capteur de contact est appuy�
-Bool Capteur_moisissure_a; // Permet de garder en m�moire si pr�c�demment le capteur de moisisure est appuy�
-Bool Capteur_moisissure_n; // Permet de garder en m�moire si actuellement le capteur de moisisure est appuy�
+Bool capteur_moisissure_a; // Permet de garder en m�moire si pr�c�demment le capteur de moisisure est appuy�
+Bool capteur_moisissure_n; // Permet de garder en m�moire si actuellement le capteur de moisisure est appuy�
 unsigned char position_joueur; // 0 pour l'extreme gauche et 3 pour l'extreme droite
 unsigned char incrementeur_capteur_mana; // Variable qui va permettre de faire plusieurs acquisitions des capteurs durant le meme tour d'incr�mentation du mana
 int messagebluetooth;	// Variable pour detecter si un message est re�u
