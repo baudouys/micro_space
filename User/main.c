@@ -38,7 +38,7 @@ int main(void){
 	PINSEL_ConfigPin(&config);
 	GPIO_SetDir(0,(1<<1),1);
 
-	position_joueur = 2;
+	position_joueur = 120;
 	crash = FALSE;
 	mana = 5;
 	lcd_Initializtion(); // init pinsel ecran et init LCD
@@ -62,8 +62,6 @@ int main(void){
 			lecture_ADC();
 		  acquisition_capteur();
 		  deplacement_joueur();
-			Capteur_contact_a = Capteur_contact_n; // Comme on va faire une nouvelle acquisition pour le capteur on stocke son etats actuel afin de comparer par la suite
-	    capteur_moisissure_a = capteur_moisissure_n; // idem
 		}
 		if(capteur_moisissure_n){GPIO_SetValue(0,(1<<1));}
 		else{GPIO_ClearValue(0,(1<<1));}

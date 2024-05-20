@@ -296,37 +296,22 @@ void afficher_tilemap()
 	}
 }
 	
-void dessiner_george(unsigned char pos ,int i){
-	int X,Y;	
-	Y = 256;
-	switch (pos){
-		case 0 : 
-			X = 24;
-			break;
-		case 1 : 
-			X = 80;
-			break;
-		case 2 :
-			X = 136;
-			break;
-		case 3 : 
-			X = 192;
-			break;
-	}
+void dessiner_george(unsigned char X ,int i){
+	int Y = 256; // hauteur du vaisseau
 	if (i <= 2) {
-		dessiner_sprite_george(spacecraft_frame_1,X,Y,TRUE);
+		dessiner_sprite_george(spacecraft_frame_1,X,Y,FALSE);
 	}
 	else if (i <= 5 && i > 2) {
-		dessiner_sprite_george(spacecraft_frame_2,X,Y+1,TRUE);
+		dessiner_sprite_george(spacecraft_frame_2,X,Y+1,FALSE);
 	}
 	else if (i <= 8 && i > 5) {
-		dessiner_sprite_george(spacecraft_frame_3,X,Y+1,TRUE);
+		dessiner_sprite_george(spacecraft_frame_3,X,Y+1,FALSE);
 	}
 	else if (i <= 11 && i > 8) {
-		dessiner_sprite_george(spacecraft_frame_4,X,Y-1,TRUE);
+		dessiner_sprite_george(spacecraft_frame_4,X,Y-1,FALSE);
 	}
 	else if (i <= 14 && i > 11) {
-		dessiner_sprite_george(spacecraft_frame_5,X,Y-1,TRUE);
+		dessiner_sprite_george(spacecraft_frame_5,X,Y-1,FALSE);
 	}
 }
 

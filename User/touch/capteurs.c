@@ -26,10 +26,10 @@ void acquisition_capteur(){
 }
 
 void deplacement_joueur(){
-  if(Capteur_contact_n && (Capteur_contact_n != Capteur_contact_a)){
-	  if(position_joueur != 0){position_joueur = position_joueur - 1;}
+  if(Capteur_contact_n){
+	  if(position_joueur > 8){position_joueur = position_joueur - 8;}
 	}
-	if(capteur_moisissure_n && (capteur_moisissure_n != capteur_moisissure_a)){
-	  if(position_joueur != 3){position_joueur = position_joueur + 1;}
+	if(capteur_moisissure_n){
+	  if(position_joueur < 208){position_joueur = position_joueur + 8;}
 	}
 }

@@ -29,6 +29,6 @@ void init_ADC(){
 void lecture_ADC(){
 	uint32_t data;
 	data = (ADC_GLOBAL_DATA_REGISTER >> 4) & 0xFFF;
-	if(data < 200){capteur_moisissure_n = FALSE;} // On fait un seuil pour déclencher le bool du capteur
+	if(data < 400){capteur_moisissure_n = FALSE;} // On fait un seuil pour déclencher le bool du capteur
 	else{capteur_moisissure_n = TRUE;}
 }

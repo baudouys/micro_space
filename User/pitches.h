@@ -1,9 +1,5 @@
-// -------------------------------------------------
-// Copyright (c) 2021 HiBit <https://www.hibit.dev>
-// -------------------------------------------------
-
-#ifndef pitches_h
-#define pitches_h
+#ifndef PITCHES_H
+#define PITCHES_H
 
 #define NOTE_B0  31
 #define NOTE_C1  33
