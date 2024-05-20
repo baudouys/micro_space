@@ -14,10 +14,23 @@ Bool FlagTimer = FALSE ;															// état du timer
 int NoteFaite = 0 ;
 extern int PacmanDuree[] ;
 extern int PacmanTheme[] ;
+extern int marioDuree[] ;
+extern int marioTheme[] ;
+extern int SubwayDuree[] ;
+extern int SubwayTheme[] ;
+extern int OverDuree[] ;
+extern int OverTheme[] ;
 
+typedef enum {Pacman, Mario, Subway, Over} Musique ;
 
 TIM_MATCHCFG_Type speakermatch ; 											// Déclaration de la variable speakermatch
 TIM_MATCHCFG_Type timer1match ; 											// Déclaration de la variable timer1match
+
+// Variables pour pouvoir changer la musique
+Bool finPacman = FALSE ;
+Bool finMario = FALSE ;
+Bool finSubway = FALSE ;
+Bool fin = FALSE ;
 
 
 /*===========================================================================================================================*/
@@ -72,10 +85,9 @@ void TIMER0_IRQHandler(){																// Nom de fonction à respecter sinon pa
 /* PROCEDURE POUR JOUER UNE NOTE EN UTILISANT LE MATCH DU TIMER0 */
 /*===========================================================================================================================*/
 
-void JouerUneNote(float f, int t){
+void JouerUneNote(float f){
 
-		//speakermatch.MatchValue = 1000000/f;   											 // On joue la note
-   	speakermatch.MatchValue = (int)((1/f)*1000000);						// mettre le timer dans la bonne unité 
+   	speakermatch.MatchValue = (int)((1/f)*1000000);				// jouer la note en mettant le timer dans la bonne unité 
 	
 		TIM_ConfigMatch(LPC_TIM0,&speakermatch);
    	TIM_ResetCounter(LPC_TIM0);   	 											// On reset le timer	 
@@ -88,22 +100,22 @@ void JouerUneNote(float f, int t){
 /*===========================================================================================================================*/
 
 void InitTimer1(){
-	TIM_TIMERCFG_Type timer1 ; 													// Déclaration de la variable myconfig
+	TIM_TIMERCFG_Type timer1 ; 														// Déclaration de la variable timer1
 	
 	timer1.PrescaleOption = TIM_PRESCALE_USVAL ;					// configuration du registre PR -> valeur en microseconde
 	timer1.PrescaleValue = 1	; 													// Précision à la microseconde
 	
-	TIM_Init(LPC_TIM1, TIM_TIMER_MODE, &timer1) ;				// configuration du Timer
+	TIM_Init(LPC_TIM1, TIM_TIMER_MODE, &timer1) ;					// configuration du Timer
 	
 	/* CONFIGURATION DE LA VARIABLE timermatch */
 	timer1match.MatchChannel = 1 ;
-	timer1match.ResetOnMatch = ENABLE ;									// Reset sur le match autorisé
-	timer1match.StopOnMatch = DISABLE ;									// Stop sur le match non autorisé
+	timer1match.ResetOnMatch = ENABLE ;										// Reset sur le match autorisé
+	timer1match.StopOnMatch = DISABLE ;										// Stop sur le match non autorisé
 	timer1match.IntOnMatch = ENABLE ;
-	timer1match.MatchValue = PacmanDuree[0] ;						// valeur du match
+	timer1match.MatchValue = PacmanDuree[0] ;							// valeur du match
 	timer1match.ExtMatchOutputType = 0 ;
 	
-	TIM_ConfigMatch(LPC_TIM1, &timer1match) ;						// Configuration du match
+	TIM_ConfigMatch(LPC_TIM1, &timer1match) ;							// Configuration du match
 	TIM_ResetCounter(LPC_TIM1);   	 											// On reset le timer	 
 	
 	NVIC_EnableIRQ(TIMER1_IRQn) ; 												// Autorisation des interruptions pour le timer0
@@ -113,23 +125,91 @@ void InitTimer1(){
 
 
 /*===========================================================================================================================*/
+/* FONCTION POUR LE CHOIX DE LA MUSIQUE */ 
+/*===========================================================================================================================*/
+
+Musique ChoixMusique(){
+	Musique choix = Pacman ;
+	if(finSubway){
+		choix = Pacman ;
+	}
+	if(finPacman){
+		choix = Mario ;
+	}
+	else if(finMario){
+		choix = Subway ;
+	}
+	else if(fin){
+		choix = Over ;
+	}
+	return choix ;
+}
+
+
+/*===========================================================================================================================*/
 /* ROUTINE D'INTERRUPTION DU TIMER1 */ 
 /*===========================================================================================================================*/
 
 void TIMER1_IRQHandler(){	
+	Musique musique = ChoixMusique() ;
+	switch(musique){
+		
+		case Pacman :
+			timer1match.MatchValue = 1.1*10000*PacmanDuree[NoteFaite] ; 
+			TIM_ConfigMatch(LPC_TIM1,&timer1match);
+			TIM_ResetCounter(LPC_TIM1);   	 											// On reset le timer	 
+			TIM_Cmd(LPC_TIM1, ENABLE);   	 												// On allume le timer 
 	
-	timer1match.MatchValue = 1.1*10000*PacmanDuree[NoteFaite] ; //100000 ; //marioDuree[NoteFaite] ;
-	TIM_ConfigMatch(LPC_TIM1,&timer1match);
-  TIM_ResetCounter(LPC_TIM1);   	 											// On reset le timer	 
-	TIM_Cmd(LPC_TIM1, ENABLE);   	 												// On allume le timer 
+			JouerUneNote(2*PacmanTheme[NoteFaite]);
+			
+			NoteFaite = NoteFaite + 1 ; 
+			if(NoteFaite > 30){
+				finPacman = TRUE ;
+				NoteFaite = 0 ;																			// on réinitialise le compteur
+			}
 	
-	JouerUneNote(2*PacmanTheme[NoteFaite],0);
-	NoteFaite = NoteFaite + 1 ; 
-	if(NoteFaite > 30){
-		NoteFaite = 0 ;														// on réinitialise le compteur
-	}
+		case Mario :
+			timer1match.MatchValue = 0.4*100000*marioDuree[NoteFaite] ; 
+			TIM_ConfigMatch(LPC_TIM1,&timer1match);
+			TIM_ResetCounter(LPC_TIM1);   	 											// On reset le timer	 
+			TIM_Cmd(LPC_TIM1, ENABLE);   	 												// On allume le timer 
 	
-	TIM_ClearIntPending(LPC_TIM1,TIM_MR1_INT) ; 						// Acquittement 
+			JouerUneNote(2*marioTheme[NoteFaite]);
+		
+			NoteFaite = NoteFaite + 1 ; 
+			if(NoteFaite > 309){
+				finMario = TRUE ; 
+				NoteFaite = 0 ;																			// on réinitialise le compteur
+			}
+			
+		case Subway :
+			timer1match.MatchValue = 10000*SubwayDuree[NoteFaite] ;
+			TIM_ConfigMatch(LPC_TIM1,&timer1match);
+			TIM_ResetCounter(LPC_TIM1);   	 											// On reset le timer	 
+			TIM_Cmd(LPC_TIM1, ENABLE);   	 												// On allume le timer 
+	
+			JouerUneNote(2*SubwayTheme[NoteFaite]);
+	
+			NoteFaite = NoteFaite + 1 ; 
+			if(NoteFaite > 62){
+				finSubway = TRUE ;
+				NoteFaite = 0 ;																			// on réinitialise le compteur
+			}
+
+		case Over :
+			timer1match.MatchValue = 0.4*100000*OverDuree[NoteFaite] ; 
+			TIM_ConfigMatch(LPC_TIM1,&timer1match);
+			TIM_ResetCounter(LPC_TIM1);   	 											// On reset le timer	 
+			TIM_Cmd(LPC_TIM1, ENABLE);   	 												// On allume le timer 
+	
+			JouerUneNote(2*OverTheme[NoteFaite]);
+		
+			NoteFaite = NoteFaite + 1 ; 
+			if(NoteFaite > 11){
+				NoteFaite = 0 ;																			// on réinitialise le compteur
+			}
+		}
+	TIM_ClearIntPending(LPC_TIM1,TIM_MR1_INT) ; 							// Acquittement 
 }
 
 

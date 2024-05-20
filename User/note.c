@@ -78,11 +78,6 @@ int marioTheme[] = {
   NOTE_A4, NOTE_F5, NOTE_F5, NOTE_A4,
   NOTE_B4, NOTE_F5, NOTE_F5, NOTE_F5, NOTE_E5, NOTE_D5,
   NOTE_C5, NOTE_E4, NOTE_E4, NOTE_C4,
-  
-  // Game over sound
-  //NOTE_C5, NOTE_G4, NOTE_E4,
-  //NOTE_A4, NOTE_B4, NOTE_A4, NOTE_GS4, NOTE_AS4, NOTE_GS4,
-  //NOTE_G4, NOTE_D4, NOTE_E4
 };
 
 int marioDuree[] = {
@@ -94,11 +89,6 @@ int marioDuree[] = {
 	4, 8, 2, 8, 4, 8, 4, 4, 8, 4, 8, 2, 8, 4, 8, 8, 8, 8, 8, 4, 8, 2, 8, 4, 8, 8, 8, 8, 8, 1, 8, 4, 8, 8, 8, 4, 8, 4, 8, 2, 8, 8, 8, 8,
 	8, 8, 4, 4, 4, 4, 4, 8, 4, 8, 4, 4, 8, 4, 8, 2, 8, 8, 8, 8, 8, 8, 8, 4, 8, 2, 8, 4, 8, 4, 4, 8, 4, 8, 2, 8, 4, 8, 8, 8, 8, 8, 4, 8,
 	2,
-  
-  //game over sound
-  //4, 4, 4,
-  //8, 8, 8, 8, 8, 8,
-  //8, 8, 2
 };
 
 
@@ -161,4 +151,16 @@ int SubwayDuree[] = {
   8, 16, 8, 16, 8, 16, 8, 8, 8,
   16   
 };
+
+int OverTheme[] = {
+	NOTE_C5, NOTE_G4, NOTE_E4,
+  NOTE_A4, NOTE_B4, NOTE_A4, NOTE_GS4, NOTE_AS4, NOTE_GS4,
+  NOTE_G4, NOTE_D4, NOTE_E4
+} ;
+
+int OverDuree[] = {
+  4, 4, 4,
+  8, 8, 8, 8, 8, 8,
+  8, 8, 2
+} ;
 
