@@ -37,11 +37,11 @@ void collision(){
 		int pos;
 		id = historique[i].id_sort;
 		pos = historique[i].hauteur;
-		if(pos > 216 && pos < 312){
+		if(pos > 216 && pos < 285){
 		  if(((position_joueur < 63) && (id == 24 || id == 44 || id == 45 || id == 46 || id == 72 || id == 73 || id == 74)) ||
          ((position_joueur > 41) && (position_joueur < 119) && (id == 23 || id == 42 || id == 43 || id == 46 || id == 71 || id == 73 || id == 74)) ||
          ((position_joueur > 97) && (position_joueur < 175) && (id == 22 || id == 41 || id == 43 || id == 45 || id == 71 || id == 72 || id == 74)) ||
-         ((position_joueur > 209) && (id == 21 || id == 41 || id == 42 || id == 44 || id == 71 || id == 72 || id == 73))){crash = TRUE;}
+         ((position_joueur > 153) && (id == 21 || id == 41 || id == 42 || id == 44 || id == 71 || id == 72 || id == 73))){crash = TRUE;}
 		}
   }
 }

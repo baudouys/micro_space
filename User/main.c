@@ -54,8 +54,8 @@ int main(void){
 	lcd_SetCursor(0, 0);
 	rw_data_prepare();
 	effacer_buffer();
-
-	while (1){
+	
+	while (!crash){
 		if(Flag_capteur){
 			ADC_CONTROL_REGISTER |= (1<<24); // On lance une acquisition MAINTENANT
 			Flag_capteur = FALSE;
@@ -69,8 +69,11 @@ int main(void){
 			i += 1;
 			i %= 15;
 			effacer_buffer();
+			afficher_historique();
 			dessiner_george(position_joueur,i);
 			charger_GRAM(); // 33.6 ms latency to write all that
+			collision();
+			maj();
 			Flag_affichage = FALSE;
 		}
 		if (Flag_mana){
@@ -80,6 +83,7 @@ int main(void){
 		if (Flag_message){ // Si un message bluetooth est detecte (mis � 1 dans l'interruption)
 			DiminutionMana();
 			Flag_message = FALSE; // on repasse le messagebluetooth � 0
+			ajout_nouveau_sort();
 		}
 	}
 }
