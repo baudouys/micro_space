@@ -1,9 +1,11 @@
+#ifndef GLOBALDEC_H
+#define GLOBALDEC_H
+
 #include <stdint.h>
 #include "lpc17xx_i2c.h"
 #include "historique.h"
+#include "global.h"
 
-#ifndef GLOBALDEC_H
-#define GLOBALDEC_H
 // mettez ici toutes les d�clarations de variables globales
 
 char chaine[30]; // Pour l'affichage sur le LCD
@@ -26,6 +28,7 @@ int messagebluetooth;	// Variable pour detecter si un message est re�u
 char MessageRecu;	// Variable pour stocker le message re�u
 char MessageEnvoye[10];
 unsigned char mana;	// Gestion du mana du joueur t�l�phone
-el_histo historique[10];
+el_histo historique[NOMBRE_SORT];
 char Frame_buffer[(240 / 4) * 320]; // buffer pour l'affichage sur le LCD
+float vitesse_musique;
 #endif

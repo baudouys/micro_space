@@ -21,6 +21,7 @@ void version_sort(){
 			else{
 			  sort = 16*10 + 1;
 				vitesse_augmenter = TRUE;
+				vitesse_musique = 0.8;
 			}
 		}
   break;
