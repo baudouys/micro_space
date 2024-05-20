@@ -255,7 +255,6 @@ void dessiner_tile(int X, int Y, int N, SYM S)
 void charger_GRAM()
 {
 	int h, w;
-	int i;
 	unsigned char var1;
 	unsigned char var2;
 	unsigned char var3;

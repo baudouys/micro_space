@@ -210,8 +210,8 @@ void ADC_EdgeStartConfig(LPC_ADC_TypeDef *ADCx, uint8_t EdgeOption)
 * 				- ADC_ADINTEN7: Interrupt channel 7
 * 				- ADC_ADGINTEN: Individual channel/global flag done generate an interrupt
 * @param[in]	NewState:
-* 					- SET : enable ADC interrupt
-* 					- RESET: disable ADC interrupt
+* 					- ENABLE : enable ADC interrupt
+* 					- DISABLE : disable ADC interrupt
 * @return 		None
 **********************************************************************/
 void ADC_IntConfig (LPC_ADC_TypeDef *ADCx, ADC_TYPE_INT_OPT IntType, FunctionalState NewState)
