@@ -8,10 +8,10 @@
 #include "son.h"
 
 /*===========================================================================================================================*/
-// Déclaration des variables
+// Dï¿½claration des variables
 /*===========================================================================================================================*/
 
-Bool FlagTimer = FALSE ;															// état du timer							
+Bool FlagTimer = FALSE ;															// ï¿½tat du timer							
 int NoteFaite = 0 ;
 extern int PacmanDuree[] ;
 extern int PacmanTheme[] ;
@@ -24,8 +24,8 @@ extern int OverTheme[] ;
 
 typedef enum {Pacman, Mario, Subway, Over} Musique ;
 
-TIM_MATCHCFG_Type speakermatch ; 											// Déclaration de la variable speakermatch
-TIM_MATCHCFG_Type timer1match ; 											// Déclaration de la variable timer1match
+TIM_MATCHCFG_Type speakermatch ; 											// Dï¿½claration de la variable speakermatch
+TIM_MATCHCFG_Type timer1match ; 											// Dï¿½claration de la variable timer1match
 
 // Variables pour pouvoir changer la musique
 Bool finPacman = FALSE ;
@@ -42,18 +42,18 @@ float vitesse_musique = 1 ;
 /*===========================================================================================================================*/
 
 void InitSpeaker(){
-	TIM_TIMERCFG_Type speaker ; 													// Déclaration de la variable myconfig
+	TIM_TIMERCFG_Type speaker ; 													// Dï¿½claration de la variable myconfig
 	
 	GPIO_SetDir(0, 1<<26, 1);															// on met le speaker en sortie
 	speaker.PrescaleOption = TIM_PRESCALE_USVAL ;					// configuration du registre PR -> valeur en microseconde
-	speaker.PrescaleValue = 1	; 													// Précision à la microseconde
+	speaker.PrescaleValue = 1	; 													// Prï¿½cision ï¿½ la microseconde
 	
 	TIM_Init(LPC_TIM0, TIM_TIMER_MODE, &speaker) ;				// configuration du Timer
 	
 	/* CONFIGURATION DE LA VARIABLE speakermatch */
 	speakermatch.MatchChannel = 0 ;
-	speakermatch.ResetOnMatch = ENABLE ;									// Reset sur le match autorisé
-	speakermatch.StopOnMatch = DISABLE ;									// Stop sur le match non autorisé
+	speakermatch.ResetOnMatch = ENABLE ;									// Reset sur le match autorisï¿½
+	speakermatch.StopOnMatch = DISABLE ;									// Stop sur le match non autorisï¿½
 	speakermatch.IntOnMatch = ENABLE ;
 	speakermatch.MatchValue = 10 ;												// valeur du match
 	speakermatch.ExtMatchOutputType = 0 ;
@@ -62,14 +62,14 @@ void InitSpeaker(){
 	
 	NVIC_EnableIRQ(TIMER0_IRQn) ; 												// Autorisation des interruptions pour le timer0
 	
-	TIM_Cmd(LPC_TIM0, ENABLE) ; 													// Démarrage du Timer
+	TIM_Cmd(LPC_TIM0, ENABLE) ; 													// Dï¿½marrage du Timer
 }
 
 /*===========================================================================================================================*/
 /* ROUTINE D'INTERRUPTION DU TIMER0 */ 
 /*===========================================================================================================================*/
 
-void TIMER0_IRQHandler(){																// Nom de fonction à respecter sinon pas d'intérruption possible
+void TIMER0_IRQHandler(){																// Nom de fonction ï¿½ respecter sinon pas d'intï¿½rruption possible
 	
 	if(!FlagTimer){
 		GPIO_SetValue(0, 1 << 26) ;
@@ -89,7 +89,7 @@ void TIMER0_IRQHandler(){																// Nom de fonction à respecter sinon pa
 
 void JouerUneNote(float f){
 
-   	speakermatch.MatchValue = (int)((1/f)*1000000);				// jouer la note en mettant le timer dans la bonne unité 
+   	speakermatch.MatchValue = (int)((1/f)*1000000);				// jouer la note en mettant le timer dans la bonne unitï¿½ 
 	
 		TIM_ConfigMatch(LPC_TIM0,&speakermatch);
    	TIM_ResetCounter(LPC_TIM0);   	 											// On reset le timer	 
@@ -97,21 +97,21 @@ void JouerUneNote(float f){
 }
 
 /*===========================================================================================================================*/
-/* INITIALISATION DU TIMER 1 : permet de jouer la musique en intérruption */
+/* INITIALISATION DU TIMER 1 : permet de jouer la musique en intï¿½rruption */
 /*===========================================================================================================================*/
 
 void InitTimer1(){
-	TIM_TIMERCFG_Type timer1 ; 														// Déclaration de la variable timer1
+	TIM_TIMERCFG_Type timer1 ; 														// Dï¿½claration de la variable timer1
 	
 	timer1.PrescaleOption = TIM_PRESCALE_USVAL ;					// configuration du registre PR -> valeur en microseconde
-	timer1.PrescaleValue = 1	; 													// Précision à la microseconde
+	timer1.PrescaleValue = 1	; 													// Prï¿½cision ï¿½ la microseconde
 	
 	TIM_Init(LPC_TIM1, TIM_TIMER_MODE, &timer1) ;					// configuration du Timer
 	
 	/* CONFIGURATION DE LA VARIABLE timermatch */
 	timer1match.MatchChannel = 1 ;
-	timer1match.ResetOnMatch = ENABLE ;										// Reset sur le match autorisé
-	timer1match.StopOnMatch = DISABLE ;										// Stop sur le match non autorisé
+	timer1match.ResetOnMatch = ENABLE ;										// Reset sur le match autorisï¿½
+	timer1match.StopOnMatch = DISABLE ;										// Stop sur le match non autorisï¿½
 	timer1match.IntOnMatch = ENABLE ;
 	timer1match.MatchValue = PacmanDuree[0] ;							// valeur du match
 	timer1match.ExtMatchOutputType = 0 ;
@@ -121,7 +121,7 @@ void InitTimer1(){
 	
 	NVIC_EnableIRQ(TIMER1_IRQn) ; 												// Autorisation des interruptions pour le timer0
 	
-	TIM_Cmd(LPC_TIM1, ENABLE) ; 													// Démarrage du Timer
+	TIM_Cmd(LPC_TIM1, ENABLE) ; 													// Dï¿½marrage du Timer
 }
 
 
@@ -140,7 +140,7 @@ void TIMER1_IRQHandler(){
 			
 		NoteFaite = NoteFaite + 1 ; 
 		if(NoteFaite > 30){
-			NoteFaite = 0 ;					// on réinitialise le compteur
+			NoteFaite = 0 ;					// on rï¿½initialise le compteur
 			i++ ;
 			if(i%3 == 0){
 				finPacman = TRUE ;
@@ -166,7 +166,7 @@ void TIMER1_IRQHandler(){
 				finMario = TRUE ;
 				finSubway = FALSE ;
 				fin = TRUE ;
-				NoteFaite = 0 ;																			// on réinitialise le compteur
+				NoteFaite = 0 ;																			// on rï¿½initialise le compteur
 			}
 		}*/
 			
@@ -181,7 +181,7 @@ void TIMER1_IRQHandler(){
 	
 			NoteFaite = NoteFaite + 1 ; 
 			if(NoteFaite > 60){
-				NoteFaite = 0 ;																			// on réinitialise le compteur
+				NoteFaite = 0 ;																			// on rï¿½initialise le compteur
 				i++ ;
 				if(i%3 == 0){
 					finPacman = FALSE ;
@@ -202,19 +202,12 @@ void TIMER1_IRQHandler(){
 		
 			NoteFaite = NoteFaite + 1 ; 
 			if(NoteFaite > 11){
-				NoteFaite = 0 ;																			// on réinitialise le compteur
+				NoteFaite = 0 ;																			// on rï¿½initialise le compteur
 			}
 		}*/
 
 	TIM_ClearIntPending(LPC_TIM1,TIM_MR1_INT) ; 							// Acquittement 
 }
 
-<<<<<<< HEAD
 
 
-// TO DO 
-// faire tourner la musique en boucle
-// changer la musique en fonction des actions : faire un bruit quand le joueur se déplace et mettre un son special pour les défaites
-// si appuie alors on rajoute un son sur la musique du fond
-=======
->>>>>>> CAN_Desiree
