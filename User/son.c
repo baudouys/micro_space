@@ -5,6 +5,7 @@
 #include "lpc17xx_gpio.h"
 #include "lpc17xx_timer.h"
 #include "pitches.h"
+#include "global.h"
 #include "son.h"
 
 /*===========================================================================================================================*/
@@ -34,7 +35,6 @@ Bool finSubway = TRUE ;
 Bool fin = TRUE ;
 
 int i = 0 ;
-float vitesse_musique = 1 ;
 
 
 /*===========================================================================================================================*/
@@ -43,6 +43,7 @@ float vitesse_musique = 1 ;
 
 void InitSpeaker(){
 	TIM_TIMERCFG_Type speaker ; 													// D�claration de la variable myconfig
+	vitesse_musique = 1;
 	
 	GPIO_SetDir(0, 1<<26, 1);															// on met le speaker en sortie
 	speaker.PrescaleOption = TIM_PRESCALE_USVAL ;					// configuration du registre PR -> valeur en microseconde
