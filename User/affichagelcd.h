@@ -6,8 +6,7 @@
 #define COL3 120
 #define COL4 176
 
-typedef enum {
-	NO_SYM, V_SYM, H_SYM} SYM;
+typedef enum {NO_SYM, V_SYM, H_SYM} SYM;
 
 char est_dans_ecran(int x, int y);
 void effacer_buffer(void);
@@ -17,4 +16,5 @@ void dessiner_tile(int X, int Y, int N, SYM S);
 void afficher_tilemap(void);
 void dessiner_george(unsigned char pos ,int i);
 void afficher_historique(void);
+
 #endif

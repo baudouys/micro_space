@@ -7,8 +7,6 @@
 #include "lpc17xx_uart.h"	// UART pour le bluetooth
 #include "global.h"
 
-// Fonctions de GestionMana.c
-void AugmentationMana(void);
 void DiminutionMana(void);
 void AffichageMana(void);
 

@@ -6,30 +6,15 @@
 // Build Environment   : Keil µVision
 //===========================================================//
 
-// Inclusion des fichiers donn�s initialement
-#include "lpc17xx_gpio.h"
-#include "lpc17xx_pinsel.h"
-#include "lpc17xx_libcfg_default.h"
-#include "touch\ili_lcd_general.h"
-#include "touch\lcd_api.h"
-#include "affichagelcd.h"
-#include "touch\timer_kivabien.h"
-#include "LPC17xx.h"
-#include "globaldec.h"
-#include "communicationbluetooth.h"
-#include "touch/CAD.h"
-#include "touch/capteurs.h"
-#include "GestionMana.h"
-#include "son.h"
-#include "historique.h"
-#include "touch\sort.h"
+#include "main.h"
 
 //===========================================================//
 // 						Function: Main
 //===========================================================//
+
 int main(void){
+	int i;
 	PINSEL_CFG_Type config;
-	int i = 0;
 	config.Portnum = 0;
 	config.Pinnum = 1;
 	config.Funcnum = 0;
@@ -41,6 +26,7 @@ int main(void){
 	position_joueur = 120;
 	crash = FALSE;
 	mana = 5;
+	i = 0;
 	lcd_Initializtion(); // init pinsel ecran et init LCD
 	InitSpeaker();
 	InitTimer1();
@@ -63,8 +49,10 @@ int main(void){
 		  acquisition_capteur();
 		  deplacement_joueur();
 		}
-		if(capteur_moisissure_n){GPIO_SetValue(0,(1<<1));}
+		
+		if(Capteur_moisissure){GPIO_SetValue(0,(1<<1));}
 		else{GPIO_ClearValue(0,(1<<1));}
+		
 		if(Flag_affichage){
 			i += 1;
 			i %= 15;
@@ -79,10 +67,12 @@ int main(void){
 			}
 			Flag_affichage = FALSE;
 		}
+		
 		if (Flag_mana){
 			Flag_mana = FALSE;
 			AffichageMana();
 		}
+		
 		if (Flag_message){ // Si un message bluetooth est detecte (mis � 1 dans l'interruption)
 			DiminutionMana();
 			Flag_message = FALSE; // on repasse le messagebluetooth � 0

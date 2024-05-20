@@ -1,32 +1,24 @@
 #ifndef GLOBALDEC_H
 #define GLOBALDEC_H
 
-#include <stdint.h>
-#include "lpc17xx_i2c.h"
-#include "historique.h"
-#include "global.h"
+#include "constantes.h"
 
-// mettez ici toutes les d�clarations de variables globales
+Bool Flag_capteur;														// Flag pour l'echantillonage des capteurs d'humidite et de contact
+Bool Flag_affichage;													// Flag pour declencher un nouvel affichage
+Bool Flag_mana;																// Flag pour l'affichage du mana
+Bool Flag_message;														// Flag pour traiter un message bluetooth recu
+Bool Capteur_contact; 												// Capteur de contact appuye ou non
+Bool Capteur_moisissure; 											// Capteur de moisisure appuye ou non
+Bool vitesse_augmenter;												// Pour savoir quand la vitesse est doublee
+Bool crash;																		// Pour savoir quand la partie est finie
+unsigned char mana;														// Valeur du mana
+unsigned char position_joueur; 								// Position du vaisseau en pixel (8 a 208)
+unsigned char sort;														// Cout du sort lance puis identifiant de ce sort
+unsigned char incrementeur_capteur_mana; 			// Permet la gestion d'une interruption pour les capteurs et le mana avec UN SEUL timer
+char MessageRecu;															// Variable pour stocker le message recu (sort lance)
+char MessageEnvoye[10];												// Variable pour stocker le message envoye (valeur de mana)
+char Frame_buffer[(240 / 4) * 320];						// Buffer pour l'affichage LCD
+float vitesse_musique;												// Permet d'accelerer la musique si la vitesse est doublee
+el_histo historique[NOMBRE_SORT];							// Permet de garder en memoire les sorts pour gerer l'affichage et les collisions
 
-char chaine[30]; // Pour l'affichage sur le LCD
-uint16_t touch_x, touch_y ;
-
-Bool Flag_capteur; // Flag pour l'�chantillonage des capteurs d'humidit� et de contact
-Bool Flag_affichage; // Flag pour donner une nouvelle composition d'image
-Bool Flag_mana;
-Bool Flag_message;
-Bool Capteur_contact_n; // Permet de garder en m�moire si actuellement le capteur de contact est appuy�
-Bool capteur_moisissure_n; // Permet de garder en m�moire si actuellement le capteur de moisisure est appuy�
-Bool crash;
-unsigned char sort;
-unsigned char position_joueur; // 0 pour l'extreme gauche et 3 pour l'extreme droite
-unsigned char incrementeur_capteur_mana; // Variable qui va permettre de faire plusieurs acquisitions des capteurs durant le meme tour d'incr�mentation du mana
-Bool vitesse_augmenter; 
-int messagebluetooth;	// Variable pour detecter si un message est re�u
-char MessageRecu;	// Variable pour stocker le message re�u
-char MessageEnvoye[10];
-unsigned char mana;	// Gestion du mana du joueur t�l�phone
-el_histo historique[NOMBRE_SORT];
-char Frame_buffer[(240 / 4) * 320]; // buffer pour l'affichage sur le LCD
-float vitesse_musique;
 #endif

@@ -53,19 +53,19 @@ void ajout_nouveau_sort(){
 	  if(sort < 100){
 		  metaSort.id_sort = sort;
 	    metaSort.hauteur = -24;
-		  metaSort.var_affichage = TC2 % 2;
+		  metaSort.var_affichage = TC0 % 2;
 		  ajouter_histo(metaSort);
 	  }
 		if(sort == 162){
 		  metaSort.id_sort = 71;
 			metaSort.hauteur = -24;
-		  metaSort.var_affichage = TC2 % 2;
+		  metaSort.var_affichage = TC0 % 2;
 			metaSort.id_sort = 74;
 			metaSort.hauteur = -104;
-	    metaSort.var_affichage = TC2 % 2;
+	    metaSort.var_affichage = TC0 % 2;
 			metaSort.id_sort = 71;
 			metaSort.hauteur = -184;
-			metaSort.var_affichage = TC2 % 2;
+			metaSort.var_affichage = TC0 % 2;
 		  }
 		sort = 0;
 	}

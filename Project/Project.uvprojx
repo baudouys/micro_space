@@ -10,14 +10,14 @@
       <TargetName>Open1786</TargetName>
       <ToolsetNumber>0x4</ToolsetNumber>
       <ToolsetName>ARM-ADS</ToolsetName>
-      <pCCUsed>5060960::V5.06 update 7 (build 960)::.\ARM_Compiler_v5</pCCUsed>
+      <pCCUsed>5060960::V5.06 update 7 (build 960)::.\ARM_Compiler_5.06u7</pCCUsed>
       <uAC6>0</uAC6>
       <TargetOption>
         <TargetCommonOption>
           <Device>LPC1768</Device>
           <Vendor>NXP</Vendor>
-          <PackID>Keil.LPC1700_DFP.2.7.2</PackID>
-          <PackURL>https://www.keil.com/pack/</PackURL>
+          <PackID>Keil.LPC1700_DFP.2.7.1</PackID>
+          <PackURL>http://www.keil.com/pack/</PackURL>
           <Cpu>IRAM(0x10000000,0x8000) IRAM2(0x2007C000,0x8000) IROM(0x00000000,0x80000) CPUTYPE("Cortex-M3") CLOCK(12000000) ELITTLE</Cpu>
           <FlashUtilSpec></FlashUtilSpec>
           <StartupFile></StartupFile>
@@ -445,11 +445,6 @@
               <FilePath>..\Libraries\LCP1768_StdPeriph_Driver\source\lpc17xx_ssp.c</FilePath>
             </File>
             <File>
-              <FileName>lpc17xx_i2c.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\Libraries\LCP1768_StdPeriph_Driver\source\lpc17xx_i2c.c</FilePath>
-            </File>
-            <File>
               <FileName>lpc17xx_uart.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\Libraries\LCP1768_StdPeriph_Driver\source\lpc17xx_uart.c</FilePath>
@@ -475,11 +470,6 @@
               <FilePath>..\User\touch\ili_lcd_general.c</FilePath>
             </File>
             <File>
-              <FileName>lcd_api.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\User\touch\lcd_api.c</FilePath>
-            </File>
-            <File>
               <FileName>english_16x8.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\User\touch\english_16x8.c</FilePath>
@@ -488,11 +478,6 @@
               <FileName>affichagelcd.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\User\affichagelcd.c</FilePath>
-            </File>
-            <File>
-              <FileName>touch_panel.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\User\touch\touch_panel.c</FilePath>
             </File>
             <File>
               <FileName>CAD.c</FileName>
@@ -538,6 +523,11 @@
               <FileName>son.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\User\son.c</FilePath>
+            </File>
+            <File>
+              <FileName>main.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\User\main.h</FilePath>
             </File>
           </Files>
         </Group>

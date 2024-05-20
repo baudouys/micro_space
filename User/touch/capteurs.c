@@ -14,22 +14,22 @@ void initialisation_capteur(){
 	config.OpenDrain = PINSEL_PINMODE_NORMAL;
 	PINSEL_ConfigPin(&config);
   GPIO_SetDir(0, 0x1, 0); // Bit 0 pour le capteur de contact
-	Capteur_contact_n = FALSE; // Initialement on consid�re que les capteurs sont au repos
-	capteur_moisissure_n = FALSE; // idem
+	Capteur_contact = FALSE; // Initialement on consid�re que les capteurs sont au repos
+	Capteur_moisissure = FALSE; // idem
 }
 
 void acquisition_capteur(){
 	uint32_t lecture_capteur; // Pour le capteur de contact
 	lecture_capteur = GPIO_ReadValue(0); // On lit le capteur de contact
-	if(lecture_capteur & (1<<0)){Capteur_contact_n = TRUE;} // Si c'est un 1, c'est qu'il y a un contact donc capteur = TRUE
-	else{Capteur_contact_n = FALSE;} // Sinon c'est 0
+	if(lecture_capteur & (1<<0)){Capteur_contact = TRUE;} // Si c'est un 1, c'est qu'il y a un contact donc capteur = TRUE
+	else{Capteur_contact = FALSE;} // Sinon c'est 0
 }
 
 void deplacement_joueur(){
-  if(Capteur_contact_n){
+  if(Capteur_contact){
 	  if(position_joueur > 8){position_joueur = position_joueur - 8;}
 	}
-	if(capteur_moisissure_n){
+	if(Capteur_moisissure){
 	  if(position_joueur < 208){position_joueur = position_joueur + 8;}
 	}
 }
