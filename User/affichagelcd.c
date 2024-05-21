@@ -127,7 +127,7 @@ void recuperer_tile(int N, SYM S)
  * Si le paramètre wrap est TRUE, les coordonnées x et y sont modulées par la largeur et la hauteur de l'écran,
  * ce qui permet au sprite de se "envelopper" autour de l'écran si il dépasse les limites.
  */
-void dessiner_sprite_george(SPRITE S, int X, int Y, Bool wrap)
+void dessiner_sprite_george(const SPRITE S, int X, int Y, Bool wrap)
 {
 	int h, w, wrappedX, wrappedY, W, H;
 	char pos, remainder, shift;
@@ -314,27 +314,27 @@ void afficher_historique(void){
 	int i;
 	unsigned char id_sort;
 	short hauteur;
-	SPRITE sprite = Champ_meteorites;
+	const SPRITE *sprite = &Champ_meteorites;
 	for (i = 0; i < 10; i++){
 		hauteur = historique[i].hauteur;
 		id_sort = historique[i].id_sort;
 		if (historique[i].var_affichage == 1){
-			sprite = Sombronces;
+			sprite = &Sombronces;
 		} else {
-			sprite = Champ_meteorites;
+			sprite = &Champ_meteorites;
 		}
 			switch (id_sort){
 			case 21 :
-				dessiner_sprite_george(sprite,COL4,hauteur,FALSE);
+				dessiner_sprite_george(*sprite,COL4,hauteur,FALSE);
 				break;
 			case 22 :
-				dessiner_sprite_george(sprite, COL3, hauteur, FALSE);
+				dessiner_sprite_george(*sprite, COL3, hauteur, FALSE);
 				break;
 			case 23:
-				dessiner_sprite_george(sprite, COL2, hauteur, FALSE);
+				dessiner_sprite_george(*sprite, COL2, hauteur, FALSE);
 				break;
 			case 24:
-				dessiner_sprite_george(sprite, COL1, hauteur, FALSE);
+				dessiner_sprite_george(*sprite, COL1, hauteur, FALSE);
 				break;
 			default :
 				break;

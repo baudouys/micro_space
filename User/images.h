@@ -3,15 +3,14 @@
 
 typedef struct
 {
-    char tile_hauteur;
-    char tile_largeur;
-    char rotation;
-    unsigned short *sprite_tiles;
-    unsigned char *sym_tiles;
+    const char tile_hauteur;
+    const char tile_largeur;
+    const unsigned short *sprite_tiles;
+    const unsigned char *sym_tiles;
 } SPRITE;
 
 
-char image_data_Tile_map_lois[14400] = 
+const char image_data_Tile_map_lois[14400] = 
 {0, 0, 85, 85, 170, 170, 255, 255, 255, 255, 252, 63, 240, 32, 17, 68, 240, 32, 192, 3, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255,
 0, 0, 85, 85, 170, 170, 255, 255, 255, 255, 241, 79, 252, 32, 1, 64, 252, 32, 208, 7, 255, 255, 255, 255, 255, 255, 255, 255, 255, 250, 255, 255, 255, 213, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255,
 0, 0, 85, 85, 170, 170, 255, 255, 255, 255, 197, 83, 252, 0, 0, 0, 252, 0, 229, 91, 255, 255, 255, 255, 255, 255, 255, 255, 255, 170, 91, 255, 254, 169, 83, 255, 254, 159, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255,
@@ -255,30 +254,30 @@ char image_data_Tile_map_lois[14400] =
 
 unsigned short spacecraft_frame_1_tiles[7 * 3] = {4, 5, 4, 34, 35, 34, 64, 65, 64, 94, 95, 94, 124, 125, 124, 3, 155, 3, 3, 3, 3};
 unsigned char spacecraft_frame_1_sym[7 * 3] = {0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0};
-SPRITE spacecraft_frame_1 = {7, 3, 0, spacecraft_frame_1_tiles, spacecraft_frame_1_sym};
+const SPRITE spacecraft_frame_1 = {7, 3, spacecraft_frame_1_tiles, spacecraft_frame_1_sym};
 
 
 unsigned short spacecraft_frame_2_tiles[7 * 3] = {4, 5, 4, 34, 35, 34, 64, 65, 64, 6, 7, 6, 36, 37, 36, 66, 67, 66, 3, 97, 3};
 unsigned char spacecraft_frame_2_sym[7 * 3] = {0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0};
 
-SPRITE spacecraft_frame_2 = {7, 3, 0, spacecraft_frame_2_tiles, spacecraft_frame_2_sym};
+const SPRITE spacecraft_frame_2 = {7, 3, spacecraft_frame_2_tiles, spacecraft_frame_2_sym};
 
 
 unsigned short spacecraft_frame_3_tiles[7 * 3] = {4, 5, 4, 34, 35, 34, 64, 65, 64, 96, 7, 96, 126, 127, 126, 156, 157, 156, 3, 3, 3};
 unsigned char spacecraft_frame_3_sym[7 * 3] = {0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0};
 
-SPRITE spacecraft_frame_3 = {7, 3, 0, spacecraft_frame_3_tiles, spacecraft_frame_3_sym};
+const SPRITE spacecraft_frame_3 = {7, 3, spacecraft_frame_3_tiles, spacecraft_frame_3_sym};
 
 
 unsigned short spacecraft_frame_4_tiles[7 * 3] = {4, 5, 4, 34, 35, 34, 64, 65, 64, 8, 95, 8, 38, 9, 38, 68, 39, 68, 3, 97, 3};
 unsigned char spacecraft_frame_4_sym[7 * 3] = {0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0};
 
-SPRITE spacecraft_frame_4 = {7, 3, 0, spacecraft_frame_4_tiles, spacecraft_frame_4_sym};
+const SPRITE spacecraft_frame_4 = {7, 3, spacecraft_frame_4_tiles, spacecraft_frame_4_sym};
 
 unsigned short spacecraft_frame_5_tiles[7 * 3] = {4, 5, 4, 34, 35, 34, 64, 65, 64, 98, 7, 98, 128, 69, 128, 3, 99, 3, 3, 3, 3};
 unsigned char spacecraft_frame_5_sym[7 * 3] = {0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0};
 	
-SPRITE spacecraft_frame_5 = {7, 3, 0, spacecraft_frame_5_tiles, spacecraft_frame_5_sym};
+const SPRITE spacecraft_frame_5 = {7, 3, spacecraft_frame_5_tiles, spacecraft_frame_5_sym};
 
 unsigned short Sombronces_tiles[5*7] = 
     {
@@ -298,7 +297,7 @@ unsigned char Sombronces_sym[5 * 7] =
         0, 0, 0, 0, 0, 0, 0
     };
 
-SPRITE Sombronces = {5,7,0,Sombronces_tiles,Sombronces_sym};
+const SPRITE Sombronces = {5,7,Sombronces_tiles,Sombronces_sym};
 
 unsigned short Champ_meteorites_tiles[5 * 7] = 
     {
@@ -318,21 +317,21 @@ unsigned char Champ_meteorites_sym[5 * 7] =
         0, 0, 0, 0, 0, 0, 0
     };
 
-SPRITE Champ_meteorites = {5, 7, 0, Champ_meteorites_tiles, Champ_meteorites_sym};
+const SPRITE Champ_meteorites = {5, 7, Champ_meteorites_tiles, Champ_meteorites_sym};
 
-unsigned short Score_tiles[3*8] = 
+const unsigned short Score_tiles[3*8] = 
     {
         180,181,181,181,181,181,181,212,
         210,0,0,0,0,0,0,182,
         212,211,211,211,211,211,211,212
     }; 
 
-unsigned char Score_sym[3*8] = 
+const unsigned char Score_sym[3*8] = 
     {
         0,0,0,0,0,0,0,2,
         0,0,0,0,0,0,0,0,
         1,0,0,0,0,0,0,0
     };
 
-SPRITE Score = {3,8,0,Score_tiles,Score_sym};
+const SPRITE Score = {3,8,Score_tiles,Score_sym};
 #endif
