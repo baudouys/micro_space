@@ -12,6 +12,7 @@ extern Bool Capteur_moisissure; 											// Capteur de moisisure appuye ou non
 extern Bool vitesse_augmenter;												// Pour savoir quand la vitesse est doublee
 extern Bool crash;																		// Pour savoir quand la partie est finie
 extern unsigned char mana;														// Valeur du mana
+extern unsigned short score;													// Valeur du score
 extern unsigned char position_joueur; 								// Position du vaisseau en pixel (8 a 208)
 extern unsigned char sort;														// Cout du sort lance puis identifiant de ce sort
 extern unsigned char incrementeur_capteur_mana; 			// Permet la gestion d'une interruption pour les capteurs et le mana avec UN SEUL timer
