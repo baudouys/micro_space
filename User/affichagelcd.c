@@ -137,7 +137,7 @@ void dessiner_sprite_george(SPRITE S, int X, int Y, Bool wrap)
 	int i, j;
 	int index_spacecraft_tile;
 	char number_tile;
-	char sym;
+	SYM sym;
 
 	for (j = 0; j < S.tile_hauteur; j++)
 	{
@@ -145,7 +145,7 @@ void dessiner_sprite_george(SPRITE S, int X, int Y, Bool wrap)
 		{
 			index_spacecraft_tile = i + j * S.tile_largeur;
 			number_tile = S.sprite_tiles[index_spacecraft_tile];
-			sym = S.sym_tiles[index_spacecraft_tile];
+			sym = (SYM)S.sym_tiles[index_spacecraft_tile];
 			recuperer_tile(number_tile, sym);
 			
 			for (h = 0; h < 8; h++)
@@ -286,7 +286,7 @@ void afficher_tilemap()
 		for (w = 0; w < 240 / 8; w++)
 		{
 			N = w + h * 30;
-			dessiner_tile(w * 8, h * 8, N, 0);
+			dessiner_tile(w * 8, h * 8, N, NO_SYM);
 		}
 	}
 }
@@ -344,17 +344,17 @@ void afficher_historique(void){
 
 void dessiner_sur_grille(SPRITE sprite, int X, int Y){
 	int i, j;
-	char sprite_hauteur = sprite.tile_hauteur;
-	char sprite_largeur = sprite.tile_largeur; 
+	unsigned char sprite_hauteur = sprite.tile_hauteur;
+	unsigned char sprite_largeur = sprite.tile_largeur; 
 	for (j = 0; j < sprite_hauteur; j++){
 		for (i = 0; i < sprite_largeur; i++){
-			dessiner_tile(X + i * 8, Y + j * 8, sprite.sprite_tiles[i + j * sprite_largeur], sprite.sym_tiles[i + j * sprite_largeur]);
+			dessiner_tile(X + i * 8, Y + j * 8, sprite.sprite_tiles[i + j * sprite_largeur], (SYM)sprite.sym_tiles[i + j * sprite_largeur]);
 		}
 	}
 }
 
 void effacer_buffer_header(){
-	short h,w;
+	unsigned short h,w;
 	char color = packValues(1, 1, 1, 1);
 	for (h = 0; h < 24 ;h++){
 		for (w = 0; w < 240/4; w++){
@@ -367,34 +367,34 @@ void effacer_buffer_header(){
 void dessiner_chiffre(int X, int Y, int chiffre){
 	switch (chiffre){
 		case 0 :
-			dessiner_tile(X,Y,90,0);
+			dessiner_tile(X,Y,90,NO_SYM);
 			break;
 		case 1 :
-			dessiner_tile(X,Y,91,0);
+			dessiner_tile(X,Y,91,NO_SYM);
 			break;
 		case 2 :
-			dessiner_tile(X,Y,92,0);
+			dessiner_tile(X,Y,92,NO_SYM);
 			break;
 		case 3 :
-			dessiner_tile(X,Y,120,0);
+			dessiner_tile(X,Y,120,NO_SYM);
 			break;
 		case 4 :
-			dessiner_tile(X,Y,121,0);
+			dessiner_tile(X,Y,121,NO_SYM);
 			break;
 		case 5 :
-			dessiner_tile(X,Y,122,0);
+			dessiner_tile(X,Y,122,NO_SYM);
 			break;
 		case 6 :
-			dessiner_tile(X,Y,150,0);
+			dessiner_tile(X,Y,150,NO_SYM);
 			break;
 		case 7 :
-			dessiner_tile(X,Y,151,0);
+			dessiner_tile(X,Y,151,NO_SYM);
 			break;
 		case 8 :
-			dessiner_tile(X,Y,152,0);
+			dessiner_tile(X,Y,152,NO_SYM);
 			break;
 		case 9 :
-			dessiner_tile(X,Y,150,2);
+			dessiner_tile(X,Y,150,NO_SYM);
 			break;
 		default :
 			break;
