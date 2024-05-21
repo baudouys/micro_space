@@ -58,7 +58,7 @@ char inverser_bits(char entree)
  */
 char est_dans_ecran(int x, int y)
 {
-	return ((x >= 0 && x < 240) && (y >= 0 && y < 320));
+	return ((x >= 0 && x < 240) && (y >= 24 && y < 320));
 }
 
 /**
@@ -69,11 +69,12 @@ char est_dans_ecran(int x, int y)
  */
 void effacer_buffer()
 {
-	int i;
+	short h,w;
 	char color = packValues(backgroundColor, backgroundColor, backgroundColor, backgroundColor);
-	for (i = 0; i < (240 / 4) * 320; i++)
-	{
-		Frame_buffer[i] = color;
+	for (h = 24; h < 320;h++){
+		for (w = 0; w < 240/4; w++){
+			Frame_buffer[w + h * 240 / 4] = color;
+		}
 	}
 }
 
@@ -347,3 +348,77 @@ void afficher_historique(void){
 		}
 	}
 }
+
+void dessiner_sur_grille(SPRITE sprite, int X, int Y){
+	int i, j;
+	char sprite_hauteur = sprite.tile_hauteur;
+	char sprite_largeur = sprite.tile_largeur; 
+	for (j = 0; j < sprite_hauteur; j++){
+		for (i = 0; i < sprite_largeur; i++){
+			dessiner_tile(X + i * 8, Y + j * 8, sprite.sprite_tiles[i + j * sprite_largeur], sprite.sym_tiles[i + j * sprite_largeur]);
+		}
+	}
+}
+
+void effacer_buffer_header(){
+	short h,w;
+	char color = packValues(1, 1, 1, 1);
+	for (h = 0; h < 24 ;h++){
+		for (w = 0; w < 240/4; w++){
+			Frame_buffer[w + h * 240 / 4] = color;
+		}
+	}
+	dessiner_sur_grille(Score,11*8,0);
+}
+
+void dessiner_chiffre(int X, int Y, int chiffre){
+	switch (chiffre){
+		case 0 :
+			dessiner_tile(X,Y,90,0);
+			break;
+		case 1 :
+			dessiner_tile(X,Y,91,0);
+			break;
+		case 2 :
+			dessiner_tile(X,Y,92,0);
+			break;
+		case 3 :
+			dessiner_tile(X,Y,120,0);
+			break;
+		case 4 :
+			dessiner_tile(X,Y,121,0);
+			break;
+		case 5 :
+			dessiner_tile(X,Y,122,0);
+			break;
+		case 6 :
+			dessiner_tile(X,Y,150,0);
+			break;
+		case 7 :
+			dessiner_tile(X,Y,151,0);
+			break;
+		case 8 :
+			dessiner_tile(X,Y,152,0);
+			break;
+		case 9 :
+			dessiner_tile(X,Y,150,2);
+			break;
+		default :
+			break;
+	}
+}
+
+void afficher_score(int score){
+	unsigned char unite = score % 10;
+	unsigned char dizaine = (score / 10) % 10;
+	unsigned char centaine = (score / 100) % 10;
+	unsigned char millier = (score / 1000) % 10;
+	unsigned char dix_millier = (score / 10000) % 10;
+	dessiner_chiffre(17*8,8,0);
+	dessiner_chiffre(16*8,8,unite);
+	dessiner_chiffre(15*8,8,dizaine);
+	dessiner_chiffre(14*8,8,centaine);
+	dessiner_chiffre(13*8,8,millier);
+	dessiner_chiffre(12*8,8,dix_millier);
+}
+

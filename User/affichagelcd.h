@@ -17,4 +17,8 @@ void dessiner_tile(int X, int Y, int N, SYM S);
 void afficher_tilemap(void);
 void dessiner_george(unsigned char pos ,int i);
 void afficher_historique(void);
+void effacer_buffer_header(void);
+void afficher_score(int score);
+	
+
 #endif
