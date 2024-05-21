@@ -4,37 +4,62 @@
 
 #include "lpc17xx_gpio.h"
 #include "lpc17xx_timer.h"
-#include "pitches.h"
 #include "global.h"
 #include "son.h"
+#include "notes.h"
 
 /*===========================================================================================================================*/
 // D�claration des variables
 /*===========================================================================================================================*/
 
 Bool FlagTimer = FALSE ;															// �tat du timer							
-int NoteFaite = 0 ;
-extern int PacmanDuree[] ;
-extern int PacmanTheme[] ;
-extern int marioDuree[] ;
-extern int marioTheme[] ;
-extern int SubwayDuree[] ;
-extern int SubwayTheme[] ;
-extern int OverDuree[] ;
-extern int OverTheme[] ;
+int NoteFaite = 0;
 
-typedef enum {Pacman, Mario, Subway, Over} Musique ;
 
 TIM_MATCHCFG_Type speakermatch ; 											// D�claration de la variable speakermatch
 TIM_MATCHCFG_Type timer1match ; 											// D�claration de la variable timer1match
 
-// Variables pour pouvoir changer la musique
-Bool finPacman = FALSE ;
-Bool finMario = TRUE ;
-Bool finSubway = TRUE ;
-Bool fin = TRUE ;
+int i =0;;
 
-int i = 0 ;
+double powerOfTwo(double exponent) {
+    double result = 1.0;
+    int wholePart = (int)exponent;
+    double fractionalPart = exponent - wholePart;
+    double base, term, sum, termPower;
+		int i;
+    if (exponent == 0) return 1.0; // 2^0 is 1
+    if (exponent < 0) return 1.0 / powerOfTwo(-exponent); // Negative exponent
+
+    // Calculate 2^wholePart
+    base = 2.0;
+    while (wholePart > 0) {
+        if (wholePart % 2 == 1) result *= base;
+        base *= base;
+        wholePart /= 2;
+    }
+
+    // Calculate 2^fractionalPart using approximation
+    if (fractionalPart > 0) {
+        // Using Taylor series approximation for 2^x (x < 1)
+        term = fractionalPart * 0.69314718056; // ln(2) ≈ 0.69314718056
+        sum = 1.0 + term;
+        termPower = term;
+        for (i = 2; i < 10; ++i) { // Taking 10 terms for approximation
+            termPower *= term / i;
+            sum += termPower;
+        }
+        result *= sum;
+    }
+
+    return result;
+}
+
+
+// Function to convert MIDI note number to frequency without using pow
+double midiNoteToFrequency(int midi_note)
+{
+	return 440.0 * powerOfTwo((midi_note - 57) / 12.0);
+}
 
 
 /*===========================================================================================================================*/
@@ -114,7 +139,7 @@ void InitTimer1(){
 	timer1match.ResetOnMatch = ENABLE ;										// Reset sur le match autoris�
 	timer1match.StopOnMatch = DISABLE ;										// Stop sur le match non autoris�
 	timer1match.IntOnMatch = ENABLE ;
-	timer1match.MatchValue = PacmanDuree[0] ;							// valeur du match
+	timer1match.MatchValue = FTL_music[1];							// valeur du match
 	timer1match.ExtMatchOutputType = 0 ;
 	
 	TIM_ConfigMatch(LPC_TIM1, &timer1match) ;							// Configuration du match
@@ -131,82 +156,19 @@ void InitTimer1(){
 /*===========================================================================================================================*/
 
 void TIMER1_IRQHandler(){
-	if(!finPacman){
-		timer1match.MatchValue = vitesse_musique*1.1*10000*PacmanDuree[NoteFaite] ; 
+	if(1){
+		timer1match.MatchValue = vitesse_musique*1.0*1000*FTL_music[NoteFaite+1] ; 
 		TIM_ConfigMatch(LPC_TIM1,&timer1match);
 		TIM_ResetCounter(LPC_TIM1);   	 											// On reset le timer	 
 		TIM_Cmd(LPC_TIM1, ENABLE);   	 												// On allume le timer 
 	
-		JouerUneNote(2*PacmanTheme[NoteFaite]);
+		JouerUneNote(midiNoteToFrequency(FTL_music[NoteFaite]));
 			
-		NoteFaite = NoteFaite + 1 ; 
-		if(NoteFaite > 30){
+		NoteFaite = NoteFaite + 2 ; 
+		if(NoteFaite > 511){
 			NoteFaite = 0 ;					// on r�initialise le compteur
-			i++ ;
-			if(i%3 == 0){
-				finPacman = TRUE ;
-				finMario = TRUE ;
-				finSubway = FALSE ;
-				fin = TRUE ;
-			}
 		}
 	}
-
-	
-		/*else if(!finMario){
-			timer1match.MatchValue = 0.4*100000*marioDuree[NoteFaite] ; 
-			TIM_ConfigMatch(LPC_TIM1,&timer1match);
-			TIM_ResetCounter(LPC_TIM1);   	 											// On reset le timer	 
-			TIM_Cmd(LPC_TIM1, ENABLE);   	 												// On allume le timer 
-	
-			JouerUneNote(2*marioTheme[NoteFaite]);
-		
-			NoteFaite = NoteFaite + 1 ; 
-			if(NoteFaite > 285){
-				finPacman = TRUE ;
-				finMario = TRUE ;
-				finSubway = FALSE ;
-				fin = TRUE ;
-				NoteFaite = 0 ;																			// on r�initialise le compteur
-			}
-		}*/
-			
-
-		if(!finSubway){
-			timer1match.MatchValue = vitesse_musique*10000*SubwayDuree[NoteFaite] ;
-			TIM_ConfigMatch(LPC_TIM1,&timer1match);
-			TIM_ResetCounter(LPC_TIM1);   	 											// On reset le timer	 
-			TIM_Cmd(LPC_TIM1, ENABLE);   	 												// On allume le timer 
-	
-			JouerUneNote(2*SubwayTheme[NoteFaite]);
-	
-			NoteFaite = NoteFaite + 1 ; 
-			if(NoteFaite > 60){
-				NoteFaite = 0 ;																			// on r�initialise le compteur
-				i++ ;
-				if(i%3 == 0){
-					finPacman = FALSE ;
-					finMario = TRUE ;
-					finSubway = TRUE ;
-					fin = TRUE ;
-				}
-			}
-		}
-
-		/*else if(!fin){
-			timer1match.MatchValue = 0.4*100000*OverDuree[NoteFaite] ; 
-			TIM_ConfigMatch(LPC_TIM1,&timer1match);
-			TIM_ResetCounter(LPC_TIM1);   	 											// On reset le timer	 
-			TIM_Cmd(LPC_TIM1, ENABLE);   	 												// On allume le timer 
-	
-			JouerUneNote(2*OverTheme[NoteFaite]);
-		
-			NoteFaite = NoteFaite + 1 ; 
-			if(NoteFaite > 11){
-				NoteFaite = 0 ;																			// on r�initialise le compteur
-			}
-		}*/
-
 	TIM_ClearIntPending(LPC_TIM1,TIM_MR1_INT) ; 							// Acquittement 
 }
 

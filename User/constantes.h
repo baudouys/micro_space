@@ -13,7 +13,7 @@
 #define screenHeight 320													// Height of the screen
 
 #define TC0 *(uint32_t *)0x40004008								// Pointeur vers le registre timer counter du timmer 0
-#define NOMBRE_SORT 20														// Taille de l'espace memoire qui permet de stocker les sorts en jeu
+#define NOMBRE_SORT 10														// Taille de l'espace memoire qui permet de stocker les sorts en jeu
 
 struct type_element_historique{unsigned char id_sort; int hauteur; unsigned char var_affichage;};
 typedef struct type_element_historique el_histo;	// Un element de l'historique est un triplet identifiant du sort (position laterale), hauteur du sort (position verticale), choix du design d'affichage
