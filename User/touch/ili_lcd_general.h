@@ -80,5 +80,5 @@ extern void lcd_clear(unsigned short Color);
 extern void rw_data_prepare(void);
 extern void write_data(unsigned short data );
 
-
+//#define _ILI_REVERSE_DIRECTION_ // Reverse the screen (ajout perso)
 #endif // ILI_LCD_GENERAL_H_INCLUDED
