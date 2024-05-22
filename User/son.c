@@ -58,7 +58,7 @@ double powerOfTwo(double exponent) {
 // Function to convert MIDI note number to frequency without using pow
 double midiNoteToFrequency(int midi_note)
 {
-	return 440.0 * powerOfTwo((midi_note - 57) / 12.0);
+	return 440.0 * powerOfTwo((midi_note - 69) / 12.0);
 }
 
 
@@ -162,7 +162,7 @@ void TIMER1_IRQHandler(){
 		TIM_ResetCounter(LPC_TIM1);   	 											// On reset le timer	 
 		TIM_Cmd(LPC_TIM1, ENABLE);   	 												// On allume le timer 
 	
-		JouerUneNote(midiNoteToFrequency(FTL_music[NoteFaite]));
+		JouerUneNote(4*midiNoteToFrequency(FTL_music[NoteFaite]));
 			
 		NoteFaite = NoteFaite + 2 ; 
 		if(NoteFaite > 511){
