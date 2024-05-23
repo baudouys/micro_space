@@ -12,6 +12,7 @@ Bool Capteur_moisissure; 											// Capteur de moisisure appuye ou non
 Bool vitesse_augmenter;												// Pour savoir quand la vitesse est doublee
 Bool crash;																		// Pour savoir quand la partie est finie
 unsigned char mana;														// Valeur du mana
+unsigned short score;													// Valeur du score
 unsigned char position_joueur; 								// Position du vaisseau en pixel (8 a 208)
 unsigned char sort;														// Cout du sort lance puis identifiant de ce sort
 unsigned char incrementeur_capteur_mana; 			// Permet la gestion d'une interruption pour les capteurs et le mana avec UN SEUL timer
