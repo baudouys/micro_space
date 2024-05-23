@@ -491,3 +491,10 @@ void afficher_score(int score){
 	dessiner_chiffre(12*8,8,dix_millier);
 }
 
+
+void dessiner_test(){
+	dessiner_sprite_george(Prout_frame_3,176,50,FALSE);
+	dessiner_sprite_george(Prout_frame_2,50,50,FALSE);
+	dessiner_sprite_george(Prout_frame_1,0,50,FALSE);
+	//dessiner_sprite_george(Prout_frame_4,100,100,FALSE);
+}

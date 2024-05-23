@@ -18,6 +18,6 @@ void dessiner_george(unsigned char pos ,int i);
 void afficher_historique(void);
 void effacer_buffer_header(void);
 void afficher_score(int score);
-	
+void dessiner_test(void);
 
 #endif
