@@ -3,7 +3,7 @@
 #include "lpc17xx_gpio.h"
 #include "lpc17xx_pinsel.h"
 #include "core_cm3.h"
-#include "global.h" // fichier contenant toutes les d�clarations de variables globales
+#include "global.h"
 
 void initialisation_capteur(){
 	PINSEL_CFG_Type config;

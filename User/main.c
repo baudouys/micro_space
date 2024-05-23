@@ -7,40 +7,15 @@
 //===========================================================//
 
 #include "main.h"
+#include "globaldec.h"
 
 //===========================================================//
 // 						Function: Main
 //===========================================================//
 
 int main(void){
-	int i;
-
-	position_joueur = 120;
-	mana = 5;
-	i = 0;
-	Flag_capteur = FALSE;
-	Flag_affichage = FALSE;
-	Flag_mana = FALSE;
-	crash = FALSE;
-	Capteur_contact = FALSE; // Initialement on considere que les capteurs sont au repos
-	Capteur_moisissure = FALSE; // idem
-	incrementeur_capteur_mana = 1;  // On met le multiplicateur a 1
-  vitesse_musique = 1;
-	score = 0;
-	
-	lcd_Initializtion(); // init pinsel ecran et init LCD
-	InitSpeaker();
-	InitTimer1();
-	init_histo();
-	init_ADC();
-	initialisation_timer();
-	initialisation_capteur();
-	InitialisationBluetooth(); // Initialisation du bluetooth
-	AffichageMana();
-
-	lcd_SetCursor(0, 0);
-	rw_data_prepare();
-	effacer_buffer();
+	int i = 0;
+  multiples_init();
 	
 	while (!crash){
 		if(Flag_capteur){
@@ -60,9 +35,7 @@ int main(void){
 			charger_GRAM(); // 33.6 ms latency to write all that
 			collision();
 			maj();
-			if (vitesse_augmenter){
-				maj();
-			}
+			if(vitesse_augmenter){maj();}
 			Flag_affichage = FALSE;
 		}
 		

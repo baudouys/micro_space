@@ -78,5 +78,5 @@ Bool espacement_sort(){
 		  if(historique[i].hauteur < maxi){maxi = historique[i].hauteur;}
 		}
 	}
-	return maxi >= 24; 
+	return (Bool)(maxi >= 24); 
 }

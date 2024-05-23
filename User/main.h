@@ -13,6 +13,6 @@
 #include "son.h"
 #include "historique.h"
 #include "touch\sort.h"
-#include "globaldec.h"
+#include "initialisation.h"
 
 #endif

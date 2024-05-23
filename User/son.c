@@ -62,7 +62,7 @@ void InitSpeaker(){
 	
 	NVIC_EnableIRQ(TIMER0_IRQn) ; 												// Autorisation des interruptions pour le timer0
 	
-	TIM_Cmd(LPC_TIM0, ENABLE) ; 													// D�marrage du Timer
+	TIM_Cmd(LPC_TIM0, ENABLE) ; 													// Demarrage du Timer
 }
 
 /*===========================================================================================================================*/
