@@ -16,7 +16,7 @@
 int main(void){
 	int i = 0;
   multiples_init();
-	
+	effacer_buffer_header();
 	while (!crash){
 		if(Flag_capteur){
 			ADC_CONTROL_REGISTER |= (1<<24); // On lance une acquisition MAINTENANT
@@ -30,6 +30,7 @@ int main(void){
 			i += 1;
 			i %= 15;
 			effacer_buffer();
+			afficher_score(score);
 			afficher_historique();
 			dessiner_george(position_joueur,i);
 			charger_GRAM(); // 33.6 ms latency to write all that
