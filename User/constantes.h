@@ -17,7 +17,7 @@
 #define ADC_GLOBAL_DATA_REGISTER *(uint32_t *)0x40034004				// Pointeur vers le registre de data de l'ADC
 #define MATCH21 *(uint32_t *)0x4009001C													// Pointeur vers le registre qui contient la valeur de match du timer 2 channel 1
 #define TEMP_MS_CAPTEUR 10																			// Temps entre chaque acquisition des capteurs
-#define TEMP_MS_MANA 300																				// Temps entre chaque incrémentation pour le mana et le score
+#define TEMP_MS_MANA 500																				// Temps entre chaque incrémentation pour le mana et le score
 #define NOMBRE_SORT 20																					// Taille de l'espace memoire qui permet de stocker les sorts en jeu
 
 struct type_element_historique{unsigned char id_sort; int hauteur; unsigned char var_affichage;};

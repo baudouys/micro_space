@@ -7,39 +7,15 @@
 //===========================================================//
 
 #include "main.h"
+#include "globaldec.h"
 
 //===========================================================//
 // 						Function: Main
 //===========================================================//
 
 int main(void){
-	int i;
-	PINSEL_CFG_Type config;
-	config.Portnum = 0;
-	config.Pinnum = 1;
-	config.Funcnum = 0;
-	config.Pinmode = PINSEL_PINMODE_PULLDOWN;
-	config.OpenDrain = PINSEL_PINMODE_NORMAL;
-	PINSEL_ConfigPin(&config);
-	GPIO_SetDir(0,(1<<1),1);
-
-	position_joueur = 120;
-	crash = FALSE;
-	mana = 5;
-	i = 0;
-	lcd_Initializtion(); // init pinsel ecran et init LCD
-	InitSpeaker();
-	InitTimer1();
-	init_histo();
-	init_ADC();
-	initialisation_timer();
-	initialisation_capteur();
-	InitialisationBluetooth(); // Initialisation du bluetooth
-	AffichageMana();
-
-	lcd_SetCursor(0, 0);
-	rw_data_prepare();
-	effacer_buffer();
+	int i = 0;
+  multiples_init();
 	
 	while (!crash){
 		if(Flag_capteur){
@@ -50,9 +26,6 @@ int main(void){
 		  deplacement_joueur();
 		}
 		
-		if(Capteur_moisissure){GPIO_SetValue(0,(1<<1));}
-		else{GPIO_ClearValue(0,(1<<1));}
-		
 		if(Flag_affichage){
 			i += 1;
 			i %= 15;
@@ -62,9 +35,7 @@ int main(void){
 			charger_GRAM(); // 33.6 ms latency to write all that
 			collision();
 			maj();
-			if (vitesse_augmenter){
-				maj();
-			}
+			if(vitesse_augmenter){maj();}
 			Flag_affichage = FALSE;
 		}
 		
@@ -73,9 +44,9 @@ int main(void){
 			AffichageMana();
 		}
 		
-		if (Flag_message){ // Si un message bluetooth est detecte (mis � 1 dans l'interruption)
+		if (Flag_message){ // Si un message bluetooth est detecte (mis a 1 dans l'interruption)
+			Flag_message = FALSE; // on repasse le messagebluetooth a 0
 			DiminutionMana();
-			Flag_message = FALSE; // on repasse le messagebluetooth � 0
 			ajout_nouveau_sort();
 		}
 	}
