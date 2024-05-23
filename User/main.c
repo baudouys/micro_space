@@ -37,7 +37,6 @@ int main(void){
 			collision();
 			maj();
 			if(vitesse_augmenter){maj();}
-			dessiner_test();
 			Flag_affichage = FALSE;
 		}
 		
@@ -52,9 +51,6 @@ int main(void){
 			ajout_nouveau_sort();
 		}
 	}
-	effacer_buffer();
-	dessiner_test();
-	charger_GRAM();
 }
 
 

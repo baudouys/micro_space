@@ -136,7 +136,7 @@ void dessiner_sprite_george(const SPRITE S, int X, int Y, Bool wrap)
 
 	int i, j;
 	int index_spacecraft_tile;
-	char number_tile;
+	short number_tile;
 	SYM sym;
 
 	for (j = 0; j < S.tile_hauteur; j++)
@@ -492,9 +492,3 @@ void afficher_score(int score){
 }
 
 
-void dessiner_test(){
-	dessiner_sprite_george(Prout_frame_3,176,50,FALSE);
-	dessiner_sprite_george(Prout_frame_2,50,50,FALSE);
-	dessiner_sprite_george(Prout_frame_1,0,50,FALSE);
-	//dessiner_sprite_george(Prout_frame_4,100,100,FALSE);
-}
