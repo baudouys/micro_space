@@ -1,9 +1,6 @@
 #ifndef MAIN_H
 #define MAIN_H
 
-#include "lpc17xx_gpio.h"											// Temporaire
-#include "lpc17xx_pinsel.h"										// Idem
-
 #include "lpc17xx_libcfg_default.h"						// check_failed
 #include "touch\ili_lcd_general.h"						// Driver affichage
 

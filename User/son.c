@@ -43,7 +43,6 @@ int i = 0 ;
 
 void InitSpeaker(){
 	TIM_TIMERCFG_Type speaker ; 													// D�claration de la variable myconfig
-	vitesse_musique = 1;
 	
 	GPIO_SetDir(0, 1<<26, 1);															// on met le speaker en sortie
 	speaker.PrescaleOption = TIM_PRESCALE_USVAL ;					// configuration du registre PR -> valeur en microseconde

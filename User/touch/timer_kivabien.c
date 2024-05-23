@@ -6,12 +6,6 @@
 void initialisation_timer(){
   TIM_TIMERCFG_Type maconfig;
   TIM_MATCHCFG_Type maconfigmatch;
-
-	Flag_capteur = FALSE;
-	Flag_affichage = FALSE;
-	Flag_mana = FALSE;
-	incrementeur_capteur_mana = 1;														// On met le multiplicateur  1
-	score = 0;
 	
 	// -----Gestion du timer 2 pour les capteurs et le mana-----
   maconfig.PrescaleOption = TIM_PRESCALE_USVAL;							// Decompte du temps en microsecondes
