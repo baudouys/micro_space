@@ -55,15 +55,18 @@ void ajout_nouveau_sort(){
 		  ajouter_histo(metaSort);
 	  }
 		if(sort == 162){
-		  metaSort.id_sort = 71;
+		  metaSort.id_sort = 72;
 			metaSort.hauteur = -16;
 		  metaSort.var_affichage = TC0 % 2;
+			ajouter_histo(metaSort);
 			metaSort.id_sort = 74;
-			metaSort.hauteur = -96;
+			metaSort.hauteur = -146;
 	    metaSort.var_affichage = TC0 % 2;
-			metaSort.id_sort = 71;
-			metaSort.hauteur = -176;
+			ajouter_histo(metaSort);
+			metaSort.id_sort = 72;
+			metaSort.hauteur = -276;
 			metaSort.var_affichage = TC0 % 2;
+			ajouter_histo(metaSort);
 		  }
 		sort = 0;
 	}

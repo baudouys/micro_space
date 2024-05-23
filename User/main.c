@@ -30,6 +30,7 @@ int main(void){
 			i += 1;
 			i %= 15;
 			effacer_buffer();
+			afficher_score(score);
 			afficher_historique();
 			dessiner_george(position_joueur,i);
 			charger_GRAM(); // 33.6 ms latency to write all that
@@ -39,12 +40,12 @@ int main(void){
 			Flag_affichage = FALSE;
 		}
 		
-		if (Flag_mana){
+		if(Flag_mana){
 			Flag_mana = FALSE;
 			AffichageMana();
 		}
 		
-		if (Flag_message){ // Si un message bluetooth est detecte (mis a 1 dans l'interruption)
+		if(Flag_message){ // Si un message bluetooth est detecte (mis a 1 dans l'interruption)
 			Flag_message = FALSE; // on repasse le messagebluetooth a 0
 			DiminutionMana();
 			ajout_nouveau_sort();
