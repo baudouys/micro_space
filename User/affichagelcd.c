@@ -199,33 +199,33 @@ void dessiner_tile_in_memory(int X, int Y)
 				Frame_buffer[D + 60 * k + 1] = final[2 * k + 1];
 			}
 			break;
-		case 1:
-			for (k = 0; k < 8; k++)
-			{
-				shift = (k % 2 == 0) ? 6 : 0;
-				mask = (k % 2 == 0) ? 0x03 : 0xC0;
-				value = (final[k * 2] >> shift) | (final[k * 2 + 1] << (8 - shift));
-				Frame_buffer[D + k * 60] = (Frame_buffer[D + k * 60] & ~mask) | value;
-			}
-			break;
-		case 2:
-			for (k = 0; k < 8; k++)
-			{
-				shift = (k % 2 == 0) ? 4 : 2;
-				mask = (k % 2 == 0) ? 0x0F : 0xF0;
-				value = (final[k * 2] >> shift) | (final[k * 2 + 1] << (8 - shift));
-				Frame_buffer[D + k * 60] = (Frame_buffer[D + k * 60] & ~mask) | value;
-			}
-			break;
-		case 3:
-			for (k = 0; k < 8; k++)
-			{
-				shift = (k % 2 == 0) ? 2 : 4;
-				mask = (k % 2 == 0) ? 0x3F : 0xC0;
-				value = (final[k * 2] >> shift) | (final[k * 2 + 1] << (8 - shift));
-				Frame_buffer[D + k * 60] = (Frame_buffer[D + k * 60] & ~mask) | value;
-			}
-			break;
+		// case 1:
+		// 	for (k = 0; k < 8; k++)
+		// 	{
+		// 		shift = (k % 2 == 0) ? 6 : 0;
+		// 		mask = (k % 2 == 0) ? 0x03 : 0xC0;
+		// 		value = (final[k * 2] >> shift) | (final[k * 2 + 1] << (8 - shift));
+		// 		Frame_buffer[D + k * 60] = (Frame_buffer[D + k * 60] & ~mask) | value;
+		// 	}
+		// 	break;
+		// case 2:
+		// 	for (k = 0; k < 8; k++)
+		// 	{
+		// 		shift = (k % 2 == 0) ? 4 : 2;
+		// 		mask = (k % 2 == 0) ? 0x0F : 0xF0;
+		// 		value = (final[k * 2] >> shift) | (final[k * 2 + 1] << (8 - shift));
+		// 		Frame_buffer[D + k * 60] = (Frame_buffer[D + k * 60] & ~mask) | value;
+		// 	}
+		// 	break;
+		// case 3:
+		// 	for (k = 0; k < 8; k++)
+		// 	{
+		// 		shift = (k % 2 == 0) ? 2 : 4;
+		// 		mask = (k % 2 == 0) ? 0x3F : 0xC0;
+		// 		value = (final[k * 2] >> shift) | (final[k * 2 + 1] << (8 - shift));
+		// 		Frame_buffer[D + k * 60] = (Frame_buffer[D + k * 60] & ~mask) | value;
+		// 	}
+		// 	break;
 		default:
 			break;
 	}
@@ -325,16 +325,92 @@ void afficher_historique(void){
 		}
 			switch (id_sort){
 			case 21 :
+				if (historique[i].var_affichage == 1)
+				{
+					sprite = &Sombronces;
+				}
+				else
+				{
+					sprite = &Champ_meteorites;
+				}
 				dessiner_sprite_george(*sprite,COL4,hauteur,FALSE);
 				break;
 			case 22 :
+				if (historique[i].var_affichage == 1)
+				{
+					sprite = &Sombronces;
+				}
+				else
+				{
+					sprite = &Champ_meteorites;
+				}
 				dessiner_sprite_george(*sprite, COL3, hauteur, FALSE);
 				break;
 			case 23:
+				if (historique[i].var_affichage == 1)
+				{
+					sprite = &Sombronces;
+				}
+				else
+				{
+					sprite = &Champ_meteorites;
+				}
 				dessiner_sprite_george(*sprite, COL2, hauteur, FALSE);
 				break;
 			case 24:
+				if (historique[i].var_affichage == 1)
+				{
+					sprite = &Sombronces;
+				}
+				else
+				{
+					sprite = &Champ_meteorites;
+				}
 				dessiner_sprite_george(*sprite, COL1, hauteur, FALSE);
+				break;
+			case 41 : 
+				sprite = &Sablieres;
+				dessiner_sprite_george(*sprite,COL3,hauteur,FALSE);
+				break;
+			case 43 :
+				sprite = &Sablieres;
+				dessiner_sprite_george(*sprite, COL2, hauteur, FALSE);
+				break;
+			case 46 :
+				sprite = &Sablieres;
+				dessiner_sprite_george(*sprite, COL1, hauteur, FALSE);
+				break;
+			case 42 : 
+				dessiner_sprite_george(Champ_meteorites,COL2,hauteur,FALSE);
+				dessiner_sprite_george(Champ_meteorites,COL4,hauteur,FALSE);
+				break;
+			case 44 :
+				dessiner_sprite_george(Champ_meteorites, COL1, hauteur, FALSE);
+				dessiner_sprite_george(Champ_meteorites, COL4, hauteur, FALSE);
+				break;
+			case 45 :
+				dessiner_sprite_george(Champ_meteorites, COL1, hauteur, FALSE);
+				dessiner_sprite_george(Champ_meteorites, COL3, hauteur, FALSE);
+				break;
+			case 71 :
+				dessiner_sprite_george(Champ_meteorites, COL2, hauteur, FALSE);
+				dessiner_sprite_george(Champ_meteorites, COL3, hauteur, FALSE);
+				dessiner_sprite_george(Champ_meteorites, COL4, hauteur, FALSE);
+				break;
+			case 72 :
+				dessiner_sprite_george(Champ_meteorites, COL1, hauteur, FALSE);
+				dessiner_sprite_george(Champ_meteorites, COL3, hauteur, FALSE);
+				dessiner_sprite_george(Champ_meteorites, COL4, hauteur, FALSE);
+				break;
+			case 73 :
+				dessiner_sprite_george(Champ_meteorites, COL1, hauteur, FALSE);
+				dessiner_sprite_george(Champ_meteorites, COL2, hauteur, FALSE);
+				dessiner_sprite_george(Champ_meteorites, COL4, hauteur, FALSE);
+				break;
+			case 74 :
+				dessiner_sprite_george(Champ_meteorites, COL1, hauteur, FALSE);
+				dessiner_sprite_george(Champ_meteorites, COL2, hauteur, FALSE);
+				dessiner_sprite_george(Champ_meteorites, COL3, hauteur, FALSE);
 				break;
 			default :
 				break;
