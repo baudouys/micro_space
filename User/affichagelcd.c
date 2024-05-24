@@ -401,7 +401,7 @@ void dessiner_sur_grille(SPRITE sprite, int X, int Y){
 
 void effacer_buffer_header(){
 	unsigned short h,w;
-	char color = packValues(1, 1, 1, 1);
+	char color = packValues(0, 0, 0, 0);
 	for (h = 0; h < 24 ;h++){
 		for (w = 0; w < 240/4; w++){
 			Frame_buffer[w + h * 240 / 4] = color;
