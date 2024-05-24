@@ -491,4 +491,16 @@ void afficher_score(int score){
 	dessiner_chiffre(12*8,8,dix_millier);
 }
 
-
+void dessiner_explosion(int X, int Y,int i){
+	if (i <= 2){
+		dessiner_sprite_george(Prout_frame_1,X,Y+32,FALSE);
+	} else if (i <= 5 && i > 2){
+		dessiner_sprite_george(Prout_frame_2,X-8,Y+16,FALSE);
+	} else if (i <= 8 && i > 5){
+		dessiner_sprite_george(Prout_frame_3,X-8,Y+16,FALSE);
+	} else if (i <= 11 && i > 8){
+		dessiner_sprite_george(Prout_frame_6,X-20,Y,FALSE);
+	} else if ( i > 11){
+		dessiner_sprite_george(Prout_frame_7,X-20,Y,FALSE);
+	}
+}

@@ -51,6 +51,15 @@ int main(void){
 			ajout_nouveau_sort();
 		}
 	}
+	i = 0;
+	while (i < 20){
+		i++;
+		effacer_buffer();
+		dessiner_george(position_joueur,0);
+		afficher_historique();
+		dessiner_explosion(position_joueur,234,i);
+		charger_GRAM();
+	}
 }
 
 
