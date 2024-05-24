@@ -4,15 +4,15 @@
 #include "lpc_types.h"
 
 // Palette de couleurs type Gameboy, teintes de vert
-#define COLOR_1 0x08c4														// Black
-#define COLOR_2 0x334a														// Dark green
-#define COLOR_3 0x85ed														// Green slime
-#define COLOR_4 0xdfb9														// Light green slime
+//#define COLOR_1 0x08c4														// Black
+//#define COLOR_2 0x334a														// Dark green
+//#define COLOR_3 0x85ed														// Green slime
+//#define COLOR_4 0xdfb9														// Light green slime
 
-//#define COLOR_1 0x00e5														// Black
-//#define COLOR_2 0x2c07														// Dark green
-//#define COLOR_3 0xa688														// Green slime
-//#define COLOR_4 0xf7f6														// Light green slime
+#define COLOR_1 0x00e5														// Black
+#define COLOR_2 0x2c07														// Dark green
+#define COLOR_3 0xa688														// Green slime
+#define COLOR_4 0xf7f6														// Light green slime
 
 // Palette de couleurs type Gwen 
 //#define COLOR_1 0x180f														// Black
