@@ -7,6 +7,7 @@ Bool Flag_capteur;														// Flag pour l'echantillonage des capteurs d'hum
 Bool Flag_affichage;													// Flag pour declencher un nouvel affichage
 Bool Flag_mana;																// Flag pour l'affichage du mana
 Bool Flag_message;														// Flag pour traiter un message bluetooth recu
+Bool Flag_Start;
 Bool Capteur_contact; 												// Capteur de contact appuye ou non
 Bool Capteur_moisissure; 											// Capteur de moisisure appuye ou non
 Bool vitesse_augmenter;												// Pour savoir quand la vitesse est doublee

@@ -24,6 +24,10 @@ void acquisition_capteur(){
 }
 
 void deplacement_joueur(){
+	
+	if(Capteur_contact && Capteur_moisissure){
+		Flag_Start = TRUE;
+	}
   if(Capteur_contact){
 	  if(position_joueur > 8){position_joueur = position_joueur - 8;}
 	}

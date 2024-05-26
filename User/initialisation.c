@@ -7,6 +7,7 @@ void multiples_init(){
 	Flag_affichage = FALSE;						// **
 	Flag_mana = FALSE;								// **
 	Flag_message = FALSE;							// **
+	Flag_Start = FALSE;
 	Capteur_contact = FALSE; 					// Initialement on considere que les capteurs sont au repos
 	Capteur_moisissure = FALSE;				// **
 	vitesse_augmenter = FALSE;				// Au depart la vitesse est normale

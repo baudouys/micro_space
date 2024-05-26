@@ -7,6 +7,7 @@ extern Bool Flag_capteur;															// Flag pour l'echantillonage des capteu
 extern Bool Flag_affichage;														// Flag pour declencher un nouvel affichage
 extern Bool Flag_mana;																// Flag pour l'affichage du mana
 extern Bool Flag_message;															// Flag pour traiter un message bluetooth recu
+extern Bool Flag_Start;
 extern Bool Capteur_contact; 													// Capteur de contact appuye ou non
 extern Bool Capteur_moisissure; 											// Capteur de moisisure appuye ou non
 extern Bool vitesse_augmenter;												// Pour savoir quand la vitesse est doublee

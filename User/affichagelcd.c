@@ -64,10 +64,10 @@ char est_dans_ecran(int x, int y)
  * Utilise la fonction packValues pour empaqueter la couleur d'arrière-plan en un seul caractère.
  * Parcourt ensuite le buffer d'affichage et remplace chaque pixel par la couleur d'arrière-plan.
  */
-void effacer_buffer()
+void effacer_buffer(char bg_color)
 {
 	short h,w;
-	char color = packValues(backgroundColor, backgroundColor, backgroundColor, backgroundColor);
+	char color = packValues(bg_color, bg_color, bg_color, bg_color);
 	for (h = 24; h < 320;h++){
 		for (w = 0; w < 240/4; w++){
 			Frame_buffer[w + h * 240 / 4] = color;
@@ -186,18 +186,48 @@ void dessiner_tile_in_memory(int X, int Y)
 {
 	int D = (60 * Y) + (X / 4);
 	char k;
+	unsigned char shift;
+	unsigned char mask;
+	unsigned char value;
 
 	switch (X % 4)
 	{
-		case 0:
-			for (k = 0; k < 8; k++)
-			{
-				Frame_buffer[D + 60 * k] = final[2 * k];
-				Frame_buffer[D + 60 * k + 1] = final[2 * k + 1];
-			}
-			break;
-		default:
-			break;
+	case 0:
+		for (k = 0; k < 8; k++)
+		{
+			Frame_buffer[D + 60 * k] = final[2 * k];
+			Frame_buffer[D + 60 * k + 1] = final[2 * k + 1];
+		}
+		break;
+	case 1:
+		for (k = 0; k < 8; k++)
+		{
+			shift = (k % 2 == 0) ? 6 : 0;
+			mask = (k % 2 == 0) ? 0x03 : 0xC0;
+			value = (final[k * 2] >> shift) | (final[k * 2 + 1] << (8 - shift));
+			Frame_buffer[D + k * 60] = (Frame_buffer[D + k * 60] & ~mask) | value;
+		}
+		break;
+	case 2:
+		for (k = 0; k < 8; k++)
+		{
+			shift = (k % 2 == 0) ? 4 : 2;
+			mask = (k % 2 == 0) ? 0x0F : 0xF0;
+			value = (final[k * 2] >> shift) | (final[k * 2 + 1] << (8 - shift));
+			Frame_buffer[D + k * 60] = (Frame_buffer[D + k * 60] & ~mask) | value;
+		}
+		break;
+	case 3:
+		for (k = 0; k < 8; k++)
+		{
+			shift = (k % 2 == 0) ? 2 : 4;
+			mask = (k % 2 == 0) ? 0x3F : 0xC0;
+			value = (final[k * 2] >> shift) | (final[k * 2 + 1] << (8 - shift));
+			Frame_buffer[D + k * 60] = (Frame_buffer[D + k * 60] & ~mask) | value;
+		}
+		break;
+	default:
+		break;
 	}
 }
 
@@ -261,8 +291,7 @@ void afficher_tilemap()
 	}
 }
 	
-void dessiner_george(unsigned char X ,int i){
-	int Y = 256; // hauteur du vaisseau
+void dessiner_george(unsigned short X, unsigned short Y ,int i){
 	if (i <= 2) {
 		dessiner_sprite_george(spacecraft_frame_1,X,Y,TRUE);
 	}
@@ -388,7 +417,7 @@ void afficher_historique(void){
 	}
 }
 
-void dessiner_sur_grille(SPRITE sprite, int X, int Y){
+void dessiner_sur_grille(const SPRITE sprite, int X, int Y){
 	int i, j;
 	unsigned char sprite_hauteur = sprite.tile_hauteur;
 	unsigned char sprite_largeur = sprite.tile_largeur; 
@@ -473,4 +502,122 @@ void dessiner_explosion(int X, int Y,int i){
 	} else if ( i > 11){
 		dessiner_sprite_george(Prout_frame_7,X-24,Y+8,FALSE);
 	}
+}
+
+
+void dessiner_lettres(int X, int Y, char *phrase)
+{
+	int i = 0;
+	char caractere = phrase[i];
+
+	while (caractere != '\0')
+	{
+		// Vérifier si le caractère est une lettre majuscule (entre 'A' et 'Z')
+		if (caractere >= 'A' && caractere <= 'Z')
+		{
+			switch (caractere)
+			{
+			case 'A':
+				dessiner_tile(X + i * 8, Y, 181, 0);
+				break;
+			case 'B':
+				dessiner_tile(X + i * 8, Y, 182, 0);
+				break;
+			case 'C':
+				dessiner_tile(X + i * 8, Y, 210, 0);
+				break;
+			case 'D' :
+				dessiner_tile(X + i * 8, Y, 211, 0);
+				break;
+			case 'E' :
+				dessiner_tile(X + i * 8, Y, 212, 0);
+				break;
+			case 'F' :
+				dessiner_tile(X + i * 8, Y, 240, 0);
+				break;
+			case 'G' :
+				dessiner_tile(X + i * 8, Y, 241, 0);
+				break;
+			case 'H':
+				dessiner_tile(X + i * 8, Y, 242, 0);
+				break;
+			case 'I':
+				dessiner_tile(X + i * 8, Y, 270, 0);
+				break;
+			case 'J':
+				dessiner_tile(X + i * 8, Y, 271, 0);
+				break;
+			case 'K':
+				dessiner_tile(X + i * 8, Y, 272, 0);
+				break;
+			case 'L':
+				dessiner_tile(X + i * 8, Y, 300, 0);
+				break;
+			case 'M':
+				dessiner_tile(X + i * 8, Y, 301, 0);
+				break;
+			case 'N':
+				dessiner_tile(X + i * 8, Y, 302, 0);
+				break;
+			case 'O':
+				dessiner_tile(X + i * 8, Y, 330, 0);
+				break;
+			case 'P':
+				dessiner_tile(X + i * 8, Y, 331, 0);
+				break;
+			case 'Q':
+				dessiner_tile(X + i * 8, Y, 332, 0);
+				break;
+			case 'R':
+				dessiner_tile(X + i * 8, Y, 360, 0);
+				break;
+			case 'S':
+				dessiner_tile(X + i * 8, Y, 361, 0);
+				break;
+			case 'T':
+				dessiner_tile(X + i * 8, Y, 362, 0);
+				break;
+			case 'U':
+				dessiner_tile(X + i * 8, Y, 390, 0);
+				break;
+			case 'V':
+				dessiner_tile(X + i * 8, Y, 391, 0);
+				break;
+			case 'W':
+				dessiner_tile(X + i * 8, Y, 392, 0);
+				break;
+			case 'X':
+				dessiner_tile(X + i * 8, Y, 420, 0);
+				break;
+			case 'Y':
+				dessiner_tile(X + i * 8, Y, 421, 0);
+				break;
+			case 'Z':
+				dessiner_tile(X + i * 8, Y, 422, 0);
+				break;
+			case ' ':
+				dessiner_tile(X + i * 8, Y, 0, 0);
+				break; 
+			default:
+				break;
+			}
+		}
+		i++;
+		caractere = phrase[i];
+	}
+}
+
+
+void affichage_menu(){
+	dessiner_sur_grille(Menu,24,24);
+}
+
+void dessiner_menu_message(){
+	int w;
+	for (w = 4; w < 26; w++){
+		dessiner_tile(w*8,30*8,454,NO_SYM);
+		dessiner_tile(w*8,36*8,454,NO_SYM);
+	}
+	dessiner_lettres(5*8,32*8,"PRESS LEFT AND RIGHT");
+	dessiner_lettres(11*8,34*8,"TO START");
 }
