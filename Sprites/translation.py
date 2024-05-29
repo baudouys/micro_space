@@ -48,7 +48,7 @@ with open(output_file_path, "w") as f:
             else:
                 f.write(line.rstrip() + "\n")
         else:
-            if line.strip()[-1] == '{':  # Check if the last non-empty line ends with '{'
+            if len(line) > 0 and line.strip()[-1] == '{':  # Check if the last non-empty line ends with '{'
                 f.write(line.rstrip() + "\n")  # Write without comma and with newline character
             else:
                 f.write(line.rstrip())  # For the last line, no newline character is needed
