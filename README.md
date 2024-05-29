@@ -80,7 +80,7 @@ git merge [origin/nom_branche]
 ```
 
 Cela merge la copie du depôt distant qui est situé en local avec votre branche locale. Donc faites un git pull avant pour merge avec la bonne version.
-Sinon appelez Sami 1A.
+Sinon appelez Samy Chaaby\* 1A (il est sûrement en 202D, il a les codes). 
 
 
 
