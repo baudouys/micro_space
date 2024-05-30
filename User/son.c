@@ -33,7 +33,6 @@ Bool finPacman = FALSE ;
 Bool finMario = TRUE ;
 Bool finSubway = TRUE ;
 Bool fin = TRUE ;
-
 int i = 0 ;
 
 

@@ -22,5 +22,5 @@ extern char MessageEnvoye[10];												// Variable pour stocker le message en
 extern char Frame_buffer[(240 / 4) * 320];						// Buffer pour l'affichage LCD
 extern float vitesse_musique;													// Permet d'accelerer la musique si la vitesse est doublee
 extern el_histo historique[NOMBRE_SORT];							// Permet de garder en memoire les sorts pour gerer l'affichage et les collisions
-
+extern int index_anim;
 #endif
