@@ -40,5 +40,5 @@ void DiminutionMana(){
 // Affichage de la barre du mana avec la nouvelle valeur
 void AffichageMana(){
 	sprintf(MessageEnvoye,"*G%d*",mana);
-	UART_Send(LPC_UART0, MessageEnvoye, 64, NONE_BLOCKING) ;
+	UART_Send(LPC_UART0,(uint8_t *) MessageEnvoye, 64, NONE_BLOCKING) ;
 }

@@ -14,11 +14,11 @@
 #define COLOR_3 0xa688														// Green slime
 #define COLOR_4 0xf7f6														// Light green slime
 
-// Palette de couleurs type Gwen 
-//#define COLOR_1 0x180f														// Black
-//#define COLOR_2 0xf050														// Dark green
-//#define COLOR_3 0xfcb0														// Green slime
-//#define COLOR_4 0xffbb														// Light green slime
+// Palette soviétique
+// #define COLOR_4 0xe6b7 // RGB(232, 214, 192)
+// #define COLOR_3 0x9491 // RGB(146, 147, 141)
+// #define COLOR_2 0xa143 // RGB(161, 40, 28)
+// #define COLOR_1 0x0000 // RGB(0, 0, 0)
 
 #define backgroundColor 3
 #define screenWidth 240									// Width of the screen

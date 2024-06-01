@@ -1,91 +1,98 @@
 #include "affichagelcd.h"
-#include "touch\ili_lcd_general.h"			// write_data
+#include "touch\ili_lcd_general.h"								// write_data
 #include "global.h"
 #include "images.h"
 
-
-unsigned short COLORS[4] = {COLOR_1, COLOR_2, COLOR_3, COLOR_4}; // Couleurs de l'écran LCD
+unsigned short COLORS[4] = {COLOR_1, COLOR_2, COLOR_3, COLOR_4}; // Couleurs des sprites
 char final[16];
 
+
 /**
- * Cette fonction prend en entrée 4 char dont seul les 2 premiers bits
- * sont remplis et rend un char contenant les 8 bits des entrées décalées
+ * @brief Rassemble quatre valeurs dans un seul unsigned char.
  *
- * @param val1
- * @param val2
- * @param val3
- * @param val4
- * @return (val1 << 6) | (val2 << 4) | (val3 << 2) | val4;  
- * 		   Décalage de bits qui donne val1.val2.val3.val4 
+ * Cette fonction prend quatre valeurs unsigned char et les rassemble dans un seul unsigned char.
+ * Les valeurs sont rassemblées dans l'ordre suivant : val1, val2, val3, val4.
+ * Chaque valeur est décalée vers la gauche par un nombre spécifique de bits, puis combinée à l'aide de l'opérateur OU binaire.
+ *
+ * @param val1 La première valeur à rassembler.
+ * @param val2 La deuxième valeur à rassembler.
+ * @param val3 La troisième valeur à rassembler.
+ * @param val4 La quatrième valeur à rassembler.
+ * @return La valeur rassemblée en tant qu'unsigned char.
  */
 unsigned char packValues(unsigned char val1, unsigned char val2, unsigned char val3, unsigned char val4)
 {
 	return (val1 << 6) | (val2 << 4) | (val3 << 2) | val4;
 }
 
+
 /**
- * Décompresse une valeur empaquetée en fonction de la position spécifiée.
- *
+ * @brief Décompresse une valeur empaquetée et la stocke dans un pointeur.
+ * 
+ * Cette fonction décompresse une valeur empaquetée en utilisant un masque de bits
+ * et la stocke dans un pointeur spécifié.
+ * 
  * @param packedValue La valeur empaquetée à décompresser.
- * @param val Pointeur vers une variable où la valeur décompressée sera stockée.
- * @param pos La position dans la valeur empaquetée à décompresser. Doit être entre 1 et 4.
- *            1 signifie les deux bits les plus significatifs, 4 signifie les deux bits les moins significatifs.
+ * @param val Pointeur vers la variable où la valeur décompressée sera stockée.
+ * @param pos La position de la valeur dans la valeur empaquetée.
  */
 void unpackValues(unsigned char packedValue, unsigned char *val, char pos) {
     *val = (packedValue >> (8 - pos * 2)) & 0x03;
 }
 
+
 /**
- * Inverse l'ordre des bits dans un caractère.
+ * @file
+ * @brief Fonction pour inverser les bits d'un caractère.
+ *
+ * Cette fonction prend un caractère en entrée et inverse les bits de ce caractère.
+ * Les 2 premiers bits de poids fort sont échangés avec les 2 bits de poids faible,
+ * les 2 bits suivants sont échangés avec les 2 bits suivants, et ainsi de suite.
  *
  * @param entree Le caractère dont les bits doivent être inversés.
- * @return Le caractère d'entrée avec l'ordre des bits inversé.
+ * @return Le caractère avec les bits inversés.
  */
 char inverser_bits(char entree)
 {
 	return ((entree & (3 << 4)) >> 2) | ((entree & (3 << 2)) << 2) | (entree >> 6) | (entree << 6);
 }
 
+
 /**
- * Vérifie si un point est dans les limites de l'écran.
- *
- * @param x La coordonnée x du point.
- * @param y La coordonnée y du point.
- * @return 1 si le point est dans les limites de l'écran, 0 sinon.
+ * @brief Vérifie si les coordonnées (x, y) sont à l'intérieur de l'écran.
+ * 
+ * @param x La coordonnée x.
+ * @param y La coordonnée y.
+ * @return 1 si les coordonnées sont à l'intérieur de l'écran, 0 sinon.
  */
 char est_dans_ecran(int x, int y)
 {
 	return ((x >= 0 && x < 240) && (y >= 24 && y < 320));
 }
 
+
 /**
- * Efface le buffer d'affichage en le remplissant avec la couleur d'arrière-plan.
+ * Efface le buffer de l'affichage LCD avec une couleur de fond spécifiée.
  *
- * Utilise la fonction packValues pour empaqueter la couleur d'arrière-plan en un seul caractère.
- * Parcourt ensuite le buffer d'affichage et remplace chaque pixel par la couleur d'arrière-plan.
+ * @param bg_color La couleur de fond à utiliser pour effacer le buffer.
  */
-void effacer_buffer()
+void effacer_buffer(char bg_color)
 {
-	short h,w;
-	char color = packValues(backgroundColor, backgroundColor, backgroundColor, backgroundColor);
-	for (h = 24; h < 320;h++){
-		for (w = 0; w < 240/4; w++){
+	short h, w;
+	char color = packValues(bg_color, bg_color, bg_color, bg_color);
+	for (h = 24; h < 320; h++) {
+		for (w = 0; w < 240 / 4; w++) {
 			Frame_buffer[w + h * 240 / 4] = color;
 		}
 	}
 }
 
+
 /**
- * Récupère une tuile spécifique à partir d'une carte de tuiles et la stocke dans le tableau final.
- *
- * @param N L'index de la tuile à récupérer.
- * @param S La symetrie de la tuile pour le récuperer dans le bon sens.
- *
- * La fonction parcourt la carte de tuiles et récupère la tuile spécifiée.
- * En fonction du symbole S, la tuile est récupérée de différentes manières :
- * - Si S est 1, les bits de la tuile sont inversés.
- * - Si S est 2, l'ordre des lignes de la tuile est inversé.
- * - Sinon, la tuile est récupérée telle quelle.
+ * @brief Récupère une tuile à partir d'un index et d'une symétrie.
+ * 
+ * @param N L'index de la tuile.
+ * @param S La symétrie de la tuile.
  */
 void recuperer_tile(int N, SYM S)
 {
@@ -114,20 +121,16 @@ void recuperer_tile(int N, SYM S)
 	}
 }
 
+
 /**
- * Dessine un sprite à une position spécifiée sur l'écran.
- *
+ * @brief Dessine un sprite sans fond à une position donnée sur l'écran.
+ * 
  * @param S Le sprite à dessiner.
- * @param X La coordonnée x où le sprite doit être dessiné.
- * @param Y La coordonnée y où le sprite doit être dessiné.
- * @param wrap Si TRUE, le sprite sera enveloppé autour de l'écran si il dépasse les limites.
- *
- * La fonction parcourt chaque tuile du sprite, récupère la tuile correspondante de la carte de tuiles,
- * puis dessine chaque pixel de la tuile à la position appropriée sur l'écran.
- * Si le paramètre wrap est TRUE, les coordonnées x et y sont modulées par la largeur et la hauteur de l'écran,
- * ce qui permet au sprite de se "envelopper" autour de l'écran si il dépasse les limites.
+ * @param X La position horizontale du sprite sur l'écran.
+ * @param Y La position verticale du sprite sur l'écran.
+ * @param wrap Indique si le sprite doit être enroulé sur l'écran lorsque sa position dépasse les limites de l'écran.
  */
-void dessiner_sprite_george(const SPRITE S, int X, int Y, Bool wrap)
+void dessiner_sprite_sans_fond(const SPRITE S, int X, int Y, Bool wrap)
 {
 	int h, w, wrappedX, wrappedY, W, H;
 	char pos, remainder, shift;
@@ -181,41 +184,92 @@ void dessiner_sprite_george(const SPRITE S, int X, int Y, Bool wrap)
 }
 
 
-
+/**
+ * @brief Dessine une tuile dans la mémoire du framebuffer.
+ * 
+ * Cette fonction dessine une tuile à la position spécifiée (X, Y) dans la mémoire du framebuffer.
+ * La tuile est dessinée en utilisant les données finales fournies.
+ * 
+ * @param X La position horizontale de la tuile.
+ * @param Y La position verticale de la tuile.
+ */
 void dessiner_tile_in_memory(int X, int Y)
 {
 	int D = (60 * Y) + (X / 4);
 	char k;
+	unsigned char shift;
+	unsigned char mask;
+	unsigned char value;
 
 	switch (X % 4)
 	{
-		case 0:
-			for (k = 0; k < 8; k++)
-			{
-				Frame_buffer[D + 60 * k] = final[2 * k];
-				Frame_buffer[D + 60 * k + 1] = final[2 * k + 1];
-			}
-			break;
-		default:
-			break;
+	case 0:
+		for (k = 0; k < 8; k++)
+		{
+			Frame_buffer[D + 60 * k] = final[2 * k];
+			Frame_buffer[D + 60 * k + 1] = final[2 * k + 1];
+		}
+		break;
+	case 1:
+		for (k = 0; k < 8; k++)
+		{
+			shift = (k % 2 == 0) ? 6 : 0;
+			mask = (k % 2 == 0) ? 0x03 : 0xC0;
+			value = (final[k * 2] >> shift) | (final[k * 2 + 1] << (8 - shift));
+			Frame_buffer[D + k * 60] = (Frame_buffer[D + k * 60] & ~mask) | value;
+		}
+		break;
+	case 2:
+		for (k = 0; k < 8; k++)
+		{
+			shift = (k % 2 == 0) ? 4 : 2;
+			mask = (k % 2 == 0) ? 0x0F : 0xF0;
+			value = (final[k * 2] >> shift) | (final[k * 2 + 1] << (8 - shift));
+			Frame_buffer[D + k * 60] = (Frame_buffer[D + k * 60] & ~mask) | value;
+		}
+		break;
+	case 3:
+		for (k = 0; k < 8; k++)
+		{
+			shift = (k % 2 == 0) ? 2 : 4;
+			mask = (k % 2 == 0) ? 0x3F : 0xC0;
+			value = (final[k * 2] >> shift) | (final[k * 2 + 1] << (8 - shift));
+			Frame_buffer[D + k * 60] = (Frame_buffer[D + k * 60] & ~mask) | value;
+		}
+		break;
+	default:
+		break;
 	}
 }
 
 
+/**
+ * @brief Dessine une tuile à une position donnée sur l'écran LCD.
+ * 
+ * Cette fonction récupère une tuile spécifique avec un identifiant N et un symbole S,
+ * puis la dessine à la position (X, Y) sur l'écran LCD.
+ * 
+ * @param X La coordonnée X de la position où la tuile doit être dessinée.
+ * @param Y La coordonnée Y de la position où la tuile doit être dessinée.
+ * @param N L'identifiant de la tuile à dessiner.
+ * @param S Le symbole de la tuile à dessiner.
+ */
 void dessiner_tile(int X, int Y, int N, SYM S)
 {
 	recuperer_tile(N, S);
 	dessiner_tile_in_memory(X, Y);
 }
 
+
 /**
- * Charge le buffer d'affichage dans la mémoire d'accès aléatoire graphique (GRAM).
- *
- * Parcourt chaque pixel du buffer d'affichage, décompresse les valeurs de couleur,
- * puis écrit ces valeurs dans la GRAM.
- *
- * Utilise la fonction unpackValues pour décompresser les valeurs de couleur,
- * et la fonction write_data pour écrire les valeurs dans la GRAM.
+ * @brief Charge le contenu du Frame_buffer dans la mémoire GRAM de l'afficheur LCD.
+ * 
+ * Cette fonction parcourt le Frame_buffer et écrit les valeurs correspondantes dans la mémoire GRAM de l'afficheur LCD.
+ * Chaque pixel est représenté par 4 bits, donc chaque octet du Frame_buffer contient 2 pixels.
+ * Les valeurs des pixels sont décompressées à l'aide de la fonction unpackValues() et sont ensuite écrites dans la mémoire GRAM.
+ * Les couleurs des pixels sont obtenues à partir du tableau COLORS.
+ * 
+ * @note Cette fonction suppose que le Frame_buffer est correctement initialisé et que la mémoire GRAM est accessible.
  */
 void charger_GRAM()
 {
@@ -240,47 +294,75 @@ void charger_GRAM()
 	}
 }
 
+
 /**
- * Affiche la carte de tuiles sur l'écran.
- *
- * Parcourt chaque tuile de la carte de tuiles, puis dessine cette tuile à la position appropriée sur l'écran.
- *
- * Utilise la fonction dessiner_tile pour dessiner chaque tuile.
+ * @brief Dessine la tilemap.
+ * 
+ * Cette fonction parcourt une matrice de 20 lignes et 30 colonnes pour dessiner chaque tuile à l'écran.
+ * Chaque tuile est dessinée à une position spécifique en fonction de ses coordonnées dans la matrice.
+ * Les tuiles sont numérotées de 0 à 599 et sont dessinées à l'aide de la fonction dessiner_tile().
+ * Les tuiles des lignes 20 à 39 sont toutes dessinées avec le même numéro de tuile (0) et le même symbole (NO_SYM).
  */
-void afficher_tilemap()
+void dessiner_tilemap()
 {
 	int h, w;
 	int N;
-	for (h = 0; h < 320 / 8; h++)
+	for (h = 0; h < 20; h++)
 	{
-		for (w = 0; w < 240 / 8; w++)
+		for (w = 0; w < 30; w++)
 		{
 			N = w + h * 30;
 			dessiner_tile(w * 8, h * 8, N, NO_SYM);
 		}
 	}
+	for (h = 20; h < 40; h++)
+	{
+		for (w = 0; w < 30; w++)
+		{
+			dessiner_tile(w * 8, h * 8, 0, NO_SYM);
+		}
+	}
 }
 	
-void dessiner_george(unsigned char X ,int i){
-	int Y = 256; // hauteur du vaisseau
+
+/**
+ * @brief Dessine le joueur sur l'écran LCD en fonction de la position et de l'index donnés.
+ * 
+ * @param X La position horizontale du joueur sur l'écran.
+ * @param Y La position verticale du joueur sur l'écran.
+ * @param i L'index utilisé pour déterminer le sprite à afficher.
+ */
+void dessiner_joueur(unsigned short X, unsigned short Y ,int i){
 	if (i <= 2) {
-		dessiner_sprite_george(spacecraft_frame_1,X,Y,TRUE);
+		dessiner_sprite_sans_fond(spacecraft_frame_1,X,Y,TRUE);
 	}
 	else if (i <= 5 && i > 2) {
-		dessiner_sprite_george(spacecraft_frame_2,X,Y+1,TRUE);
+		dessiner_sprite_sans_fond(spacecraft_frame_2,X,Y+1,TRUE);
 	}
 	else if (i <= 8 && i > 5) {
-		dessiner_sprite_george(spacecraft_frame_3,X,Y+1,TRUE);
+		dessiner_sprite_sans_fond(spacecraft_frame_3,X,Y+1,TRUE);
 	}
 	else if (i <= 11 && i > 8) {
-		dessiner_sprite_george(spacecraft_frame_4,X,Y-1,TRUE);
+		dessiner_sprite_sans_fond(spacecraft_frame_4,X,Y-1,TRUE);
 	}
 	else if (i <= 14 && i > 11) {
-		dessiner_sprite_george(spacecraft_frame_5,X,Y-1,TRUE);
+		dessiner_sprite_sans_fond(spacecraft_frame_5,X,Y-1,TRUE);
 	}
 }
 
-void afficher_historique(void){
+
+/**
+ * @brief Dessine l'historique des sprites en fonction de leur identifiant et de leur hauteur.
+ * 
+ * Cette fonction parcourt l'historique des sprites et dessine chaque sprite en fonction de son identifiant et de sa hauteur.
+ * Les sprites sont dessinés en utilisant la fonction dessiner_sprite_sans_fond.
+ * Les sprites peuvent être de différents types, tels que Champ_meteorites, Sombronces et Sablieres.
+ * L'identifiant de chaque sprite détermine la couleur et la position du sprite sur l'écran.
+ * 
+ * @param Aucun
+ * @return Aucun
+ */
+void dessiner_historique(void){
 	int i;
 	unsigned char id_sort;
 	short hauteur;
@@ -303,7 +385,7 @@ void afficher_historique(void){
 				{
 					sprite = &Champ_meteorites;
 				}
-				dessiner_sprite_george(*sprite,COL4,hauteur,FALSE);
+				dessiner_sprite_sans_fond(*sprite,COL4,hauteur,FALSE);
 				break;
 			case 22 :
 				if (historique[i].var_affichage == 1)
@@ -314,7 +396,7 @@ void afficher_historique(void){
 				{
 					sprite = &Champ_meteorites;
 				}
-				dessiner_sprite_george(*sprite, COL3, hauteur, FALSE);
+				dessiner_sprite_sans_fond(*sprite, COL3, hauteur, FALSE);
 				break;
 			case 23:
 				if (historique[i].var_affichage == 1)
@@ -325,7 +407,7 @@ void afficher_historique(void){
 				{
 					sprite = &Champ_meteorites;
 				}
-				dessiner_sprite_george(*sprite, COL2, hauteur, FALSE);
+				dessiner_sprite_sans_fond(*sprite, COL2, hauteur, FALSE);
 				break;
 			case 24:
 				if (historique[i].var_affichage == 1)
@@ -336,51 +418,51 @@ void afficher_historique(void){
 				{
 					sprite = &Champ_meteorites;
 				}
-				dessiner_sprite_george(*sprite, COL1, hauteur, FALSE);
+				dessiner_sprite_sans_fond(*sprite, COL1, hauteur, FALSE);
 				break;
 			case 41 : 
 				sprite = &Sablieres;
-				dessiner_sprite_george(*sprite,COL3,hauteur,FALSE);
+				dessiner_sprite_sans_fond(*sprite,COL3,hauteur,FALSE);
 				break;
 			case 43 :
 				sprite = &Sablieres;
-				dessiner_sprite_george(*sprite, COL2, hauteur, FALSE);
+				dessiner_sprite_sans_fond(*sprite, COL2, hauteur, FALSE);
 				break;
 			case 46 :
 				sprite = &Sablieres;
-				dessiner_sprite_george(*sprite, COL1, hauteur, FALSE);
+				dessiner_sprite_sans_fond(*sprite, COL1, hauteur, FALSE);
 				break;
 			case 42 : 
-				dessiner_sprite_george(Champ_meteorites,COL2,hauteur,FALSE);
-				dessiner_sprite_george(Champ_meteorites,COL4,hauteur,FALSE);
+				dessiner_sprite_sans_fond(Champ_meteorites,COL2,hauteur,FALSE);
+				dessiner_sprite_sans_fond(Champ_meteorites,COL4,hauteur,FALSE);
 				break;
 			case 44 :
-				dessiner_sprite_george(Champ_meteorites, COL1, hauteur, FALSE);
-				dessiner_sprite_george(Champ_meteorites, COL4, hauteur, FALSE);
+				dessiner_sprite_sans_fond(Champ_meteorites, COL1, hauteur, FALSE);
+				dessiner_sprite_sans_fond(Champ_meteorites, COL4, hauteur, FALSE);
 				break;
 			case 45 :
-				dessiner_sprite_george(Champ_meteorites, COL1, hauteur, FALSE);
-				dessiner_sprite_george(Champ_meteorites, COL3, hauteur, FALSE);
+				dessiner_sprite_sans_fond(Champ_meteorites, COL1, hauteur, FALSE);
+				dessiner_sprite_sans_fond(Champ_meteorites, COL3, hauteur, FALSE);
 				break;
 			case 71 :
-				dessiner_sprite_george(Champ_meteorites, COL2, hauteur, FALSE);
-				dessiner_sprite_george(Champ_meteorites, COL3, hauteur, FALSE);
-				dessiner_sprite_george(Champ_meteorites, COL4, hauteur, FALSE);
+				dessiner_sprite_sans_fond(Champ_meteorites, COL2, hauteur, FALSE);
+				dessiner_sprite_sans_fond(Champ_meteorites, COL3, hauteur, FALSE);
+				dessiner_sprite_sans_fond(Champ_meteorites, COL4, hauteur, FALSE);
 				break;
 			case 72 :
-				dessiner_sprite_george(Champ_meteorites, COL1, hauteur, FALSE);
-				dessiner_sprite_george(Champ_meteorites, COL3, hauteur, FALSE);
-				dessiner_sprite_george(Champ_meteorites, COL4, hauteur, FALSE);
+				dessiner_sprite_sans_fond(Champ_meteorites, COL1, hauteur, FALSE);
+				dessiner_sprite_sans_fond(Champ_meteorites, COL3, hauteur, FALSE);
+				dessiner_sprite_sans_fond(Champ_meteorites, COL4, hauteur, FALSE);
 				break;
 			case 73 :
-				dessiner_sprite_george(Champ_meteorites, COL1, hauteur, FALSE);
-				dessiner_sprite_george(Champ_meteorites, COL2, hauteur, FALSE);
-				dessiner_sprite_george(Champ_meteorites, COL4, hauteur, FALSE);
+				dessiner_sprite_sans_fond(Champ_meteorites, COL1, hauteur, FALSE);
+				dessiner_sprite_sans_fond(Champ_meteorites, COL2, hauteur, FALSE);
+				dessiner_sprite_sans_fond(Champ_meteorites, COL4, hauteur, FALSE);
 				break;
 			case 74 :
-				dessiner_sprite_george(Champ_meteorites, COL1, hauteur, FALSE);
-				dessiner_sprite_george(Champ_meteorites, COL2, hauteur, FALSE);
-				dessiner_sprite_george(Champ_meteorites, COL3, hauteur, FALSE);
+				dessiner_sprite_sans_fond(Champ_meteorites, COL1, hauteur, FALSE);
+				dessiner_sprite_sans_fond(Champ_meteorites, COL2, hauteur, FALSE);
+				dessiner_sprite_sans_fond(Champ_meteorites, COL3, hauteur, FALSE);
 				break;
 			default :
 				break;
@@ -388,7 +470,18 @@ void afficher_historique(void){
 	}
 }
 
-void dessiner_sur_grille(SPRITE sprite, int X, int Y){
+
+/**
+ * @brief Dessine un sprite avec un fond à la position spécifiée.
+ * 
+ * Cette fonction parcourt les tuiles du sprite et les dessine à la position (X, Y) en utilisant la fonction dessiner_tile().
+ * Chaque tuile du sprite est représentée par un symbole et une valeur de sprite_tiles.
+ * 
+ * @param sprite Le sprite à dessiner.
+ * @param X La position horizontale du sprite.
+ * @param Y La position verticale du sprite.
+ */
+void dessiner_sprite_avec_fond(const SPRITE sprite, int X, int Y){
 	int i, j;
 	unsigned char sprite_hauteur = sprite.tile_hauteur;
 	unsigned char sprite_largeur = sprite.tile_largeur; 
@@ -399,7 +492,16 @@ void dessiner_sur_grille(SPRITE sprite, int X, int Y){
 	}
 }
 
-void effacer_buffer_header(){
+
+/**
+ * @brief Dessine le header du buffer avec une couleur spécifiée.
+ * 
+ * Cette fonction parcourt le buffer de frame et remplit chaque pixel avec la couleur spécifiée.
+ * Le header est dessiné en utilisant la fonction dessiner_sprite_avec_fond().
+ * 
+ * @param color La couleur à utiliser pour remplir le buffer.
+ */
+void dessiner_buffer_header(){
 	unsigned short h,w;
 	char color = packValues(0, 0, 0, 0);
 	for (h = 0; h < 24 ;h++){
@@ -407,9 +509,17 @@ void effacer_buffer_header(){
 			Frame_buffer[w + h * 240 / 4] = color;
 		}
 	}
-	dessiner_sur_grille(Score,11*8,0);
+	dessiner_sprite_avec_fond(Score,11*8,0);
 }
 
+
+/**
+ * @brief Dessine un chiffre sur l'écran LCD à une position donnée.
+ * 
+ * @param X La coordonnée X de la position du chiffre sur l'écran.
+ * @param Y La coordonnée Y de la position du chiffre sur l'écran.
+ * @param chiffre Le chiffre à dessiner (entre 0 et 9).
+ */
 void dessiner_chiffre(int X, int Y, int chiffre){
 	switch (chiffre){
 		case 0 :
@@ -440,14 +550,23 @@ void dessiner_chiffre(int X, int Y, int chiffre){
 			dessiner_tile(X,Y,152,NO_SYM);
 			break;
 		case 9 :
-			dessiner_tile(X,Y,150,NO_SYM);
+			dessiner_tile(X,Y,180,NO_SYM);
 			break;
 		default :
 			break;
 	}
 }
 
-void afficher_score(int score){
+
+/**
+ * @brief Dessine le score sur l'écran LCD.
+ * 
+ * Cette fonction prend un entier représentant le score et dessine chaque chiffre du score sur l'écran LCD.
+ * Les chiffres sont affichés de droite à gauche, avec le chiffre des unités à l'extrême droite et le chiffre des dizaines à l'extrême gauche.
+ * 
+ * @param score Le score à afficher.
+ */
+void dessiner_score(int score){
 	unsigned char unite = score % 10;
 	unsigned char dizaine = (score / 10) % 10;
 	unsigned char centaine = (score / 100) % 10;
@@ -461,16 +580,177 @@ void afficher_score(int score){
 	dessiner_chiffre(12*8,8,dix_millier);
 }
 
+
+/**
+ * @brief Dessine une explosion à une position donnée sur l'écran.
+ * 
+ * @param X La coordonnée X de la position de l'explosion.
+ * @param Y La coordonnée Y de la position de l'explosion.
+ * @param i L'indice de l'animation de l'explosion.
+ * 
+ * Cette fonction dessine une explosion à la position spécifiée sur l'écran.
+ * L'indice de l'animation détermine quelle image de l'explosion sera dessinée.
+ * Les différentes images de l'explosion sont sélectionnées en fonction de la valeur de l'indice.
+ * 
+ * @note Cette fonction utilise des sprites sans fond pour dessiner l'explosion.
+ */
 void dessiner_explosion(int X, int Y,int i){
 	if (i <= 2){
-		dessiner_sprite_george(Prout_frame_1,X,Y+24,FALSE);
+		dessiner_sprite_sans_fond(Prout_frame_1,X+28,Y+20,FALSE);
 	} else if (i <= 5 && i > 2){
-		dessiner_sprite_george(Prout_frame_2,X-8,Y+24,FALSE);
+		dessiner_sprite_sans_fond(Prout_frame_2,X+20,Y+12,FALSE);
 	} else if (i <= 8 && i > 5){
-		dessiner_sprite_george(Prout_frame_3,X-16,Y+16,FALSE);
+		dessiner_sprite_sans_fond(Prout_frame_3,X+16,Y+8,FALSE);
 	} else if (i <= 11 && i > 8){
-		dessiner_sprite_george(Prout_frame_6,X-24,Y+8,FALSE);
-	} else if ( i > 11){
-		dessiner_sprite_george(Prout_frame_7,X-24,Y+8,FALSE);
+		dessiner_sprite_sans_fond(Prout_frame_4,X+12,Y+8,FALSE);
+	} else if (i <= 14 && i > 11){
+		dessiner_sprite_sans_fond(Prout_frame_5,X+4,Y,FALSE);
+	} else if (i <= 17 && i > 14){
+		dessiner_sprite_sans_fond(Prout_frame_6,X,Y,FALSE);
+	} else if (i <= 20 && i > 17){
+		dessiner_sprite_sans_fond(Prout_frame_7,X,Y,FALSE);
 	}
+}
+
+
+/**
+ * @brief Dessine les lettres d'une phrase sur un écran LCD à partir des tuiles correspondantes.
+ * 
+ * @param X La position horizontale de départ.
+ * @param Y La position verticale de départ.
+ * @param phrase La phrase à afficher.
+ */
+void dessiner_lettres(int X, int Y, char *phrase)
+{
+	int i = 0;
+	char caractere = phrase[i];
+
+	while (caractere != '\0')
+	{
+		// Vérifier si le caractère est une lettre majuscule (entre 'A' et 'Z')
+		if (caractere >= 'A' && caractere <= 'Z')
+		{
+			switch (caractere)
+			{
+				case 'A':
+					dessiner_tile(X + i * 8, Y, 181, NO_SYM);
+					break;
+				case 'B':
+					dessiner_tile(X + i * 8, Y, 182, NO_SYM);
+					break;
+				case 'C':
+					dessiner_tile(X + i * 8, Y, 210, NO_SYM);
+					break;
+				case 'D':
+					dessiner_tile(X + i * 8, Y, 211, NO_SYM);
+					break;
+				case 'E':
+					dessiner_tile(X + i * 8, Y, 212, NO_SYM);
+					break;
+				case 'F':
+					dessiner_tile(X + i * 8, Y, 240, NO_SYM);
+					break;
+				case 'G':
+					dessiner_tile(X + i * 8, Y, 241, NO_SYM);
+					break;
+				case 'H':
+					dessiner_tile(X + i * 8, Y, 242, NO_SYM);
+					break;
+				case 'I':
+					dessiner_tile(X + i * 8, Y, 270, NO_SYM);
+					break;
+				case 'J':
+					dessiner_tile(X + i * 8, Y, 271, NO_SYM);
+					break;
+				case 'K':
+					dessiner_tile(X + i * 8, Y, 272, NO_SYM);
+					break;
+				case 'L':
+					dessiner_tile(X + i * 8, Y, 300, NO_SYM);
+					break;
+				case 'M':
+					dessiner_tile(X + i * 8, Y, 301, NO_SYM);
+					break;
+				case 'N':
+					dessiner_tile(X + i * 8, Y, 302, NO_SYM);
+					break;
+				case 'O':
+					dessiner_tile(X + i * 8, Y, 330, NO_SYM);
+					break;
+				case 'P':
+					dessiner_tile(X + i * 8, Y, 331, NO_SYM);
+					break;
+				case 'Q':
+					dessiner_tile(X + i * 8, Y, 332, NO_SYM);
+					break;
+				case 'R':
+					dessiner_tile(X + i * 8, Y, 360, NO_SYM);
+					break;
+				case 'S':
+					dessiner_tile(X + i * 8, Y, 361, NO_SYM);
+					break;
+				case 'T':
+					dessiner_tile(X + i * 8, Y, 362, NO_SYM);
+					break;
+				case 'U':
+					dessiner_tile(X + i * 8, Y, 390, NO_SYM);
+					break;
+				case 'V':
+					dessiner_tile(X + i * 8, Y, 391, NO_SYM);
+					break;
+				case 'W':
+					dessiner_tile(X + i * 8, Y, 392, NO_SYM);
+					break;
+				case 'X':
+					dessiner_tile(X + i * 8, Y, 420, NO_SYM);
+					break;
+				case 'Y':
+					dessiner_tile(X + i * 8, Y, 421, NO_SYM);
+					break;
+				case 'Z':
+					dessiner_tile(X + i * 8, Y, 422, NO_SYM);
+					break;
+				case ' ':
+					dessiner_tile(X + i * 8, Y, 0, NO_SYM);
+					break;
+				default:
+					break;
+			}
+		}
+		i++;
+		caractere = phrase[i];
+	}
+}
+
+
+/**
+ * @brief Dessine le menu à l'écran.
+ * 
+ * Cette fonction utilise la fonction `dessiner_sprite_avec_fond` pour afficher le menu à l'écran.
+ * Le menu est représenté par le sprite `Menu` et est affiché avec une taille de 24x24 pixels.
+ */
+void dessiner_menu(){
+	dessiner_sprite_avec_fond(Menu,24,24);
+}
+
+
+/**
+ * @file affichagelcd.c
+ * @brief Fonction pour dessiner le menu du message sur l'écran LCD.
+ */
+
+/**
+ * @brief Dessine le menu du message sur l'écran LCD.
+ * 
+ * Cette fonction dessine le menu du message sur l'écran LCD en utilisant des tuiles et des lettres.
+ * Le menu affiche un message demandant à l'utilisateur d'appuyer sur les touches gauche et droite pour démarrer.
+ */
+void dessiner_menu_message(){
+	int w;
+	for (w = 4; w < 26; w++){
+		dessiner_tile(w*8,30*8,454,NO_SYM);
+		dessiner_tile(w*8,36*8,454,NO_SYM);
+	}
+	dessiner_lettres(5*8,32*8,"PRESS LEFT AND RIGHT");
+	dessiner_lettres(11*8,34*8,"TO START");
 }
