@@ -12,15 +12,10 @@ void multiples_init()
 	Capteur_contact = FALSE;	    // Initialement on considere que les capteurs sont au repos
 	Capteur_moisissure = FALSE;	    // **
 	vitesse_augmenter = FALSE;	    // Au depart la vitesse est normale
-	crash = FALSE;				    // On fait tourner le jeu avec crash a false
-	mana = 5;					    // Le joueur 2 commence la partie avec 5 points de mana pour eviter une attente au debut
-	score = 0;					    // Le score du joueur 1 est incremente avec le mana mais commence a 0
-	position_joueur = 120;		    // Position centre droite pour commencer et multiple de 8 (important pour la gestion de la position)
-	sort = 0;					    // L'identifiant de sort est a 0 pour signifier qu'aucun sort n'est lance
-	incrementeur_capteur_mana = 1;  // On prepare la premiere interruption de capteur asap (10 ms)
-	vitesse_musique = 1;		    // Au depart la vitesse est normale
 
-	init_histo();			   		// Uniquement de la preparation, ne lance rien, donc on le fait au debut
+	sort = 0;						// L'identifiant de sort est a 0 pour signifier qu'aucun sort n'est lance
+	incrementeur_capteur_mana = 1;	// On prepare la premiere interruption de capteur asap (10 ms)
+	vitesse_musique = 1;			// Au depart la vitesse est normale
 	init_ADC();				   		// **
 	initialisation_capteur();  		// **
 	lcd_Initializtion();	   		// Initialisation ecran assez longue, on la fait en premiere
@@ -32,12 +27,14 @@ void multiples_init()
 	InitSpeaker();			   		// Timer pour la musique, on lance la musique
 	InitTimer1();			   		// **
 	initialisation_timer();	   		// Timer capteur, mana, affichage. Le jeu commence
-	index_anim = 0;
 }
 
 void init_start(){
-  mana = 5;
-	score = 0;
-	position_joueur = 120;
 	index_anim = 0;
+	crash = FALSE;				   // On fait tourner le jeu avec crash a false
+	mana = 5;					   // Le joueur 2 commence la partie avec 5 points de mana pour eviter une attente au debut
+	score = 0;					   // Le score du joueur 1 est incremente avec le mana mais commence a 0
+	position_joueur = 120;		   // Position centre droite pour commencer et multiple de 8 (important pour la gestion de la position)
+	init_histo();				   // Uniquement de la preparation, ne lance rien, donc on le fait au debut
 }
+

@@ -14,7 +14,7 @@
 //===========================================================//
 
 int main(void){
-  multiples_init();
+	multiples_init();
 	while(1){
 		while(!Flag_Start){
 			if(Flag_capteur){
@@ -85,7 +85,7 @@ int main(void){
 			dessiner_explosion(position_joueur-24,256-8,index_anim);
 			charger_GRAM();
 		}
-		Flag_Start = 0;
+		Flag_Start = FALSE;
 	}
 }
 

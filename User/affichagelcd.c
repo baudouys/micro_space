@@ -550,7 +550,7 @@ void dessiner_chiffre(int X, int Y, int chiffre){
 			dessiner_tile(X,Y,152,NO_SYM);
 			break;
 		case 9 :
-			dessiner_tile(X,Y,150,NO_SYM);
+			dessiner_tile(X,Y,180,NO_SYM);
 			break;
 		default :
 			break;
@@ -633,85 +633,85 @@ void dessiner_lettres(int X, int Y, char *phrase)
 			switch (caractere)
 			{
 				case 'A':
-					dessiner_tile(X + i * 8, Y, 181, 0);
+					dessiner_tile(X + i * 8, Y, 181, NO_SYM);
 					break;
 				case 'B':
-					dessiner_tile(X + i * 8, Y, 182, 0);
+					dessiner_tile(X + i * 8, Y, 182, NO_SYM);
 					break;
 				case 'C':
-					dessiner_tile(X + i * 8, Y, 210, 0);
+					dessiner_tile(X + i * 8, Y, 210, NO_SYM);
 					break;
 				case 'D':
-					dessiner_tile(X + i * 8, Y, 211, 0);
+					dessiner_tile(X + i * 8, Y, 211, NO_SYM);
 					break;
 				case 'E':
-					dessiner_tile(X + i * 8, Y, 212, 0);
+					dessiner_tile(X + i * 8, Y, 212, NO_SYM);
 					break;
 				case 'F':
-					dessiner_tile(X + i * 8, Y, 240, 0);
+					dessiner_tile(X + i * 8, Y, 240, NO_SYM);
 					break;
 				case 'G':
-					dessiner_tile(X + i * 8, Y, 241, 0);
+					dessiner_tile(X + i * 8, Y, 241, NO_SYM);
 					break;
 				case 'H':
-					dessiner_tile(X + i * 8, Y, 242, 0);
+					dessiner_tile(X + i * 8, Y, 242, NO_SYM);
 					break;
 				case 'I':
-					dessiner_tile(X + i * 8, Y, 270, 0);
+					dessiner_tile(X + i * 8, Y, 270, NO_SYM);
 					break;
 				case 'J':
-					dessiner_tile(X + i * 8, Y, 271, 0);
+					dessiner_tile(X + i * 8, Y, 271, NO_SYM);
 					break;
 				case 'K':
-					dessiner_tile(X + i * 8, Y, 272, 0);
+					dessiner_tile(X + i * 8, Y, 272, NO_SYM);
 					break;
 				case 'L':
-					dessiner_tile(X + i * 8, Y, 300, 0);
+					dessiner_tile(X + i * 8, Y, 300, NO_SYM);
 					break;
 				case 'M':
-					dessiner_tile(X + i * 8, Y, 301, 0);
+					dessiner_tile(X + i * 8, Y, 301, NO_SYM);
 					break;
 				case 'N':
-					dessiner_tile(X + i * 8, Y, 302, 0);
+					dessiner_tile(X + i * 8, Y, 302, NO_SYM);
 					break;
 				case 'O':
-					dessiner_tile(X + i * 8, Y, 330, 0);
+					dessiner_tile(X + i * 8, Y, 330, NO_SYM);
 					break;
 				case 'P':
-					dessiner_tile(X + i * 8, Y, 331, 0);
+					dessiner_tile(X + i * 8, Y, 331, NO_SYM);
 					break;
 				case 'Q':
-					dessiner_tile(X + i * 8, Y, 332, 0);
+					dessiner_tile(X + i * 8, Y, 332, NO_SYM);
 					break;
 				case 'R':
-					dessiner_tile(X + i * 8, Y, 360, 0);
+					dessiner_tile(X + i * 8, Y, 360, NO_SYM);
 					break;
 				case 'S':
-					dessiner_tile(X + i * 8, Y, 361, 0);
+					dessiner_tile(X + i * 8, Y, 361, NO_SYM);
 					break;
 				case 'T':
-					dessiner_tile(X + i * 8, Y, 362, 0);
+					dessiner_tile(X + i * 8, Y, 362, NO_SYM);
 					break;
 				case 'U':
-					dessiner_tile(X + i * 8, Y, 390, 0);
+					dessiner_tile(X + i * 8, Y, 390, NO_SYM);
 					break;
 				case 'V':
-					dessiner_tile(X + i * 8, Y, 391, 0);
+					dessiner_tile(X + i * 8, Y, 391, NO_SYM);
 					break;
 				case 'W':
-					dessiner_tile(X + i * 8, Y, 392, 0);
+					dessiner_tile(X + i * 8, Y, 392, NO_SYM);
 					break;
 				case 'X':
-					dessiner_tile(X + i * 8, Y, 420, 0);
+					dessiner_tile(X + i * 8, Y, 420, NO_SYM);
 					break;
 				case 'Y':
-					dessiner_tile(X + i * 8, Y, 421, 0);
+					dessiner_tile(X + i * 8, Y, 421, NO_SYM);
 					break;
 				case 'Z':
-					dessiner_tile(X + i * 8, Y, 422, 0);
+					dessiner_tile(X + i * 8, Y, 422, NO_SYM);
 					break;
 				case ' ':
-					dessiner_tile(X + i * 8, Y, 0, 0);
+					dessiner_tile(X + i * 8, Y, 0, NO_SYM);
 					break;
 				default:
 					break;
