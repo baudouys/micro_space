@@ -112,7 +112,7 @@ uint32_t converUSecToVal (uint32_t timernum, uint32_t usec)
  **********************************************************************/
 uint32_t converPtrToTimeNum (LPC_TIM_TypeDef *TIMx)
 {
-	uint32_t tnum = -1;
+	uint32_t tnum = (uint32_t) -1;
 
 	if (TIMx == LPC_TIM0)
 	{

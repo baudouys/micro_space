@@ -7,6 +7,7 @@ extern Bool Flag_capteur;															// Flag pour l'echantillonage des capteu
 extern Bool Flag_affichage;														// Flag pour declencher un nouvel affichage
 extern Bool Flag_mana;																// Flag pour l'affichage du mana
 extern Bool Flag_message;															// Flag pour traiter un message bluetooth recu
+extern Bool Flag_Start;
 extern Bool Capteur_contact; 													// Capteur de contact appuye ou non
 extern Bool Capteur_moisissure; 											// Capteur de moisisure appuye ou non
 extern Bool vitesse_augmenter;												// Pour savoir quand la vitesse est doublee
@@ -21,5 +22,5 @@ extern char MessageEnvoye[10];												// Variable pour stocker le message en
 extern char Frame_buffer[(240 / 4) * 320];						// Buffer pour l'affichage LCD
 extern float vitesse_musique;													// Permet d'accelerer la musique si la vitesse est doublee
 extern el_histo historique[NOMBRE_SORT];							// Permet de garder en memoire les sorts pour gerer l'affichage et les collisions
-
+extern int index_anim;
 #endif
