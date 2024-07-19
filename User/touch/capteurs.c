@@ -25,13 +25,46 @@ void acquisition_capteur(){
 
 void deplacement_joueur(){
 	
-	if(Capteur_contact && Capteur_moisissure){
+	// Partie Capteurs
+	if (!mode_joystick){
+		if (Capteur_contact && Capteur_moisissure)
+		{
+			Flag_Start = TRUE;
+		}
+		if (Capteur_contact)
+		{
+			if (position_joueur > 8)
+			{
+				position_joueur = position_joueur - 8;
+			}
+		}
+		if (Capteur_moisissure)
+		{
+			if (position_joueur < 208)
+			{
+				position_joueur = position_joueur + 8;
+			}
+		}
+	}
+	
+
+	// Partie Joystick
+	
+	if (etat_joystick_actuel != RAS) {
+		mode_joystick = TRUE;
 		Flag_Start = TRUE;
 	}
-  if(Capteur_contact){
-	  if(position_joueur > 8){position_joueur = position_joueur - 8;}
-	}
-	if(Capteur_moisissure){
-	  if(position_joueur < 208){position_joueur = position_joueur + 8;}
+	
+	if (mode_joystick) {
+		if (etat_joystick_actuel == D) {
+			if (position_joueur > 8) {
+				position_joueur = position_joueur - 8;
+			}
+		}
+		if (etat_joystick_actuel == A) {
+			if (position_joueur < 208) {
+				position_joueur = position_joueur + 8;
+			}
+		}
 	}
 }

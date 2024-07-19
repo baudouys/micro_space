@@ -22,5 +22,7 @@ extern char MessageEnvoye[10];												// Variable pour stocker le message en
 extern char Frame_buffer[(240 / 4) * 320];						// Buffer pour l'affichage LCD
 extern float vitesse_musique;													// Permet d'accelerer la musique si la vitesse est doublee
 extern el_histo historique[NOMBRE_SORT];							// Permet de garder en memoire les sorts pour gerer l'affichage et les collisions
-extern int index_anim;
+extern char index_anim;                                                                 // Permet de gerer l'animation du vaisseau
+extern Bool mode_joystick;                                                            // Permet de savoir si on est en mode joystick ou en mode capteurs
+extern etat_joystick etat_joystick_actuel;                                    // Permet de savoir l'etat actuel du joystick
 #endif

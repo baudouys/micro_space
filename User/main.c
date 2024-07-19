@@ -21,8 +21,9 @@ int main(void){
 				ADC_CONTROL_REGISTER |= (1<<24); // On lance une acquisition MAINTENANT
 				Flag_capteur = FALSE;
 				lecture_ADC();
-					acquisition_capteur();
-					deplacement_joueur();
+				acquisition_capteur();
+				Update_Joystick();
+				deplacement_joueur();
 			}
 			
 			if (Flag_affichage){
@@ -44,6 +45,7 @@ int main(void){
 				Flag_capteur = FALSE;
 				lecture_ADC();
 				acquisition_capteur();
+				Update_Joystick();
 				deplacement_joueur();
 			}
 			

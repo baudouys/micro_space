@@ -22,5 +22,7 @@ char MessageEnvoye[10];												// Variable pour stocker le message envoye (v
 char Frame_buffer[(240 / 4) * 320];						// Buffer pour l'affichage LCD
 float vitesse_musique;												// Permet d'accelerer la musique si la vitesse est doublee
 el_histo historique[NOMBRE_SORT];							// Permet de garder en memoire les sorts pour gerer l'affichage et les collisions
-int index_anim;
+char index_anim;
+Bool mode_joystick;                                        // Permet de savoir si on est en mode joystick ou en mode capteurs
+etat_joystick etat_joystick_actuel;                        // Permet de savoir l'etat actuel du joystick
 #endif

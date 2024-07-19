@@ -35,4 +35,7 @@
 struct type_element_historique{unsigned char id_sort; int hauteur; unsigned char var_affichage;};
 typedef struct type_element_historique el_histo;	// Un element de l'historique est un triplet identifiant du sort (position laterale), hauteur du sort (position verticale), choix du design d'affichage
 
+enum etat_joystick {D, CTR, A, B, C, RAS};
+typedef enum etat_joystick etat_joystick; // Enumeration des differents etats du joystick
+
 #endif

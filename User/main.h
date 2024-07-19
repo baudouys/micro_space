@@ -11,8 +11,9 @@
 #include "touch\capteurs.h"										// Capteurs
 #include "GestionMana.h"											// Synchronisation mana avec le tel
 #include "son.h"															// Musique
-#include "historique.h"												// Gestion des sorts en mémoire
+#include "historique.h"												// Gestion des sorts en mï¿½moire
 #include "touch\sort.h"												// Aleatoire des sorts
 #include "initialisation.h"										// Fait la routine d'initialisation du jeu
+#include "joystick.h"                         // Joystick
 
 #endif
