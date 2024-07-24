@@ -515,11 +515,6 @@
               <FilePath>..\User\historique.c</FilePath>
             </File>
             <File>
-              <FileName>note.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\User\note.c</FilePath>
-            </File>
-            <File>
               <FileName>son.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\User\son.c</FilePath>
