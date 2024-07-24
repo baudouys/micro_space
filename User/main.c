@@ -74,6 +74,8 @@ int main(void){
 				ajout_nouveau_sort();
 			}
 		}
+		vitesse_musique = 1;
+		vitesse_augmenter = FALSE;
 		effacer_buffer(3);
 		index_anim = 0;
 		while (crash && index_anim < 21){
