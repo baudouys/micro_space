@@ -524,6 +524,11 @@
               <FileType>5</FileType>
               <FilePath>..\User\main.h</FilePath>
             </File>
+            <File>
+              <FileName>initialisation.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\User\initialisation.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>

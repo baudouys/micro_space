@@ -7,77 +7,85 @@
 //===========================================================//
 
 #include "main.h"
+#include "globaldec.h"
 
 //===========================================================//
-// 						Function: Main
+// 										Function: Main
 //===========================================================//
 
 int main(void){
-	int i;
-	PINSEL_CFG_Type config;
-	config.Portnum = 0;
-	config.Pinnum = 1;
-	config.Funcnum = 0;
-	config.Pinmode = PINSEL_PINMODE_PULLDOWN;
-	config.OpenDrain = PINSEL_PINMODE_NORMAL;
-	PINSEL_ConfigPin(&config);
-	GPIO_SetDir(0,(1<<1),1);
-
-	position_joueur = 120;
-	crash = FALSE;
-	mana = 5;
-	i = 0;
-	lcd_Initializtion(); // init pinsel ecran et init LCD
-	InitSpeaker();
-	InitTimer1();
-	init_histo();
-	init_ADC();
-	initialisation_timer();
-	initialisation_capteur();
-	InitialisationBluetooth(); // Initialisation du bluetooth
-	AffichageMana();
-
-	lcd_SetCursor(0, 0);
-	rw_data_prepare();
-	effacer_buffer();
-	
-	while (!crash){
-		if(Flag_capteur){
-			ADC_CONTROL_REGISTER |= (1<<24); // On lance une acquisition MAINTENANT
-			Flag_capteur = FALSE;
-			lecture_ADC();
-		  acquisition_capteur();
-		  deplacement_joueur();
-		}
-		
-		if(Capteur_moisissure){GPIO_SetValue(0,(1<<1));}
-		else{GPIO_ClearValue(0,(1<<1));}
-		
-		if(Flag_affichage){
-			i += 1;
-			i %= 15;
-			effacer_buffer();
-			afficher_historique();
-			dessiner_george(position_joueur,i);
-			charger_GRAM(); // 33.6 ms latency to write all that
-			collision();
-			maj();
-			if (vitesse_augmenter){
-				maj();
+	multiples_init();
+	while(1){
+		while(!Flag_Start){
+			if(Flag_capteur){
+				ADC_CONTROL_REGISTER |= (1<<24); // On lance une acquisition MAINTENANT
+				Flag_capteur = FALSE;
+				lecture_ADC();
+					acquisition_capteur();
+					deplacement_joueur();
 			}
-			Flag_affichage = FALSE;
+			
+			if (Flag_affichage){
+				index_anim += 1;
+				index_anim %= 40;
+				effacer_buffer(0);
+				dessiner_menu();
+				dessiner_joueur(85,34,index_anim%14);
+				if (index_anim >= 20) {
+					dessiner_menu_message();
+				}
+				charger_GRAM();
+			}
 		}
-		
-		if (Flag_mana){
-			Flag_mana = FALSE;
-			AffichageMana();
+		init_start();
+		while (!crash){
+			if(Flag_capteur){
+				ADC_CONTROL_REGISTER |= (1<<24); // On lance une acquisition MAINTENANT
+				Flag_capteur = FALSE;
+				lecture_ADC();
+				acquisition_capteur();
+				deplacement_joueur();
+			}
+			
+			if(Flag_affichage){
+				index_anim += 1;
+				index_anim %= 15;
+				effacer_buffer(3);
+				dessiner_score(score);
+				dessiner_historique();
+				dessiner_joueur(position_joueur,256,index_anim);
+				charger_GRAM(); // (~)33.6 ms de latence pour écrire dans la GRAM de l'écran 
+				collision();
+				maj();
+				if(vitesse_augmenter){maj();}
+				Flag_affichage = FALSE;
+			}
+			
+			if(Flag_mana){
+				Flag_mana = FALSE;
+				AffichageMana();
+			}
+			
+			if(Flag_message){ // Si un message bluetooth est detecte (mis a 1 dans l'interruption)
+				Flag_message = FALSE; // on repasse le messagebluetooth a 0
+				DiminutionMana();
+				ajout_nouveau_sort();
+			}
 		}
-		
-		if (Flag_message){ // Si un message bluetooth est detecte (mis � 1 dans l'interruption)
-			DiminutionMana();
-			Flag_message = FALSE; // on repasse le messagebluetooth � 0
-			ajout_nouveau_sort();
+		effacer_buffer(3);
+		index_anim = 0;
+		while (crash && index_anim < 21){
+			index_anim++;
+			effacer_buffer(3);
+			dessiner_historique();
+			if (index_anim < 11){
+				dessiner_joueur(position_joueur,256,index_anim);
+			}
+			
+			dessiner_explosion(position_joueur-24,256-8,index_anim);
+			charger_GRAM();
 		}
+		Flag_Start = FALSE;
 	}
 }
 

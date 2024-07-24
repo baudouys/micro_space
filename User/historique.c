@@ -1,6 +1,5 @@
 #include "historique.h"
 #include "touch\sort.h"
-#include "global.h" // fichier contenant toutes les d?clarations de variables globales
 
 void init_histo(){
   char i;
@@ -23,7 +22,6 @@ void maj(){
 	  if(historique[i].hauteur > 319){
 		  el_histo temp;
 	    temp.id_sort = 0;
-      temp.hauteur = 0;
 			historique[i] = temp;
 		}
 		else{historique[i].hauteur += 4;}
@@ -52,21 +50,36 @@ void ajout_nouveau_sort(){
 		version_sort();
 	  if(sort < 100){
 		  metaSort.id_sort = sort;
-	    metaSort.hauteur = -24;
+	    metaSort.hauteur = -16;
 		  metaSort.var_affichage = TC0 % 2;
 		  ajouter_histo(metaSort);
 	  }
 		if(sort == 162){
-		  metaSort.id_sort = 71;
-			metaSort.hauteur = -24;
+		  metaSort.id_sort = 72;
+			metaSort.hauteur = -16;
 		  metaSort.var_affichage = TC0 % 2;
+			ajouter_histo(metaSort);
 			metaSort.id_sort = 74;
-			metaSort.hauteur = -104;
+			metaSort.hauteur = -146;
 	    metaSort.var_affichage = TC0 % 2;
-			metaSort.id_sort = 71;
-			metaSort.hauteur = -184;
+			ajouter_histo(metaSort);
+			metaSort.id_sort = 72;
+			metaSort.hauteur = -276;
 			metaSort.var_affichage = TC0 % 2;
+			ajouter_histo(metaSort);
 		  }
 		sort = 0;
 	}
+}
+
+Bool espacement_sort(){
+  int maxi;
+	char i;
+	maxi = 150;  // valeur arbitraire bien au dessus de la taille d'un obstacle
+	for(i = 0; i < NOMBRE_SORT; i++){
+    if(historique[i].id_sort != 0){
+		  if(historique[i].hauteur < maxi){maxi = historique[i].hauteur;}
+		}
+	}
+	return (Bool)(maxi >= 24); 
 }

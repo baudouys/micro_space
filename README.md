@@ -1,5 +1,5 @@
 
-<p align="center"><img src="https://static.vecteezy.com/ti/vecteur-libre/p3/26136784-pixel-art-illustration-astronaute-casque-pixelise-astronaute-astronaute-casque-espace-icone-pixelise-pour-le-pixel-art-jeu-et-icone-pour-site-internet-et-video-jeu-vieux-ecole-retro-gratuit-vectoriel.jpg" alt="Logo" width="200"></p>
+<p align="center"><img src="animation_spaceship.gif" alt="Logo" width="100"></p>
 
 <h1 align = 'center'>µ_Space</h1> 
 
@@ -80,7 +80,7 @@ git merge [origin/nom_branche]
 ```
 
 Cela merge la copie du depôt distant qui est situé en local avec votre branche locale. Donc faites un git pull avant pour merge avec la bonne version.
-Sinon appelez Sami 1A.
+Sinon appelez Samy Chaaby\* 1A (il est sûrement en 202D, il a les codes). 
 
 
 

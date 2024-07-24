@@ -3,7 +3,7 @@
 #include "lpc17xx_gpio.h"
 #include "lpc17xx_pinsel.h"
 #include "core_cm3.h"
-#include "global.h" // fichier contenant toutes les d�clarations de variables globales
+#include "global.h"
 
 void initialisation_capteur(){
 	PINSEL_CFG_Type config;
@@ -14,8 +14,6 @@ void initialisation_capteur(){
 	config.OpenDrain = PINSEL_PINMODE_NORMAL;
 	PINSEL_ConfigPin(&config);
   GPIO_SetDir(0, 0x1, 0); // Bit 0 pour le capteur de contact
-	Capteur_contact = FALSE; // Initialement on consid�re que les capteurs sont au repos
-	Capteur_moisissure = FALSE; // idem
 }
 
 void acquisition_capteur(){
@@ -26,6 +24,10 @@ void acquisition_capteur(){
 }
 
 void deplacement_joueur(){
+	
+	if(Capteur_contact && Capteur_moisissure){
+		Flag_Start = TRUE;
+	}
   if(Capteur_contact){
 	  if(position_joueur > 8){position_joueur = position_joueur - 8;}
 	}
