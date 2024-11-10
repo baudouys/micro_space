@@ -67,7 +67,7 @@ char inverser_bits(char entree)
  */
 char est_dans_ecran(int x, int y)
 {
-	return ((x >= 0 && x < 240) && (y >= 24 && y < 320));
+	return ((x >= 0 && x < 240) && (y >= 0 && y < 320));
 }
 
 
@@ -80,7 +80,7 @@ void effacer_buffer(char bg_color)
 {
 	short h, w;
 	char color = packValues(bg_color, bg_color, bg_color, bg_color);
-	for (h = 24; h < 320; h++) {
+	for (h = 0; h < 320; h++) {
 		for (w = 0; w < 240 / 4; w++) {
 			Frame_buffer[w + h * 240 / 4] = color;
 		}
@@ -502,14 +502,7 @@ void dessiner_sprite_avec_fond(const SPRITE sprite, int X, int Y){
  * @param color La couleur à utiliser pour remplir le buffer.
  */
 void dessiner_buffer_header(){
-	unsigned short h,w;
-	char color = packValues(0, 0, 0, 0);
-	for (h = 0; h < 24 ;h++){
-		for (w = 0; w < 240/4; w++){
-			Frame_buffer[w + h * 240 / 4] = color;
-		}
-	}
-	dessiner_sprite_avec_fond(Score,11*8,0);
+	dessiner_sprite_sans_fond(Score,11*8,0,FALSE);
 }
 
 

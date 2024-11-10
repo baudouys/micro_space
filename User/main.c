@@ -30,6 +30,7 @@ int main(void){
 				index_anim += 1;
 				index_anim %= 40;
 				effacer_buffer(0);
+				dessiner_buffer_header();
 				dessiner_menu();
 				dessiner_joueur(85,34,index_anim%14);
 				if (index_anim >= 20) {
@@ -52,9 +53,10 @@ int main(void){
 			if(Flag_affichage){
 				index_anim += 1;
 				index_anim %= 15;
-				effacer_buffer(3);
-				dessiner_score(score);
+				effacer_buffer(0);
 				dessiner_historique();
+				dessiner_buffer_header(); // Dessine le header du buffer
+				dessiner_score(score);
 				dessiner_joueur(position_joueur,256,index_anim);
 				charger_GRAM(); // (~)33.6 ms de latence pour écrire dans la GRAM de l'écran 
 				collision();
@@ -76,11 +78,11 @@ int main(void){
 		}
 		vitesse_musique = 1;
 		vitesse_augmenter = FALSE;
-		effacer_buffer(3);
+		effacer_buffer(0);
 		index_anim = 0;
 		while (crash && index_anim < 21){
 			index_anim++;
-			effacer_buffer(3);
+			effacer_buffer(0);
 			dessiner_historique();
 			if (index_anim < 11){
 				dessiner_joueur(position_joueur,256,index_anim);

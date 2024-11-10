@@ -50,21 +50,21 @@ void ajout_nouveau_sort(){
 		version_sort();
 	  if(sort < 100){
 		  metaSort.id_sort = sort;
-	    metaSort.hauteur = -16;
+	    metaSort.hauteur = -40;
 		  metaSort.var_affichage = TC0 % 2;
 		  ajouter_histo(metaSort);
 	  }
 		if(sort == 162){
 		  metaSort.id_sort = 72;
-			metaSort.hauteur = -16;
+			metaSort.hauteur = -40; // -16
 		  metaSort.var_affichage = TC0 % 2;
 			ajouter_histo(metaSort);
 			metaSort.id_sort = 74;
-			metaSort.hauteur = -146;
+			metaSort.hauteur = -170; // -146
 	    metaSort.var_affichage = TC0 % 2;
 			ajouter_histo(metaSort);
 			metaSort.id_sort = 72;
-			metaSort.hauteur = -276;
+			metaSort.hauteur = -300; //-276
 			metaSort.var_affichage = TC0 % 2;
 			ajouter_histo(metaSort);
 		  }
